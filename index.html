@@ -1,353 +1,515 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="uz">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Edunity</title>
-  <style>
-    :root{
-      --blue:#2563EB;
-      --purple:#7C3AED;
-      --amber:#F59E0B;
-      --bg:#070A12;
-      --card: rgba(255,255,255,.08);
-      --stroke: rgba(255,255,255,.14);
-      --text: rgba(255,255,255,.92);
-      --muted: rgba(255,255,255,.72);
-    }
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Edunity – Ingliz tili testlari</title>
+<meta name="description" content="Edunity: Prezident maktabi, Al-Xorazmiy maktabi va ixtisoslashgan maktablarga kirish uchun ingliz tili testlari. Vaqtli test, natija va javoblar tahlili.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0b1220);--ink:light-dark(#13202f,#e9eef7);--mute:light-dark(#53627a,#9fb0c8);
+--band:light-dark(#1d5bd8,#0f2c6b);--panel:light-dark(#f2f6ff,#121c30);--line:light-dark(#d6e0f2,#24324d);
+--sun:#ffc83d;--ok:light-dark(#11865a,#3fd197);--bad:light-dark(#d43b2a,#ff7a66);--okbg:light-dark(#e3f6ed,#0f2e22);--badbg:light-dark(#fde8e5,#3a1714)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.55 Nunito,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.08;margin:0}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+button:focus-visible,.opt:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.wrap{max-width:1180px;margin:0 auto;padding-inline:max(16px,4vw)}
+[hidden]{display:none!important}
 
-    *{box-sizing:border-box}
-    body{
-      margin:0;
-      min-height:100vh;
-      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial;
-      color:var(--text);
-      background:
-        radial-gradient(900px 500px at 20% 20%, rgba(37,99,235,.45), transparent 60%),
-        radial-gradient(900px 500px at 80% 30%, rgba(124,58,237,.45), transparent 60%),
-        radial-gradient(700px 420px at 60% 90%, rgba(245,158,11,.22), transparent 55%),
-        linear-gradient(180deg, #05060B, var(--bg));
-      overflow-x:hidden;
-    }
+/* home */
+.hero{background:var(--band);color:#fff;padding-block:clamp(28px,5vw,64px) clamp(84px,9vw,120px)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px;align-items:center}
+.hero h1{font-size:clamp(34px,5vw,52px);font-weight:800}
+.hero p{font-size:18px;max-width:34em;opacity:.92;margin:14px 0 0}
+.hero svg{width:100%;height:auto;max-height:340px}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:clamp(-96px,-7vw,-64px)}
+.card{background:var(--bg);border:2px solid var(--line);border-radius:20px;padding:22px;display:flex;flex-direction:column;gap:12px;box-shadow:0 10px 30px rgb(10 30 80 / .12)}
+.card .tag{width:52px;height:52px;border-radius:14px;background:var(--c);display:grid;place-items:center;color:#fff;font-weight:800;font-size:22px}
+.card h2{font-size:24px;font-weight:800}
+.card p{margin:0;color:var(--mute);font-size:16px}
+.meta{display:flex;flex-wrap:wrap;gap:8px}
+.chip{background:var(--panel);border-radius:999px;padding:4px 12px;font-size:14px;font-weight:700}
+.go{margin-top:auto;background:var(--c);color:#fff;border-radius:14px;min-height:50px;font-weight:800;font-size:17px}
+.go:hover{filter:brightness(1.08)}
+.how{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;padding-block:36px 20px}
+.how div{display:flex;gap:12px;align-items:flex-start}
+.how b{flex:none;width:36px;height:36px;border-radius:50%;background:var(--sun);color:#13202f;display:grid;place-items:center;font-weight:800}
+.how p{margin:4px 0 0;font-size:16px}
+.small{color:var(--mute);font-size:14px;padding-bottom:36px}
+.price{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:24px;margin-block:8px 24px;display:flex;flex-wrap:wrap;gap:16px 32px;align-items:center;justify-content:space-between}
+.price .sum{font-size:34px;font-weight:800;line-height:1.1}
+.price .sum small{font-size:16px;font-weight:600;color:var(--mute)}
+.price ul{margin:0;padding-left:20px}
+.price .soon{background:var(--sun);color:#13202f;font-weight:800;border-radius:999px;padding:8px 16px;font-size:15px}
 
-    .wrap{
-      max-width:1100px;
-      margin:0 auto;
-      padding:28px 20px 60px;
-    }
+/* test */
+.bar{position:sticky;top:0;z-index:5;background:var(--c);color:#fff}
+.bar .wrap{display:flex;align-items:center;gap:12px;min-height:62px}
+.bar h2{font-size:18px;font-weight:800;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.timer{background:rgb(0 0 0 / .22);border-radius:12px;padding:6px 12px;font-weight:800;font-size:20px;font-variant-numeric:tabular-nums;letter-spacing:.5px}
+.timer.low{background:#fff;color:#c62a17;animation:pulse 1s infinite}
+@keyframes pulse{50%{opacity:.65}}
+@media (prefers-reduced-motion:reduce){.timer.low{animation:none}}
+.exit{border:2px solid rgb(255 255 255 / .6);border-radius:12px;min-height:44px;padding:0 14px;font-weight:700;color:#fff}
+.prog{height:6px;background:rgb(255 255 255 / .3)}
+.prog i{display:block;height:100%;background:var(--sun);transition:width .3s}
+.qhead{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:22px 0 12px;flex-wrap:wrap}
+.qhead strong{font-size:16px;color:var(--mute)}
+.type{font-size:14px;font-weight:800;border-radius:999px;padding:4px 12px;background:color-mix(in srgb,var(--c) 15%,transparent);color:var(--c)}
+:root[data-theme=dark] .type{color:#fff}
+.passage{background:var(--panel);border-radius:16px;padding:16px 18px;margin-bottom:16px;border-left:5px solid var(--c)}
+.passage h3{font-size:18px;margin-bottom:6px}
+.passage p{margin:0;white-space:pre-line;font-size:16.5px}
+.q{font-size:clamp(20px,2.6vw,24px);font-weight:700;margin:0 0 16px;white-space:pre-line}
+.opts{display:grid;gap:10px}
+.opt{display:flex;align-items:center;gap:14px;width:100%;text-align:left;border:2px solid var(--line);border-radius:14px;padding:12px 14px;min-height:56px;background:var(--bg);font-size:18px}
+.opt:hover{border-color:var(--c)}
+.opt .l{flex:none;width:34px;height:34px;border-radius:10px;background:var(--panel);display:grid;place-items:center;font-weight:800}
+.opt.sel{border-color:var(--c);background:color-mix(in srgb,var(--c) 10%,var(--bg))}
+.opt.sel .l{background:var(--c);color:#fff}
+.nav{display:flex;gap:10px;margin:20px 0}
+.nav button{flex:1;min-height:52px;border-radius:14px;font-weight:800;border:2px solid var(--line)}
+.nav .next{background:var(--c);color:#fff;border-color:var(--c)}
+.nav button:disabled{opacity:.4;cursor:default}
+.gridt{font-weight:800;margin:8px 0 10px;font-size:16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(44px,1fr));gap:8px}
+.grid button{min-height:44px;border-radius:10px;border:2px solid var(--line);font-weight:800}
+.grid .done{background:color-mix(in srgb,var(--c) 18%,var(--bg));border-color:color-mix(in srgb,var(--c) 45%,var(--line))}
+.grid .now{border-color:var(--c);box-shadow:0 0 0 2px var(--c) inset}
+.fin{width:100%;margin:22px 0 40px;min-height:54px;border-radius:14px;background:var(--ink);color:var(--bg);font-weight:800;font-size:18px}
 
-    /* Top bar */
-    .top{
-      display:flex;
-      align-items:center;
-      justify-content:space-between;
-      gap:12px;
-    }
+/* modal */
+.ov{position:fixed;inset:0;background:rgb(5 12 30 / .55);display:grid;place-items:center;padding:16px;z-index:20}
+.dlg{background:var(--bg);border-radius:20px;padding:24px;max-width:420px;width:100%}
+.dlg h3{font-size:24px;margin-bottom:8px}
+.dlg p{margin:0 0 18px;color:var(--mute)}
+.dlg .row{display:flex;gap:10px}
+.dlg button{flex:1;min-height:50px;border-radius:12px;font-weight:800;border:2px solid var(--line)}
+.dlg .yes{background:var(--c);color:#fff;border-color:var(--c)}
 
-    .brand{
-      display:flex;
-      align-items:center;
-      gap:12px;
-    }
+/* result */
+.rtop{background:var(--c);color:#fff;padding-block:clamp(26px,4vw,48px)}
+.rtop .wrap{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(18px,4vw,40px);align-items:center}
+.ring{--p:0;width:clamp(140px,22vw,190px);aspect-ratio:1;border-radius:50%;background:conic-gradient(var(--sun) calc(var(--p)*1%),rgb(255 255 255 / .25) 0);display:grid;place-items:center}
+.ring div{width:78%;aspect-ratio:1;border-radius:50%;background:var(--c);display:grid;place-items:center;text-align:center}
+.ring b{font-size:clamp(34px,5vw,46px);line-height:1}
+.ring span{font-size:15px;opacity:.9}
+.rtop h1{font-size:clamp(30px,4.5vw,46px);font-weight:800}
+.rtop p{margin:10px 0 0;font-size:18px;opacity:.95}
+.stats{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.stats span{background:rgb(0 0 0 / .2);border-radius:12px;padding:6px 12px;font-weight:700;font-size:15px}
+.cats{display:grid;gap:12px;padding-block:26px 8px}
+.cat{display:grid;grid-template-columns:8.5em minmax(0,1fr) 4em;gap:12px;align-items:center;font-weight:700}
+.track{height:14px;border-radius:99px;background:var(--panel);overflow:hidden}
+.track i{display:block;height:100%;background:var(--c);border-radius:99px}
+.cat em{font-style:normal;text-align:right;color:var(--mute)}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 8px}
+.acts button{flex:1 1 200px;min-height:52px;border-radius:14px;font-weight:800;border:2px solid var(--line)}
+.acts .again{background:var(--c);color:#fff;border-color:var(--c)}
+.rev h2{font-size:26px;margin:26px 0 12px}
+.item{border:2px solid var(--line);border-radius:16px;padding:16px;margin-bottom:12px}
+.item.ok{border-color:color-mix(in srgb,var(--ok) 50%,var(--line))}
+.item.no{border-color:color-mix(in srgb,var(--bad) 50%,var(--line))}
+.item .top{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:6px;font-size:15px;font-weight:800}
+.mark{border-radius:999px;padding:2px 10px;font-size:14px}
+.ok .mark{background:var(--okbg);color:var(--ok)}
+.no .mark{background:var(--badbg);color:var(--bad)}
+.item .qt{font-weight:700;margin:4px 0 10px;white-space:pre-line}
+.item .pt{font-size:14px;color:var(--mute)}
+.ans{display:grid;gap:6px}
+.ans div{display:flex;gap:10px;align-items:center;border-radius:10px;padding:7px 10px;font-size:16px;background:var(--panel)}
+.ans .r{background:var(--okbg);color:var(--ok);font-weight:800}
+.ans .w{background:var(--badbg);color:var(--bad);font-weight:800;text-decoration:line-through}
+.ans small{margin-left:auto;font-size:13px;text-decoration:none;font-weight:700;white-space:nowrap}
 
-    .logo{
-      width:44px;height:44px;border-radius:14px;
-      background: linear-gradient(135deg, var(--blue), var(--purple));
-      box-shadow: 0 18px 50px rgba(37,99,235,.25), 0 10px 30px rgba(124,58,237,.18);
-      position:relative;
-      border:1px solid rgba(255,255,255,.18);
-    }
-    .logo:before{
-      content:"";
-      position:absolute;
-      left:17px; top:13px;
-      width:0;height:0;
-      border-top:9px solid transparent;
-      border-bottom:9px solid transparent;
-      border-left:14px solid rgba(255,255,255,.95);
-      filter: drop-shadow(0 6px 10px rgba(0,0,0,.25));
-    }
-
-    .brand h1{
-      font-size:20px;
-      letter-spacing:.4px;
-      margin:0;
-      font-weight:800;
-    }
-    .tag{
-      font-size:12px;
-      color:var(--muted);
-      margin-top:2px;
-    }
-
-    .pill{
-      display:flex;
-      align-items:center;
-      gap:8px;
-      padding:10px 12px;
-      border-radius:999px;
-      background:rgba(255,255,255,.06);
-      border:1px solid rgba(255,255,255,.12);
-      backdrop-filter: blur(8px);
-      color:var(--muted);
-      font-size:13px;
-    }
-    .toggle{
-      display:flex; gap:6px;
-    }
-    .toggle button{
-      cursor:pointer;
-      border:1px solid rgba(255,255,255,.12);
-      background:rgba(255,255,255,.06);
-      color:var(--text);
-      padding:7px 10px;
-      border-radius:999px;
-      font-weight:700;
-      font-size:12px;
-    }
-    .toggle button.active{
-      background: linear-gradient(135deg, rgba(37,99,235,.7), rgba(124,58,237,.7));
-      border-color: rgba(255,255,255,.18);
-      box-shadow: 0 12px 30px rgba(37,99,235,.22);
-    }
-
-    /* Hero */
-    .hero{
-      margin-top:40px;
-      display:grid;
-      grid-template-columns: 1.1fr .9fr;
-      gap:24px;
-      align-items:stretch;
-    }
-
-    .heroCard{
-      padding:34px 28px;
-      border-radius:28px;
-      background: linear-gradient(180deg, rgba(255,255,255,.09), rgba(255,255,255,.05));
-      border:1px solid rgba(255,255,255,.14);
-      backdrop-filter: blur(10px);
-      position:relative;
-      overflow:hidden;
-    }
-    .heroCard:after{
-      content:"";
-      position:absolute;
-      inset:-2px;
-      background: radial-gradient(500px 220px at 25% 10%, rgba(37,99,235,.35), transparent 60%),
-                  radial-gradient(450px 220px at 80% 0%, rgba(124,58,237,.30), transparent 60%);
-      pointer-events:none;
-    }
-    .heroInner{ position:relative; z-index:1; }
-
-    .kicker{
-      display:inline-flex;
-      gap:10px;
-      align-items:center;
-      padding:8px 12px;
-      border-radius:999px;
-      background:rgba(245,158,11,.12);
-      border:1px solid rgba(245,158,11,.22);
-      color:rgba(255,255,255,.9);
-      font-weight:700;
-      font-size:13px;
-    }
-    .dot{
-      width:8px; height:8px; border-radius:50%;
-      background: var(--amber);
-      box-shadow: 0 0 0 6px rgba(245,158,11,.18);
-    }
-
-    .headline{
-      margin:16px 0 10px;
-      font-size: clamp(34px, 4vw, 56px);
-      line-height: 1.03;
-      font-weight: 900;
-      letter-spacing: -1px;
-    }
-    .headline span{
-      background: linear-gradient(135deg, #ffffff, rgba(255,255,255,.72));
-      -webkit-background-clip:text;
-      background-clip:text;
-      color:transparent;
-    }
-    .sub{
-      margin:0;
-      color:var(--muted);
-      font-size: 18px;
-      line-height:1.6;
-      max-width:56ch;
-    }
-
-    .ctaRow{
-      margin-top:22px;
-      display:flex;
-      gap:12px;
-      flex-wrap:wrap;
-      align-items:center;
-    }
-    .btn{
-      cursor:pointer;
-      border: none;
-      padding:14px 18px;
-      border-radius:16px;
-      font-weight:900;
-      font-size:14px;
-      letter-spacing:.2px;
-      transition: transform .15s ease, box-shadow .15s ease, opacity .15s ease;
-      display:inline-flex;
-      align-items:center;
-      gap:10px;
-    }
-    .btnPrimary{
-      color:#061022;
-      background: linear-gradient(135deg, rgba(245,158,11,1), rgba(245,158,11,.78));
-      box-shadow: 0 18px 40px rgba(245,158,11,.20);
-    }
-    .btnPrimary:hover{ transform: translateY(-1px); }
-
-    .btnGhost{
-      color:var(--text);
-      background: rgba(255,255,255,.06);
-      border:1px solid rgba(255,255,255,.12);
-      box-shadow: 0 18px 40px rgba(0,0,0,.18);
-    }
-    .btnGhost:hover{ transform: translateY(-1px); opacity:.95; }
-
-    .mini{
-      margin-top:18px;
-      display:flex;
-      gap:14px;
-      flex-wrap:wrap;
-      color:rgba(255,255,255,.70);
-      font-size:13px;
-    }
-    .mini b{ color:rgba(255,255,255,.92); }
-
-    /* Side panel */
-    .side{
-      padding:26px 22px;
-      border-radius:28px;
-      background: rgba(255,255,255,.05);
-      border:1px solid rgba(255,255,255,.12);
-      backdrop-filter: blur(10px);
-    }
-    .side h3{
-      margin:0 0 12px;
-      font-size:16px;
-      letter-spacing:.2px;
-    }
-    .steps{
-      display:grid;
-      gap:12px;
-    }
-    .step{
-      padding:14px 14px;
-      border-radius:18px;
-      background: rgba(255,255,255,.06);
-      border:1px solid rgba(255,255,255,.10);
-      display:flex;
-      gap:12px;
-      align-items:flex-start;
-    }
-    .num{
-      width:28px; height:28px; border-radius:10px;
-      background: linear-gradient(135deg, rgba(37,99,235,.8), rgba(124,58,237,.8));
-      display:flex; align-items:center; justify-content:center;
-      font-weight:900;
-      font-size:13px;
-      border:1px solid rgba(255,255,255,.14);
-    }
-    .step p{ margin:0; color:var(--muted); font-size:13px; line-height:1.5; }
-    .step p b{ color:rgba(255,255,255,.92); }
-
-    /* Footer */
-    .footer{
-      margin-top:26px;
-      text-align:center;
-      color:rgba(255,255,255,.55);
-      font-size:12px;
-    }
-
-    @media (max-width: 900px){
-      .hero{ grid-template-columns: 1fr; }
-    }
-  </style>
+@media(max-width:820px){
+ .hero .wrap{grid-template-columns:minmax(0,1fr)}
+ .hero svg{max-height:220px;order:-1}
+ .cards,.how{grid-template-columns:minmax(0,1fr)}
+ .cards{margin-top:-60px}
+}
+@media(max-width:520px){
+ .rtop .wrap{grid-template-columns:minmax(0,1fr);justify-items:center;text-align:center}
+ .stats{justify-content:center}
+ .cat{grid-template-columns:6.5em minmax(0,1fr) 3.5em;gap:8px}
+ .bar h2{font-size:16px}
+ .exit{padding:0 10px}
+}
+</style>
 </head>
 <body>
-  <div class="wrap">
-    <div class="top">
-      <div class="brand">
-        <div class="logo" aria-hidden="true"></div>
-        <div>
-          <h1>Edunity</h1>
-          <div class="tag">Real-time quizzes for schools</div>
-        </div>
-      </div>
+<div id="app"><div class="wrap" style="padding-block:40px">Yuklanmoqda…</div></div>
 
-      <div class="pill">
-        <span>Language:</span>
-        <div class="toggle">
-          <button class="active">EN</button>
-          <button>UZ</button>
-        </div>
-      </div>
+<!-- =====================================================================
+     SAVOLLAR SHU YERDA (question bank)
+     Har bir maktab — bitta blok. O'z savollaringiz bilan almashtirish uchun:
+       • count   — testda nechta savol chiqadi (bankda ko'proq bo'lsa, tasodifiy tanlanadi)
+       • minutes — test vaqti (daqiqa)
+       • passages — o'qish matnlari: { id: { title, text } }
+       • questions — har bir savol:
+           { type: "grammar" | "vocab" | "reading",
+             q: "Savol matni", options: ["A","B","C","D"],
+             answer: 0,            // to'g'ri javob tartibi: 0=A, 1=B, 2=C, 3=D
+             passage: "id" }       // faqat o'qish savollari uchun
+     ===================================================================== -->
+<script>
+const TESTS = [
+{
+  id: "prezident",
+  name: "Prezident maktabi",
+  short: "P",
+  color: "#1d5bd8",
+  about: "Kengroq grammatika, lugʻat va matnni tushunish savollari.",
+  count: 20,
+  minutes: 40,
+  passages: {
+    bees: { title: "Honey Bees", text: "Honey bees live together in large groups called colonies. One colony can have more than 50,000 bees! Each colony has one queen bee. Her job is to lay eggs. Most of the other bees are worker bees. They collect nectar from flowers and turn it into honey. They also clean the hive and look after the baby bees.\nBees are very important for people because they help plants grow fruit and vegetables. Without bees, we would have much less food." }
+  },
+  questions: [
+    { type: "grammar", q: "If it rains tomorrow, we ___ at home.", options: ["stay", "will stay", "stayed", "staying"], answer: 1 },
+    { type: "grammar", q: "My brother has ___ umbrella.", options: ["an", "a", "some", "many"], answer: 0 },
+    { type: "grammar", q: "I have lived in Tashkent ___ 2020.", options: ["for", "at", "from", "since"], answer: 3 },
+    { type: "grammar", q: "___ is your birthday? — It's in June.", options: ["What", "Where", "When", "Who"], answer: 2 },
+    { type: "grammar", q: "She was reading a book when the phone ___.", options: ["ring", "rings", "rang", "ringing"], answer: 2 },
+    { type: "grammar", q: "There isn't ___ sugar in my tea.", options: ["some", "any", "many", "a"], answer: 1 },
+    { type: "grammar", q: "Which sentence is correct?", options: ["He don't like tea.", "He doesn't likes tea.", "He doesn't like tea.", "He not like tea."], answer: 2 },
+    { type: "grammar", q: "Put the words in the correct order:\nalways / breakfast / I / at 7 / have", options: ["I always have breakfast at 7.", "I have always breakfast at 7.", "Always I breakfast have at 7.", "I have breakfast always at 7."], answer: 0 },
+    { type: "vocab", q: "Choose the word that means \"very big\".", options: ["tiny", "huge", "narrow", "short"], answer: 1 },
+    { type: "vocab", q: "We keep food cold in the ___.", options: ["oven", "cupboard", "sink", "fridge"], answer: 3 },
+    { type: "vocab", q: "Which word is the odd one out?", options: ["Monday", "Sunday", "summer", "Friday"], answer: 2 },
+    { type: "vocab", q: "You can see lions, monkeys and elephants at the ___.", options: ["zoo", "bank", "library", "post office"], answer: 0 },
+    { type: "vocab", q: "My grandmother's son is my uncle or my ___.", options: ["cousin", "nephew", "brother", "father"], answer: 3 },
+    { type: "vocab", q: "I ___ my homework every evening.", options: ["make", "do", "take", "play"], answer: 1 },
+    { type: "reading", passage: "bees", q: "What is a large group of bees called?", options: ["a hive", "a colony", "a queen", "a flower"], answer: 1 },
+    { type: "reading", passage: "bees", q: "What is the queen bee's job?", options: ["to make honey", "to clean the hive", "to lay eggs", "to collect nectar"], answer: 2 },
+    { type: "reading", passage: "bees", q: "Worker bees make honey from ___.", options: ["leaves", "water", "fruit", "nectar"], answer: 3 },
+    { type: "reading", passage: "bees", q: "Why are bees important for people?", options: ["They clean our houses.", "They help plants grow fruit and vegetables.", "They eat other insects.", "They make toys."], answer: 1 },
+    { type: "reading", passage: "bees", q: "Which sentence is TRUE?", options: ["All bees are queens.", "A colony has many queens.", "Worker bees look after the baby bees.", "Bees do not need flowers."], answer: 2 },
+    { type: "reading", passage: "bees", q: "What is the best title for the text?", options: ["Bees and Their Work", "My Favourite Food", "How to Grow Flowers", "The Biggest Animals"], answer: 0 }
+  ]
+},
+{
+  id: "xorazmiy",
+  name: "Al-Xorazmiy maktabi",
+  short: "X",
+  color: "#0c8f8f",
+  about: "Ixtisoslashgan va Prezident maktabi testlariga yaqin savollar.",
+  count: 15,
+  minutes: 35,
+  passages: {
+    fair: { title: "Sunny Hill School Fair", text: "Date: Friday, 14 May\nTime: 2 pm – 5 pm\nPlace: the school playground\n\nThere will be games, music and a cake stall. Tickets cost 5,000 sum for children and 10,000 sum for adults. All the money will buy new books for the school library. Please bring your own water bottle!" }
+  },
+  questions: [
+    { type: "grammar", q: "She ___ a new bike last week.", options: ["buy", "buys", "buying", "bought"], answer: 3 },
+    { type: "grammar", q: "I can't find ___ pencil. Can I use yours?", options: ["my", "me", "I", "mine"], answer: 0 },
+    { type: "grammar", q: "How ___ milk is there in the fridge?", options: ["many", "much", "any", "some"], answer: 1 },
+    { type: "grammar", q: "Tom is the ___ boy in our class.", options: ["tall", "taller", "more tall", "tallest"], answer: 3 },
+    { type: "grammar", q: "They ___ TV now. They are doing their homework.", options: ["aren't watching", "don't watch", "isn't watching", "not watching"], answer: 0 },
+    { type: "grammar", q: "The cat is sleeping ___ the sofa.", options: ["on", "at", "of", "to"], answer: 0 },
+    { type: "vocab", q: "Which month comes after March?", options: ["February", "May", "April", "June"], answer: 2 },
+    { type: "vocab", q: "You wear ___ on your feet.", options: ["gloves", "a hat", "shoes", "a scarf"], answer: 2 },
+    { type: "vocab", q: "A baby cat is called a ___.", options: ["puppy", "kitten", "calf", "lamb"], answer: 1 },
+    { type: "vocab", q: "Choose the correct spelling.", options: ["beautifull", "beatiful", "butiful", "beautiful"], answer: 3 },
+    { type: "reading", passage: "fair", q: "Where is the fair?", options: ["in the library", "in the playground", "in a classroom", "in the park"], answer: 1 },
+    { type: "reading", passage: "fair", q: "How long is the fair?", options: ["two hours", "three hours", "four hours", "five hours"], answer: 1 },
+    { type: "reading", passage: "fair", q: "How much is a ticket for a child?", options: ["5,000 sum", "10,000 sum", "15,000 sum", "It is free."], answer: 0 },
+    { type: "reading", passage: "fair", q: "What will the money buy?", options: ["cakes", "toys", "library books", "water bottles"], answer: 2 },
+    { type: "reading", passage: "fair", q: "What should visitors bring with them?", options: ["a cake", "a book", "a ball", "a water bottle"], answer: 3 }
+  ]
+},
+{
+  id: "ixtisos",
+  name: "Ixtisoslashgan maktablar",
+  short: "I",
+  color: "#e8573b",
+  about: "Demo rejimi: 15 ta savol, 35 daqiqa.",
+  count: 15,
+  minutes: 35,
+  passages: {
+    aziz: { title: "Aziz's Saturday", text: "Aziz is ten years old. He lives in a small house near the river with his parents and his little sister, Malika. Every Saturday, Aziz gets up at seven o'clock. First, he helps his father feed the chickens. Then he has breakfast: bread, cheese and green tea. At ten o'clock he goes to the park with his friend Bobur. They play football until lunch. In the afternoon, Aziz reads a book about space. He wants to be an astronaut one day." }
+  },
+  questions: [
+    { type: "grammar", q: "My sister ___ to school by bus every day.", options: ["go", "goes", "going", "gone"], answer: 1 },
+    { type: "grammar", q: "There ___ two apples on the table.", options: ["is", "am", "be", "are"], answer: 3 },
+    { type: "grammar", q: "Look! The children ___ in the garden.", options: ["play", "plays", "are playing", "played"], answer: 2 },
+    { type: "grammar", q: "We ___ at home yesterday evening.", options: ["were", "are", "was", "be"], answer: 0 },
+    { type: "grammar", q: "This bag is ___ than that one.", options: ["big", "bigger", "biggest", "more big"], answer: 1 },
+    { type: "grammar", q: "___ you like ice cream?", options: ["Do", "Does", "Are", "Is"], answer: 0 },
+    { type: "vocab", q: "Which word is the odd one out?", options: ["apple", "banana", "carrot", "orange"], answer: 2 },
+    { type: "vocab", q: "We use ___ to cut paper.", options: ["a spoon", "scissors", "a pillow", "a brush"], answer: 1 },
+    { type: "vocab", q: "The opposite of \"quiet\" is ___.", options: ["loud", "slow", "small", "soft"], answer: 0 },
+    { type: "vocab", q: "A person who looks after sick people in a hospital is a ___.", options: ["pilot", "farmer", "chef", "nurse"], answer: 3 },
+    { type: "reading", passage: "aziz", q: "How old is Aziz?", options: ["ten", "nine", "eight", "eleven"], answer: 0 },
+    { type: "reading", passage: "aziz", q: "What does Aziz do first on Saturday?", options: ["He plays football.", "He feeds the chickens.", "He reads a book.", "He has breakfast."], answer: 1 },
+    { type: "reading", passage: "aziz", q: "Who is Bobur?", options: ["his brother", "his father", "his friend", "his teacher"], answer: 2 },
+    { type: "reading", passage: "aziz", q: "What does Aziz drink at breakfast?", options: ["milk", "juice", "coffee", "green tea"], answer: 3 },
+    { type: "reading", passage: "aziz", q: "What does Aziz want to be one day?", options: ["a doctor", "an astronaut", "a teacher", "a footballer"], answer: 1 }
+  ]
+}
+];
+</script>
+<!-- ======================= SAVOLLAR TUGADI ======================= -->
+
+<script>
+{
+const app = document.getElementById('app');
+const LET = 'ABCD';
+const TYPES = { grammar: 'Grammatika', vocab: 'Lugʻat', reading: 'Oʻqish' };
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const testById = id => TESTS.find(t => t.id === id);
+const pad = n => String(n).padStart(2, '0');
+const fmt = ms => { const s = Math.max(0, Math.ceil(ms / 1000)); return pad(Math.floor(s / 60)) + ':' + pad(s % 60); };
+const fmtUsed = ms => { const s = Math.max(0, Math.round(ms / 1000)); const m = Math.floor(s / 60); return (m ? m + ' daq ' : '') + (s % 60) + ' son'; };
+
+let S = { screen: 'home' };
+let tick = null;
+
+const hero = `<svg viewBox="0 0 420 320" role="img" aria-label="Test varagʻi, qalam va sekundomer">
+<ellipse cx="200" cy="296" rx="170" ry="16" fill="#000" opacity=".18"/>
+<g transform="rotate(-7 170 170)">
+ <rect x="62" y="34" width="210" height="262" rx="14" fill="#0f3f9e" opacity=".55" transform="translate(10 10)"/>
+ <rect x="62" y="34" width="210" height="262" rx="14" fill="#fff"/>
+ <rect x="62" y="34" width="210" height="44" rx="14" fill="#ffc83d"/><rect x="62" y="62" width="210" height="16" fill="#ffc83d"/>
+ <text x="82" y="63" font-family="Nunito,sans-serif" font-weight="800" font-size="18" fill="#13202f">ENGLISH TEST</text>
+ ${[0,1,2,3].map(r => `<rect x="82" y="${98+r*48}" width="${r%2?120:150}" height="9" rx="4" fill="#cfd9ee"/>
+ ${[0,1,2,3].map(c => `<circle cx="${92+c*40}" cy="${124+r*48}" r="9" fill="${c===[1,2,0,3][r]?'#1d5bd8':'none'}" stroke="#1d5bd8" stroke-width="2.5"/><text x="${105+c*40}" y="${129+r*48}" font-family="Nunito,sans-serif" font-weight="800" font-size="12" fill="#53627a">${'ABCD'[c]}</text>`).join('')}`).join('')}
+</g>
+<g transform="translate(330 96)">
+ <rect x="-10" y="-74" width="20" height="16" rx="4" fill="#e9eef7"/><rect x="-16" y="-80" width="32" height="10" rx="5" fill="#ffc83d"/>
+ <circle r="60" fill="#13202f" opacity=".25" transform="translate(6 6)"/>
+ <circle r="60" fill="#fff"/><circle r="50" fill="#f2f6ff" stroke="#cfd9ee" stroke-width="3"/>
+ <path d="M0 0 L0 -50 A50 50 0 0 1 43 -25 Z" fill="#ffc83d" opacity=".75"/>
+ ${Array.from({length:12},(_,i)=>`<line x1="0" y1="-44" x2="0" y2="-38" stroke="#53627a" stroke-width="3" stroke-linecap="round" transform="rotate(${i*30})"/>`).join('')}
+ <line x1="0" y1="0" x2="34" y2="-20" stroke="#e8573b" stroke-width="5" stroke-linecap="round"/>
+ <circle r="7" fill="#13202f"/>
+</g>
+<g transform="translate(270 270) rotate(-52)">
+ <rect x="0" y="-11" width="150" height="22" rx="3" fill="#ffc83d"/><rect x="0" y="-11" width="150" height="7" fill="#ffe08a"/>
+ <rect x="150" y="-11" width="16" height="22" fill="#b8c4d8"/><rect x="166" y="-11" width="20" height="22" rx="6" fill="#ff8fa3"/>
+ <path d="M0 -11 L-30 0 L0 11 Z" fill="#f2c79a"/><path d="M-20 -4 L-30 0 L-20 4 Z" fill="#13202f"/>
+</g>
+</svg>`;
+
+function home() {
+  return `<header class="hero"><div class="wrap">
+    <div><h1>Edunity</h1><p><b>Ingliz tili testlari</b></p>
+    <p>5-sinfga kirish imtihoniga tayyorlov. Maktabingizni tanlang, testni vaqt ichida yeching va natijangizni darhol koʻring.</p></div>
+    ${hero}
+  </div></header>
+  <main class="wrap">
+    <section class="cards">
+    ${TESTS.map(t => `<article class="card" style="--c:${esc(t.color)}">
+      <div class="tag">${esc(t.short)}</div>
+      <h2>${esc(t.name)}</h2>
+      <p>${esc(t.about)}</p>
+      <div class="meta"><span class="chip">${Math.min(t.count, t.questions.length)} ta savol</span><span class="chip">${t.minutes} daqiqa</span></div>
+      <button class="go" id="go-${esc(t.id)}" data-start="${esc(t.id)}">Testni boshlash</button>
+    </article>`).join('')}
+    </section>
+    <section class="how">
+      <div><b>1</b><p>Maktab boʻlimini tanlang. Har bir boʻlimda oʻz testi va vaqti bor.</p></div>
+      <div><b>2</b><p>Savollarni ixtiyoriy tartibda yeching. Raqamlar orqali istalgan savolga qaytish mumkin.</p></div>
+      <div><b>3</b><p>Vaqt tugasa, test oʻzi yakunlanadi. Oxirida har bir savolning toʻgʻri javobini koʻrasiz.</p></div>
+    </section>
+    <section class="price">
+      <div><div class="sum">59 000 soʻm <small>/ oyiga</small></div></div>
+      <ul><li>Uchala maktab boʻlimi</li><li>Cheksiz testlar</li><li>Har bir savol tahlili</li></ul>
+      <span class="soon">Toʻlov tez orada</span>
+    </section>
+    <p class="small">Hozircha saytda namunaviy savollar turibdi. Grammatika, lugʻat va oʻqish savollari aralash beriladi.</p>
+  </main>`;
+}
+
+function start(id) {
+  const t = testById(id); if (!t) return;
+  const all = t.questions.map((_, i) => i);
+  const n = Math.min(t.count, all.length);
+  let qs = all;
+  if (n < all.length) {
+    for (let i = all.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [all[i], all[j]] = [all[j], all[i]]; }
+    qs = all.slice(0, n).sort((a, b) => a - b);
+  }
+  const now = Date.now();
+  S = { screen: 'test', id, qs, ans: Array(n).fill(null), cur: 0, startAt: now, endAt: now + t.minutes * 60000 };
+  render(); window.scrollTo(0, 0);
+}
+
+function testView() {
+  const t = testById(S.id);
+  return `<div style="--c:${esc(t.color)}">
+    <div class="bar"><div class="wrap">
+      <h2>${esc(t.name)}</h2>
+      <span class="timer" id="tm" aria-label="Qolgan vaqt">${fmt(S.endAt - Date.now())}</span>
+      <button class="exit" id="exit">Chiqish</button>
+    </div><div class="prog"><i id="pg"></i></div></div>
+    <main class="wrap" id="qa"></main>
+  </div>`;
+}
+
+function qBlock() {
+  const t = testById(S.id), n = S.qs.length, q = t.questions[S.qs[S.cur]];
+  const p = q.passage && t.passages && t.passages[q.passage];
+  const left = S.ans.filter(a => a === null).length;
+  return `<div class="qhead"><strong>Savol ${S.cur + 1} / ${n}</strong><span class="type">${esc(TYPES[q.type] || q.type)}</span></div>
+    ${p ? `<div class="passage"><h3>${esc(p.title)}</h3><p>${esc(p.text)}</p></div>` : ''}
+    <p class="q">${esc(q.q)}</p>
+    <div class="opts" role="radiogroup" aria-label="Javoblar">
+      ${q.options.map((o, i) => `<button class="opt${S.ans[S.cur] === i ? ' sel' : ''}" role="radio" aria-checked="${S.ans[S.cur] === i}" data-pick="${i}" id="opt-${i}"><span class="l">${LET[i]}</span><span>${esc(o)}</span></button>`).join('')}
     </div>
-
-    <div class="hero">
-      <div class="heroCard">
-        <div class="heroInner">
-          <div class="kicker"><span class="dot"></span> MVP is loading…</div>
-
-          <div class="headline"><span>Learn. Play. Compete.</span><br/>Build classroom hype in minutes.</div>
-          <p class="sub">
-            Edunity is a fast quiz & competition platform for <b>any subject</b>.
-            Teachers create a quiz, students join with a PIN, and the leaderboard goes live.
-          </p>
-
-          <div class="ctaRow">
-            <a class="btn btnPrimary" href="https://edunity-git-demo-ruzis-projects-c0717f1b.vercel.app/" target="_blank">
-  Start Game <span>▶</span>
-</a>
-            <button class="btn btnGhost">Teacher Login</button>
-          </div>
-
-          <div class="mini">
-            <span>⚡ <b>Real-time</b> leaderboard</span>
-            <span>🎯 <b>Any subject</b></span>
-            <span>📱 <b>Mobile-first</b></span>
-          </div>
-        </div>
-      </div>
-
-      <div class="side">
-        <h3>How it works</h3>
-        <div class="steps">
-          <div class="step">
-            <div class="num">1</div>
-            <p><b>Teacher</b> creates a quiz (fast, clean, no chaos).</p>
-          </div>
-          <div class="step">
-            <div class="num">2</div>
-            <p><b>Students</b> join using a PIN and pick a nickname.</p>
-          </div>
-          <div class="step">
-            <div class="num">3</div>
-            <p><b>Play</b> live, earn points, watch the leaderboard.</p>
-          </div>
-        </div>
-
-        <div style="margin-top:16px; padding:14px; border-radius:18px; background:rgba(0,0,0,.22); border:1px solid rgba(255,255,255,.10); color:rgba(255,255,255,.78); font-size:13px; line-height:1.55;">
-          <b style="color:rgba(255,255,255,.92);">Coming soon:</b> team battles, badges, certificates, and more.
-        </div>
-      </div>
+    <div class="nav">
+      <button id="prev" ${S.cur === 0 ? 'disabled' : ''}>← Oldingi</button>
+      <button id="next" class="next" ${S.cur === n - 1 ? 'disabled' : ''}>Keyingi →</button>
     </div>
+    <div class="gridt">Savollar · javob berilmagan: ${left}</div>
+    <div class="grid">${S.qs.map((_, i) => `<button data-go="${i}" class="${S.ans[i] !== null ? 'done' : ''}${i === S.cur ? ' now' : ''}" aria-label="${i + 1}-savol">${i + 1}</button>`).join('')}</div>
+    <button class="fin" id="fin">Testni yakunlash</button>`;
+}
 
-    <div class="footer">© <span id="y"></span> Edunity — built for classrooms.</div>
-  </div>
+function drawQ() {
+  document.getElementById('qa').innerHTML = qBlock();
+  const done = S.ans.filter(a => a !== null).length;
+  document.getElementById('pg').style.width = (done / S.qs.length * 100) + '%';
+}
 
-  <script>
-    document.getElementById("y").textContent = new Date().getFullYear();
-  </script>
-  <script defer src="https://vercel.live/_vercel/insights/script.js"></script>
+function updTimer() {
+  if (S.screen !== 'test') return;
+  const left = S.endAt - Date.now();
+  const el = document.getElementById('tm');
+  if (el) { el.textContent = fmt(left); el.classList.toggle('low', left <= 5 * 60000); }
+  if (left <= 0) finish(true);
+}
+
+function modal(title, text, yes, no, onYes) {
+  const t = testById(S.id);
+  const ov = document.createElement('div');
+  ov.className = 'ov'; ov.style.setProperty('--c', t ? t.color : '#1d5bd8');
+  ov.innerHTML = `<div class="dlg" role="dialog" aria-modal="true" aria-labelledby="dlg-t"><h3 id="dlg-t">${esc(title)}</h3><p>${esc(text)}</p>
+    <div class="row"><button id="dlg-no">${esc(no)}</button><button class="yes" id="dlg-yes">${esc(yes)}</button></div></div>`;
+  document.body.appendChild(ov);
+  const close = () => ov.remove();
+  ov.querySelector('#dlg-no').onclick = close;
+  ov.querySelector('#dlg-yes').onclick = () => { close(); onYes(); };
+  ov.addEventListener('click', e => { if (e.target === ov) close(); });
+  ov.querySelector('#dlg-yes').focus();
+}
+
+function finish(timeUp) {
+  if (S.screen !== 'test') return;
+  document.querySelectorAll('.ov').forEach(o => o.remove());
+  const end = Math.min(Date.now(), S.endAt);
+  S = { screen: 'result', id: S.id, qs: S.qs, ans: S.ans, timeUp: !!timeUp, used: end - S.startAt };
+  render(); window.scrollTo(0, 0);
+}
+
+function score(st) {
+  const t = testById(st.id);
+  const by = {};
+  let ok = 0;
+  st.qs.forEach((qi, i) => {
+    const q = t.questions[qi];
+    const k = q.type;
+    by[k] = by[k] || { ok: 0, n: 0 };
+    by[k].n++;
+    if (st.ans[i] === q.answer) { ok++; by[k].ok++; }
+  });
+  return { ok, n: st.qs.length, by };
+}
+
+function resultView() {
+  const t = testById(S.id), r = score(S);
+  const pct = r.n ? Math.round(r.ok / r.n * 100) : 0;
+  const msg = pct >= 85 ? 'Aʼlo natija!' : pct >= 60 ? 'Yaxshi natija' : 'Koʻproq mashq qilish kerak';
+  const sub = pct >= 85 ? 'Imtihonga yaxshi tayyorgarlik koʻrinib turibdi.' : pct >= 60 ? 'Xato qilingan savollarni koʻrib chiqing va yana urinib koʻring.' : 'Quyidagi tahlildan toʻgʻri javoblarni oʻrganib, testni qayta topshiring.';
+  const blank = S.ans.filter(a => a === null).length;
+  return `<div style="--c:${esc(t.color)}">
+  <header class="rtop"><div class="wrap">
+    <div class="ring" style="--p:${pct}"><div><b>${r.ok}/${r.n}</b><span>${pct}%</span></div></div>
+    <div><h1>${msg}</h1><p>${esc(t.name)} · ${r.n} tadan ${r.ok} ta toʻgʻri. ${sub}</p>
+    <div class="stats">${S.timeUp ? '<span>Vaqt tugadi</span>' : ''}<span>Sarflangan vaqt: ${fmtUsed(S.used)}</span><span>Notoʻgʻri: ${r.n - r.ok - blank}</span><span>Javobsiz: ${blank}</span></div></div>
+  </div></header>
+  <main class="wrap">
+    <section class="cats">${Object.keys(TYPES).filter(k => r.by[k]).map(k => `<div class="cat"><span>${TYPES[k]}</span><div class="track"><i style="width:${r.by[k].ok / r.by[k].n * 100}%"></i></div><em>${r.by[k].ok}/${r.by[k].n}</em></div>`).join('')}</section>
+    <div class="acts"><button class="again" id="again">Qayta topshirish</button><button id="home">Bosh sahifa</button></div>
+    <section class="rev"><h2>Javoblar tahlili</h2>
+    ${S.qs.map((qi, i) => {
+      const q = t.questions[qi], a = S.ans[i], good = a === q.answer;
+      const p = q.passage && t.passages && t.passages[q.passage];
+      return `<div class="item ${good ? 'ok' : 'no'}">
+        <div class="top"><span>${i + 1}-savol</span><span class="type">${esc(TYPES[q.type] || q.type)}</span><span class="mark">${good ? '✓ Toʻgʻri' : a === null ? 'Javob berilmagan' : '✗ Notoʻgʻri'}</span></div>
+        ${p ? `<div class="pt">Matn: ${esc(p.title)}</div>` : ''}
+        <div class="qt">${esc(q.q)}</div>
+        <div class="ans">${q.options.map((o, j) => `<div class="${j === q.answer ? 'r' : j === a ? 'w' : ''}"><b>${LET[j]}</b><span>${esc(o)}</span>${j === q.answer ? '<small>Toʻgʻri javob</small>' : j === a ? '<small>Sizning javobingiz</small>' : ''}</div>`).join('')}</div>
+      </div>`;
+    }).join('')}
+    </section>
+    <div class="acts" style="margin-bottom:40px"><button class="again" id="again2">Qayta topshirish</button><button id="home2">Bosh sahifa</button></div>
+  </main></div>`;
+}
+
+function render() {
+  clearInterval(tick); tick = null;
+  if (S.screen === 'test' && testById(S.id)) {
+    app.innerHTML = testView(); drawQ();
+    tick = setInterval(updTimer, 500); updTimer();
+  } else if (S.screen === 'result' && testById(S.id)) {
+    app.innerHTML = resultView();
+  } else {
+    S = { screen: 'home' }; app.innerHTML = home();
+  }
+}
+
+function pick(i) {
+  S.ans[S.cur] = i; drawQ();
+}
+function go(i) {
+  if (i < 0 || i >= S.qs.length) return;
+  S.cur = i; drawQ();
+  const bar = document.querySelector('.bar');
+  const qa = document.getElementById('qa');
+  if (qa && qa.getBoundingClientRect().top < 0) window.scrollTo(0, qa.offsetTop - (bar ? bar.offsetHeight : 0));
+}
+
+app.addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.start) return start(b.dataset.start);
+  if (b.dataset.pick !== undefined) return pick(+b.dataset.pick);
+  if (b.dataset.go !== undefined) return go(+b.dataset.go);
+  switch (b.id) {
+    case 'prev': return go(S.cur - 1);
+    case 'next': return go(S.cur + 1);
+    case 'fin': {
+      const left = S.ans.filter(a => a === null).length;
+      return modal('Testni yakunlaysizmi?', left ? `Javob berilmagan savollar: ${left} ta. Yakunlagandan keyin javoblarni oʻzgartirib boʻlmaydi.` : 'Barcha savollarga javob berdingiz.', 'Yakunlash', 'Davom etish', () => finish(false));
+    }
+    case 'exit': return modal('Testdan chiqasizmi?', 'Javoblaringiz saqlanmaydi va natija hisoblanmaydi.', 'Chiqish', 'Davom etish', () => { S = { screen: 'home' }; render(); window.scrollTo(0, 0); });
+    case 'again': case 'again2': return start(S.id);
+    case 'home': case 'home2': S = { screen: 'home' }; render(); window.scrollTo(0, 0); return;
+  }
+});
+
+document.addEventListener('keydown', e => {
+  if (S.screen !== 'test' || document.querySelector('.ov') || e.altKey || e.ctrlKey || e.metaKey) return;
+  const k = e.key.toLowerCase();
+  const map = { '1': 0, '2': 1, '3': 2, '4': 3, a: 0, b: 1, c: 2, d: 3 };
+  if (k in map) { pick(map[k]); e.preventDefault(); }
+  else if (e.key === 'ArrowRight') go(S.cur + 1);
+  else if (e.key === 'ArrowLeft') go(S.cur - 1);
+});
+document.addEventListener('visibilitychange', updTimer);
+
+window.claude?.hot?.snapshot?.(() => S);
+const boot = d => { if (d && d.screen) S = d; render(); };
+window.claude?.hot?.ready ? window.claude.hot.ready(boot) : boot(window.claude?.hot?.data ?? {});
+
+window.__test = { get S() { return S; }, start, pick, go, finish, score }; // sinov uchun
+}
+</script>
+<script defer src="/_vercel/insights/script.js"></script>
 </body>
 </html>
