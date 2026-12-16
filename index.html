@@ -234,6 +234,7 @@ footer p{margin:0;color:var(--mute);font-size:14px;max-width:40em}
 .ans .r{background:var(--okbg);color:var(--ok);font-weight:800}
 .ans .w{background:var(--badbg);color:var(--bad);font-weight:800}
 .ans .w span{text-decoration:line-through}
+.item .note{margin-top:10px;font-size:15px;color:var(--mute);line-height:1.45}
 .ans small{margin-left:auto;font-size:13px;font-weight:800;white-space:nowrap}
 
 @media(max-width:900px){
@@ -289,33 +290,109 @@ const TESTS = [
   name: "Prezident maktabi",
   short: "P",
   color: "#1d5bd8",
-  about: "Kengroq grammatika, lug‘at va matnni tushunish savollari.",
+  about: "Grammatika: otlar, artikllar, zamonlar va fe’l shakllari. 98 ta savoldan har safar 20 tasi.",
   count: 20,
   minutes: 40,
-  passages: {
-    bees: { title: "Honey Bees", text: "Honey bees live together in large groups called colonies. One colony can have more than 50,000 bees! Each colony has one queen bee. Her job is to lay eggs. Most of the other bees are worker bees. They collect nectar from flowers and turn it into honey. They also clean the hive and look after the baby bees.\nBees are very important for people because they help plants grow fruit and vegetables. Without bees, we would have much less food." }
-  },
+  passages: {},
   questions: [
-    { type: "grammar", q: "If it rains tomorrow, we ___ at home.", options: ["stay", "will stay", "stayed", "staying"], answer: 1 },
-    { type: "grammar", q: "My brother has ___ umbrella.", options: ["an", "a", "some", "many"], answer: 0 },
-    { type: "grammar", q: "I have lived in Tashkent ___ 2020.", options: ["for", "at", "from", "since"], answer: 3 },
-    { type: "grammar", q: "___ is your birthday? — It's in June.", options: ["What", "Where", "When", "Who"], answer: 2 },
-    { type: "grammar", q: "She was reading a book when the phone ___.", options: ["ring", "rings", "rang", "ringing"], answer: 2 },
-    { type: "grammar", q: "There isn't ___ sugar in my tea.", options: ["some", "any", "many", "a"], answer: 1 },
-    { type: "grammar", q: "Which sentence is correct?", options: ["He don't like tea.", "He doesn't likes tea.", "He doesn't like tea.", "He not like tea."], answer: 2 },
-    { type: "grammar", q: "Put the words in the correct order:\nalways / breakfast / I / at 7 / have", options: ["I always have breakfast at 7.", "I have always breakfast at 7.", "Always I breakfast have at 7.", "I have breakfast always at 7."], answer: 0 },
-    { type: "vocab", q: "Choose the word that means \"very big\".", options: ["tiny", "huge", "narrow", "short"], answer: 1 },
-    { type: "vocab", q: "We keep food cold in the ___.", options: ["oven", "cupboard", "sink", "fridge"], answer: 3 },
-    { type: "vocab", q: "Which word is the odd one out?", options: ["Monday", "Sunday", "summer", "Friday"], answer: 2 },
-    { type: "vocab", q: "You can see lions, monkeys and elephants at the ___.", options: ["zoo", "bank", "library", "post office"], answer: 0 },
-    { type: "vocab", q: "My grandmother's son is my uncle or my ___.", options: ["cousin", "nephew", "brother", "father"], answer: 3 },
-    { type: "vocab", q: "I ___ my homework every evening.", options: ["make", "do", "take", "play"], answer: 1 },
-    { type: "reading", passage: "bees", q: "What is a large group of bees called?", options: ["a hive", "a colony", "a queen", "a flower"], answer: 1 },
-    { type: "reading", passage: "bees", q: "What is the queen bee's job?", options: ["to make honey", "to clean the hive", "to lay eggs", "to collect nectar"], answer: 2 },
-    { type: "reading", passage: "bees", q: "Worker bees make honey from ___.", options: ["leaves", "water", "fruit", "nectar"], answer: 3 },
-    { type: "reading", passage: "bees", q: "Why are bees important for people?", options: ["They clean our houses.", "They help plants grow fruit and vegetables.", "They eat other insects.", "They make toys."], answer: 1 },
-    { type: "reading", passage: "bees", q: "Which sentence is TRUE?", options: ["All bees are queens.", "A colony has many queens.", "Worker bees look after the baby bees.", "Bees do not need flowers."], answer: 2 },
-    { type: "reading", passage: "bees", q: "What is the best title for the text?", options: ["Bees and Their Work", "My Favourite Food", "How to Grow Flowers", "The Biggest Animals"], answer: 0 }
+    { type: "ot", q: "My glasses ___ on the table.", options: ["is", "are"], answer: 1, note: "“Glasses” (ko‘zoynak) doim ko‘plikda: “are”." },
+    { type: "ot", q: "The children ___ in the garden.", options: ["is", "are"], answer: 1, note: "“Children” — “child” so‘zining ko‘pligi: “are”." },
+    { type: "ot", q: "Maths ___ my favourite subject.", options: ["is", "are"], answer: 0, note: "“Maths” -s bilan tugasa ham birlikda: “is”." },
+    { type: "ot", q: "The scissors ___ in the drawer.", options: ["is", "are"], answer: 1, note: "“Scissors” (qaychi) doim ko‘plikda: “are”." },
+    { type: "ot", q: "Those women ___ teachers.", options: ["is", "are"], answer: 1, note: "“Women” — “woman” so‘zining ko‘pligi: “are”." },
+    { type: "ot", q: "My foot ___ cold.", options: ["is", "are"], answer: 0, note: "“Foot” birlikda (ko‘pligi “feet”): “is”." },
+    { type: "ot", q: "This information ___ very useful.", options: ["is", "are"], answer: 0, note: "“Information” sanalmaydigan ot, birlikda: “is”." },
+    { type: "ot", q: "There ___ a lot of milk in the bottle.", options: ["is", "are"], answer: 0, note: "“Milk” sanalmaydigan ot: “There is”." },
+    { type: "artikl", q: "My aunt is ___ nurse.", options: ["an", "the", "a", "— (artiklsiz)"], answer: 2, note: "Kasb oldidan “a/an”; “nurse” undosh tovush bilan boshlanadi: “a”." },
+    { type: "artikl", q: "We waited for ___ hour at the bus stop.", options: ["an", "the", "a", "— (artiklsiz)"], answer: 0, note: "“Hour”da “h” o‘qilmaydi, unli tovush bilan boshlanadi: “an”." },
+    { type: "artikl", q: "When my grandfather was ___ boy, he lived in a village.", options: ["an", "the", "a", "— (artiklsiz)"], answer: 2, note: "Birlikdagi sanaladigan ot, undosh tovush: “a boy”." },
+    { type: "artikl", q: "Aziz wants to become ___ university teacher.", options: ["an", "the", "a", "— (artiklsiz)"], answer: 2, note: "“University” “yu” (undosh) tovushi bilan boshlanadi: “a”." },
+    { type: "artikl", q: "Someone took my bag! Call ___ police!", options: ["an", "the", "a", "— (artiklsiz)"], answer: 1, note: "“Police” doim “the” bilan: “the police”." },
+    { type: "artikl", q: "Can I have ___ some bread, please?", options: ["an", "the", "a", "— (artiklsiz)"], answer: 3, note: "“Some” bor joyda artikl qo‘yilmaydi." },
+    { type: "artikl", q: "There ___ some good news for you today.", options: ["an", "a", "are", "is"], answer: 3, note: "“News” birlikda: “There is”." },
+    { type: "artikl", q: "Jasur is ___ tallest boy in our class.", options: ["an", "the", "a", "— (artiklsiz)"], answer: 1, note: "Orttirma daraja (“the tallest”) oldidan “the”." },
+    { type: "artikl", q: "There is ___ old tree in our garden.", options: ["an", "the", "a", "— (artiklsiz)"], answer: 0, note: "“There is” dan keyin birinchi marta tilga olinmoqda; “old” unli tovush: “an”." },
+    { type: "artikl", q: "Please close ___ door. It’s cold.", options: ["an", "the", "a", "— (artiklsiz)"], answer: 1, note: "Xonadagi aniq eshik nazarda tutilgan: “the door”." },
+    { type: "artikl", q: "How far is it from your house to ___ city centre?", options: ["an", "the", "a", "— (artiklsiz)"], answer: 1, note: "Shahar markazi bitta: “the city centre”." },
+    { type: "artikl", q: "Neil Armstrong walked on ___ moon. He was ___ first man there.", options: ["a / the", "the / a", "the / the", "— / the"], answer: 2, note: "Yagona narsa (“moon”) va tartib son (“first”) oldidan “the”." },
+    { type: "artikl", q: "We always have ___ lunch at one o’clock.", options: ["an", "the", "a", "— (artiklsiz)"], answer: 3, note: "Ovqat nomlari (breakfast, lunch, dinner) oldidan artikl qo‘yilmaydi." },
+    { type: "artikl", q: "My little sister watches ___ TV every evening.", options: ["an", "the", "a", "— (artiklsiz)"], answer: 3, note: "“Watch TV” iborasida artikl yo‘q." },
+    { type: "artikl", q: "Malika can play ___ piano very well.", options: ["an", "the", "a", "— (artiklsiz)"], answer: 1, note: "Musiqa asboblari bilan: “play the piano”." },
+    { type: "artikl", q: "In the car, Dad likes listening to ___ radio.", options: ["an", "the", "a", "— (artiklsiz)"], answer: 1, note: "“Listen to the radio” — “the” bilan." },
+    { type: "artikl", q: "Laylo goes to ___ bed at nine o’clock.", options: ["an", "the", "a", "— (artiklsiz)"], answer: 3, note: "“Go to bed” iborasida artikl yo‘q." },
+    { type: "artikl", q: "My friend and I live on ___ same street.", options: ["an", "the", "a", "— (artiklsiz)"], answer: 1, note: "“Same” oldidan doim “the”." },
+    { type: "artikl", q: "We will have a test at ___ end of the week.", options: ["an", "the", "a", "— (artiklsiz)"], answer: 1, note: "“At the end of ...” turg‘un ibora." },
+    { type: "artikl", q: "My mother goes to ___ work by bus every day.", options: ["an", "the", "a", "— (artiklsiz)"], answer: 3, note: "“Go to work” iborasida artikl yo‘q." },
+    { type: "artikl", q: "My grandmother never drinks ___ coffee.", options: ["an", "the", "a", "— (artiklsiz)"], answer: 3, note: "Umuman ichimlik haqida gap ketsa, artikl qo‘yilmaydi." },
+    { type: "artikl", q: "I have a toothache. I need to go to ___ dentist.", options: ["an", "the", "a", "— (artiklsiz)"], answer: 1, note: "“Go to the dentist” — “the” bilan." },
+    { type: "artikl", q: "My cousin can speak ___ Russian and English.", options: ["an", "the", "a", "— (artiklsiz)"], answer: 3, note: "Til nomlari oldidan artikl qo‘yilmaydi." },
+    { type: "artikl", q: "We bought a cake for Mum’s birthday. ___ cake was delicious.", options: ["An", "The", "A", "— (artiklsiz)"], answer: 1, note: "Oldin aytilgan tort, endi aniq: “The cake”." },
+    { type: "artikl", q: "___ Philippines is a country in Asia.", options: ["An", "The", "A", "— (artiklsiz)"], answer: 1, note: "Ko‘plik shaklidagi davlat nomlari oldidan “the”." },
+    { type: "artikl", q: "The Amazon River flows into ___ Atlantic Ocean.", options: ["an", "the", "a", "— (artiklsiz)"], answer: 1, note: "Okean nomlari oldidan “the”." },
+    { type: "artikl", q: "My favourite subject is ___ history.", options: ["an", "the", "a", "— (artiklsiz)"], answer: 3, note: "Fan nomlari oldidan artikl qo‘yilmaydi." },
+    { type: "artikl", q: "___ United States is very far from Uzbekistan.", options: ["An", "The", "A", "— (artiklsiz)"], answer: 1, note: "“States, Kingdom, Republic” so‘zi bor davlat nomlari oldidan “the”." },
+    { type: "artikl", q: "Samarkand is a famous city in ___ Uzbekistan.", options: ["an", "the", "a", "— (artiklsiz)"], answer: 3, note: "Oddiy davlat nomlari oldidan artikl qo‘yilmaydi." },
+    { type: "artikl", q: "___ Alps are very beautiful mountains.", options: ["An", "The", "A", "— (artiklsiz)"], answer: 1, note: "Tog‘ tizmalari oldidan “the”." },
+    { type: "artikl", q: "Last summer we visited ___ Amir Temur Museum in Tashkent.", options: ["an", "the", "a", "— (artiklsiz)"], answer: 1, note: "Muzey nomlari oldidan “the”." },
+    { type: "artikl", q: "My uncle lives in ___ south of Uzbekistan.", options: ["an", "the", "a", "— (artiklsiz)"], answer: 1, note: "“The north/south/east/west of ...” — “the” bilan." },
+    { type: "artikl", q: "My cousin studies at ___ Oxford University.", options: ["an", "the", "a", "— (artiklsiz)"], answer: 3, note: "“Joy nomi + University” ko‘rinishidagi nomlarda artikl yo‘q." },
+    { type: "artikl", q: "There is a big bookshop on ___ Navoi Street.", options: ["an", "the", "a", "— (artiklsiz)"], answer: 3, note: "Ko‘cha nomlari oldidan artikl qo‘yilmaydi." },
+    { type: "artikl", q: "At night we can see stars in ___ sky.", options: ["an", "the", "a", "— (artiklsiz)"], answer: 1, note: "Yagona narsa (sky, sun, moon) oldidan “the”." },
+    { type: "artikl", q: "___ President of Uzbekistan lives in Tashkent.", options: ["An", "The", "A", "— (artiklsiz)"], answer: 1, note: "Bitta mamlakatning yagona prezidenti, aniq: “The President”." },
+    { type: "artikl", q: "My aunt is ___ engineer.", options: ["an", "the", "a", "— (artiklsiz)"], answer: 0, note: "Kasb oldidan “a/an”; “engineer” unli tovush bilan: “an”." },
+    { type: "artikl", q: "Grandma, can you tell me ___ story?", options: ["an", "the", "a", "— (artiklsiz)"], answer: 2, note: "Birlikdagi sanaladigan ot, birinchi marta: “a story”." },
+    { type: "artikl", q: "Today is ___ fifth of May.", options: ["an", "the", "a", "— (artiklsiz)"], answer: 1, note: "Tartib son (“fifth”) oldidan “the”." },
+    { type: "artikl", q: "We went to a new café. ___ food was very tasty.", options: ["An", "The", "A", "— (artiklsiz)"], answer: 1, note: "O‘sha kafedagi ovqat, aniq: “The food”." },
+    { type: "zamon", q: "— Is your brother at home?\n— ___", options: ["No, he is.", "Yes, he.", "Yes, he is.", "No, he not."], answer: 2, note: "Qisqa javob: “Yes, he is.” yoki “No, he isn’t.”" },
+    { type: "zamon", q: "Listen! The baby ___.", options: ["cried", "is crying", "will cry", "cries"], answer: 1, note: "“Listen!” — hozir bo‘layotgan ish: Present Continuous." },
+    { type: "zamon", q: "I like books, but I ___ to the library very often.", options: ["don’t go", "doesn’t go", "don’t read", "don’t play"], answer: 0, note: "“I” bilan inkor: “don’t”; “go to the library” ibora." },
+    { type: "zamon", q: "Bobur is talking very fast. ___ you ___ him?", options: ["are / understand", "is / understanding", "does / understand", "do / understand"], answer: 3, note: "“Understand” holat fe’li, Continuous’da ishlatilmaydi; “you” bilan “Do”." },
+    { type: "zamon", q: "We ___ in this house since 2020.", options: ["has lived", "lives", "have lived", "living"], answer: 2, note: "“Since” bo‘lsa Present Perfect; “we” bilan “have lived”." },
+    { type: "zamon", q: "Our teacher came back from Samarkand two weeks ___.", options: ["last", "ago", "since", "yesterday"], answer: 1, note: "“Two weeks ago” — o‘tgan zamon." },
+    { type: "zamon", q: "Dilnoza ___ a nice bag in the shop yesterday.", options: ["buyed", "buy", "bought", "has bought"], answer: 2, note: "“Yesterday” — Past Simple; “buy” → “bought”." },
+    { type: "zamon", q: "Let’s go home. It ___ very dark now.", options: ["is", "are", "was", "were"], answer: 0, note: "“Now” — hozirgi zamon: “It is”." },
+    { type: "zamon", q: "While Mum ___ dinner, I was doing my homework.", options: ["cook", "is cooking", "was cooking", "has cooked"], answer: 2, note: "“While” bilan o‘tgan davomli zamon: “was cooking”." },
+    { type: "zamon", q: "Have you ever ___ a camel?", options: ["rode", "ride", "ridden", "riding"], answer: 2, note: "“Have you ever” + V3: “ride” → “ridden”." },
+    { type: "zamon", q: "Alisher Navoi lived in the 15th century. He ___ a great poet.", options: ["is", "was", "has been", "were"], answer: 1, note: "Gap o‘tmishdagi odam haqida: “was”." },
+    { type: "zamon", q: "— ___ have you known Madina?\n— For five years.", options: ["How long", "When", "Why", "What time"], answer: 0, note: "Javobda “for five years” (davomiylik) bor: “How long”." },
+    { type: "zamon", q: "I ___ my keys yesterday, but then I found them.", options: ["lose", "was lose", "lost", "was lost"], answer: 2, note: "“Yesterday” — Past Simple; “lose” → “lost”." },
+    { type: "zamon", q: "Don’t worry, I think you ___ pass the test.", options: ["are", "will", "do", "shall"], answer: 1, note: "“I think” bilan kelajak haqida taxmin: “will”." },
+    { type: "zamon", q: "I visited my grandparents ___ Sunday.", options: ["just", "ago", "last", "yesterday"], answer: 2, note: "“Last Sunday” — o‘tgan yakshanba." },
+    { type: "zamon", q: "Quyidagi qaysi gap Present Perfect zamonida?", options: ["She is reading a book.", "She reads books every day.", "She read a book yesterday.", "She has read this book."], answer: 3, note: "Present Perfect = have/has + V3: “has read”." },
+    { type: "zamon", q: "— Can I talk to Nodira?\n— Sorry, she isn’t here. She ___ to the shop.", options: ["has been", "have gone", "has gone", "goes"], answer: 2, note: "U do‘konga ketgan va hali qaytmagan: “has gone”." },
+    { type: "zamon", q: "___ the teacher came in, the pupils were talking.", options: ["When", "While", "How", "How long"], answer: 0, note: "Qisqa harakat (“came in”) uzun harakatni bo‘ldi: “When”." },
+    { type: "zamon", q: "The train to Bukhara ___ at 8:30 tomorrow morning. It’s in the timetable.", options: ["leave", "leaves", "leaving", "is leave"], answer: 1, note: "Jadval bo‘yicha bo‘ladigan ish: Present Simple, “it” bilan “leaves”." },
+    { type: "zamon", q: "— How ___ do you visit your grandparents?\n— Every weekend.", options: ["usually", "always", "often", "never"], answer: 2, note: "“How often ...?” — qanchalik tez-tez." },
+    { type: "zamon", q: "My father doesn’t ___ coffee.", options: ["drinking", "drank", "drink"], answer: 2, note: "“Doesn’t” + fe’lning 1-shakli." },
+    { type: "zamon", q: "Oh no! I have ___ my pen.", options: ["lose", "lost", "losing", "losed"], answer: 1, note: "“Have” + V3; “lose” → “lost”." },
+    { type: "zamon", q: "Did you ___ your homework yesterday?", options: ["to do", "doing", "did", "do"], answer: 3, note: "“Did” + fe’lning 1-shakli." },
+    { type: "zamon", q: "Paper ___ made from wood.", options: ["is", "are", "has", "did"], answer: 0, note: "Majhul nisbat, birlik: “Paper is made”." },
+    { type: "zamon", q: "Our classroom is ___ every day.", options: ["cleaning", "to clean", "cleaned", "did clean"], answer: 2, note: "Majhul nisbat: “is cleaned”." },
+    { type: "zamon", q: "Sorry, I don’t ___ this word. What does it mean?", options: ["know", "knowing", "knew", "to know"], answer: 0, note: "“Don’t” + fe’lning 1-shakli." },
+    { type: "zamon", q: "These pictures ___ painted many years ago.", options: ["were", "are", "have", "did"], answer: 0, note: "Majhul nisbat, o‘tgan zamon, ko‘plik: “were painted”." },
+    { type: "zamon", q: "My brothers ___ play football on Mondays.", options: ["aren’t", "don’t", "haven’t", "doesn’t"], answer: 1, note: "“My brothers” (they) + “don’t play”." },
+    { type: "zamon", q: "___ you seen my new bag?", options: ["Did", "Has", "Was", "Have"], answer: 3, note: "“Seen” — V3: “Have you seen?”" },
+    { type: "zamon", q: "My grandfather was ___ in Bukhara in 1950.", options: ["bear", "born", "borned", "to born"], answer: 1, note: "“Was born” — tug‘ilmoq." },
+    { type: "zamon", q: "___ Aziza finished her homework?", options: ["Has", "Have", "Did", "Were"], answer: 0, note: "“Aziza” (she) bilan: “Has ... finished”." },
+    { type: "zamon", q: "I am not hungry. I have just ___ my lunch.", options: ["eat", "ate", "eaten", "eating"], answer: 2, note: "“Have just” + V3: “eat” → “eaten”." },
+    { type: "zamon", q: "Take an umbrella. It is ___ now.", options: ["rain", "raining", "rained", "to rain"], answer: 1, note: "“Now” — Present Continuous: “is raining”." },
+    { type: "zamon", q: "Cotton is ___ in Uzbekistan.", options: ["grown", "grow", "to grow", "grew"], answer: 0, note: "Majhul nisbat: “is grown”." },
+    { type: "zamon", q: "When did Shahzoda ___ home yesterday?", options: ["came", "to come", "come", "coming"], answer: 2, note: "“Did” + fe’lning 1-shakli: “come”." },
+    { type: "zamon", q: "I am often ___ to birthday parties.", options: ["invite", "invited", "inviting", "to invite"], answer: 1, note: "Majhul nisbat: “am invited”." },
+    { type: "zamon", q: "When ___ this bridge built?", options: ["is", "did", "has", "was"], answer: 3, note: "Majhul nisbat, o‘tgan zamon: “was built”." },
+    { type: "zamon", q: "It was ___ when we left school, so we took a taxi.", options: ["rain", "rained", "to rain", "raining"], answer: 3, note: "Past Continuous: “was raining”." },
+    { type: "zamon", q: "I ___ go to school on Sundays.", options: ["am not", "does not", "was not", "do not"], answer: 3, note: "Odat haqida, “I” bilan inkor: “do not go”." },
+    { type: "zamon", q: "This mosque ___ 500 years ago.", options: ["built", "builded", "was built", "did build"], answer: 2, note: "Majhul nisbat, o‘tgan zamon: “was built”." },
+    { type: "fel", q: "I enjoy ___ books.", options: ["read", "reading", "to read", "readed"], answer: 1, note: "“Enjoy” dan keyin -ing shakli keladi." },
+    { type: "fel", q: "My sister is interested in ___ pictures.", options: ["draw", "to draw", "drew", "drawing"], answer: 3, note: "Predlog (“in”) dan keyin -ing." },
+    { type: "fel", q: "Would you like ___ some tea?", options: ["have", "having", "to have", "had"], answer: 2, note: "“Would like” + to." },
+    { type: "fel", q: "___ is good for your health.", options: ["Swim", "Swam", "Swimming", "Swims"], answer: 2, note: "Gap boshida ega bo‘lib kelgan fe’l -ing oladi." },
+    { type: "fel", q: "My brother wants ___ a doctor.", options: ["be", "to be", "being", "been"], answer: 1, note: "“Want” + to." },
+    { type: "fel", q: "My parents let me ___ to the park alone.", options: ["go", "to go", "going", "went"], answer: 0, note: "“Let” dan keyin “to”siz fe’l." },
+    { type: "fel", q: "I don’t mind ___ the dishes.", options: ["washing", "wash", "to wash", "washed"], answer: 0, note: "“Don’t mind” + -ing." },
+    { type: "fel", q: "We hope ___ the match tomorrow.", options: ["win", "winning", "won", "to win"], answer: 3, note: "“Hope” + to." },
+    { type: "fel", q: "My friend suggested ___ to the zoo.", options: ["go", "to go", "going", "went"], answer: 2, note: "“Suggest” + -ing." },
+    { type: "fel", q: "Kamron has decided ___ English every day.", options: ["learning", "learn", "to learn", "learnt"], answer: 2, note: "“Decide” + to." }
   ]
 },
 {
@@ -384,7 +461,7 @@ const TESTS = [
 {
 const app = document.getElementById('app');
 const LET = 'ABCD';
-const TYPES = { grammar: 'Grammatika', vocab: 'Lug‘at', reading: 'O‘qish' };
+const TYPES = { grammar: 'Grammatika', vocab: 'Lug‘at', reading: 'O‘qish', ot: 'Otlar (is/are)', artikl: 'Artikllar', zamon: 'Zamonlar', fel: 'Fe’l shakllari' };
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const testById = id => TESTS.find(t => t.id === id);
 const pad = n => String(n).padStart(2, '0');
@@ -517,7 +594,7 @@ function home() {
         <p>Har bir testdan keyin umumiy ball, bo‘limlar bo‘yicha natija va har bir savolning to‘g‘ri javobi chiqadi.</p>
       </div>
       <div class="feat">
-        <div><i style="--k:#5b3df0">📊</i><b>Bo‘limlar bo‘yicha natija</b><span>Grammatika, lug‘at va o‘qish alohida</span></div>
+        <div><i style="--k:#5b3df0">📊</i><b>Bo‘limlar bo‘yicha natija</b><span>Har bir mavzu bo‘yicha alohida</span></div>
         <div><i style="--k:#0c8f8f">⏱</i><b>Imtihondagidek vaqt</b><span>Vaqtni to‘g‘ri taqsimlashga o‘rganadi</span></div>
         <div><i style="--k:#e8573b">🔍</i><b>Xatolar tahlili</b><span>To‘g‘ri javob va bergan javob yonma-yon</span></div>
         <div><i style="--k:#d99a00">📱</i><b>Telefonda qulay</b><span>Kompyuter shart emas</span></div>
@@ -534,7 +611,7 @@ function home() {
   </main>
   <footer><div class="wrap">
     <a class="logo" href="#">${logoSvg}Edunity</a>
-    <p>Hozircha saytda namunaviy savollar turibdi. Grammatika, lug‘at va o‘qish savollari aralash beriladi.</p>
+    <p>Prezident maktabi bo‘limida 98 ta savoldan har safar tasodifiy 20 tasi chiqadi. Boshqa bo‘limlarda hozircha namunaviy savollar turibdi.</p>
   </div></footer>`;
 }
 
@@ -545,8 +622,16 @@ function start(id) {
   const n = Math.min(t.count, all.length);
   let qs = all;
   if (n < all.length) {
-    for (let i = all.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [all[i], all[j]] = [all[j], all[i]]; }
-    qs = all.slice(0, n).sort((a, b) => a - b);
+    // har bir bo'limdan (type) savollar soniga mos ulushda tasodifiy tanlanadi
+    const shuffle = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+    const groups = {};
+    all.forEach(i => (groups[t.questions[i].type] = groups[t.questions[i].type] || []).push(i));
+    const keys = Object.keys(groups);
+    const share = keys.map(k => ({ k, exact: n * groups[k].length / all.length }));
+    share.forEach(x => x.take = Math.floor(x.exact));
+    let left = n - share.reduce((s, x) => s + x.take, 0);
+    shuffle(share).sort((a, b) => (b.exact - b.take) - (a.exact - a.take)).forEach(x => { if (left > 0) { x.take++; left--; } });
+    qs = share.flatMap(x => shuffle(groups[x.k].slice()).slice(0, x.take)).sort((a, b) => a - b);
   }
   const now = Date.now();
   S = { screen: 'test', id, qs, ans: Array(n).fill(null), cur: 0, startAt: now, endAt: now + t.minutes * 60000 };
@@ -673,6 +758,7 @@ function resultView() {
         ${p ? `<div class="pt">Matn: ${esc(p.title)}</div>` : ''}
         <div class="qt">${esc(q.q)}</div>
         <div class="ans">${q.options.map((o, j) => `<div class="${j === q.answer ? 'r' : j === a ? 'w' : ''}"><b>${LET[j]}</b><span>${esc(o)}</span>${j === q.answer ? '<small>To‘g‘ri javob</small>' : j === a ? '<small>Sizning javobingiz</small>' : ''}</div>`).join('')}</div>
+        ${q.note ? `<div class="note">💡 ${esc(q.note)}</div>` : ''}
       </div>`;
     }).join('')}
     </section>
