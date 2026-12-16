@@ -52,9 +52,10 @@ a{color:inherit}
 .hero .main{position:relative;z-index:2;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:28px;align-items:center;padding-top:clamp(8px,3vw,36px)}
 .pill{display:inline-flex;align-items:center;gap:8px;background:rgb(255 255 255 / .16);border:1px solid rgb(255 255 255 / .3);border-radius:999px;padding:6px 14px 6px 8px;font-weight:700;font-size:14px}
 .pill i{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--sun);color:#1d2340;font-style:normal;font-size:13px}
-.hero h1{font-size:clamp(38px,6.2vw,66px);margin:18px 0 0}
+.hero h1{font-size:clamp(38px,6.2vw,66px);margin:18px 0 0;line-height:1.12}
 .hero h1 .hl{position:relative;white-space:nowrap;color:var(--sun)}
-.hero h1 .hl svg{position:absolute;left:0;right:0;bottom:-.12em;width:100%;height:.32em}
+.hero h1 .hl svg{position:absolute;left:0;right:0;bottom:-.06em;width:100%;height:.2em;z-index:-1}
+.hero h1 .hl{z-index:0;display:inline-block}
 .hero .lead{font-size:clamp(17px,1.8vw,19px);max-width:31em;opacity:.95;margin:18px 0 0}
 .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
 .trust{display:flex;flex-wrap:wrap;gap:10px 18px;margin-top:24px;font-weight:700;font-size:15px}
@@ -119,7 +120,7 @@ a{color:inherit}
 .price{margin-top:clamp(40px,6vw,72px);position:relative;border-radius:clamp(26px,4vw,40px);padding:3px;background:linear-gradient(120deg,var(--sun),var(--pink),var(--brand2),var(--brand))}
 .price .in{background:var(--card);border-radius:calc(clamp(26px,4vw,40px) - 3px);padding:clamp(24px,4vw,42px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;gap:20px 32px;align-items:center}
 .price .sum{font-family:"Baloo 2",sans-serif;font-size:clamp(40px,5vw,56px);font-weight:800;line-height:1}
-.price .sum small{font-family:Nunito,sans-serif;font-size:17px;font-weight:700;color:var(--mute)}
+.price .sum small{white-space:nowrap;font-family:Nunito,sans-serif;font-size:17px;font-weight:700;color:var(--mute)}
 .price .lbl{font-weight:800;color:var(--brand2);font-size:15px;margin-bottom:6px}
 .price ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
 .price li{display:flex;gap:10px;align-items:center;font-weight:700}
@@ -288,7 +289,7 @@ const TESTS = [
   name: "Prezident maktabi",
   short: "P",
   color: "#1d5bd8",
-  about: "Kengroq grammatika, lugʻat va matnni tushunish savollari.",
+  about: "Kengroq grammatika, lug‘at va matnni tushunish savollari.",
   count: 20,
   minutes: 40,
   passages: {
@@ -383,7 +384,7 @@ const TESTS = [
 {
 const app = document.getElementById('app');
 const LET = 'ABCD';
-const TYPES = { grammar: 'Grammatika', vocab: 'Lugʻat', reading: 'Oʻqish' };
+const TYPES = { grammar: 'Grammatika', vocab: 'Lug‘at', reading: 'O‘qish' };
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const testById = id => TESTS.find(t => t.id === id);
 const pad = n => String(n).padStart(2, '0');
@@ -406,7 +407,7 @@ const ICONS = {
 const ICON_FALLBACK = t => `<svg viewBox="0 0 96 96" aria-hidden="true"><circle cx="48" cy="48" r="34" fill="#fff"/><text x="48" y="62" text-anchor="middle" font-family="Baloo 2,sans-serif" font-weight="800" font-size="42" fill="#1d2340">${esc(t.short || '?')}</text></svg>`;
 const iconFor = t => ICONS[t.id] || ICON_FALLBACK(t);
 
-const owl = `<svg viewBox="0 0 460 410" role="img" aria-label="Kitob ustida qalam ushlagan quvnoq boyoʻgʻli">
+const owl = `<svg viewBox="0 0 460 410" role="img" aria-label="Kitob ustida qalam ushlagan quvnoq boyo‘g‘li">
 <circle cx="236" cy="214" r="168" fill="#fff" opacity=".08"/>
 <circle cx="236" cy="214" r="122" fill="#fff" opacity=".08"/>
 <ellipse cx="236" cy="384" rx="150" ry="14" fill="#160c5a" opacity=".3"/>
@@ -471,7 +472,6 @@ function home() {
   return `<header class="hero">
     <span class="deco" style="font-size:180px;left:-30px;top:120px">A</span>
     <span class="deco" style="font-size:120px;right:6%;top:-10px">?</span>
-    <span class="deco" style="font-size:90px;left:46%;bottom:30px">abc</span>
     <nav class="top"><div class="wrap">
       <a class="logo" href="#" aria-label="Edunity bosh sahifa">${logoSvg}Edunity</a>
       <div class="links"><a href="#testlar">Testlar</a><a href="#qanday">Qanday ishlaydi</a><a href="#narx">Narx</a></div>
@@ -480,15 +480,15 @@ function home() {
       <div>
         <span class="pill up"><i>★</i>5-sinfga kirish imtihoniga tayyorlov</span>
         <h1 class="up d1">Ingliz tilidan imtihonga <span class="hl">quvnoq<svg viewBox="0 0 200 20" preserveAspectRatio="none" aria-hidden="true"><path d="M4 14C50 4 150 4 196 12" fill="none" stroke="#ff6fa5" stroke-width="7" stroke-linecap="round"/></svg></span> tayyorlov</h1>
-        <p class="lead up d2">Maktabingizni tanlang, testni vaqt ichida yeching va natijangizni darhol koʻring. Har bir xato ustida birga ishlaymiz.</p>
-        <div class="cta up d3"><a class="btn sun" href="#testlar">Testni boshlash →</a><a class="btn ghost" href="#narx">Narxni koʻrish</a></div>
-        <div class="trust up d3"><span><b>3</b>ta maktab boʻlimi</span><span><b>⏱</b>Vaqtli test</span><span><b>✓</b>Har bir javob tahlili</span></div>
+        <p class="lead up d2">Maktabingizni tanlang, testni vaqt ichida yeching va natijangizni darhol ko‘ring. Har bir xato ustida birga ishlaymiz.</p>
+        <div class="cta up d3"><a class="btn sun" href="#testlar">Testni boshlash →</a><a class="btn ghost" href="#narx">Narxni ko‘rish</a></div>
+        <div class="trust up d3"><span><b>3</b>ta maktab bo‘limi</span><span><b>⏱</b>Vaqtli test</span><span><b>✓</b>Har bir javob tahlili</span></div>
       </div>
       <div class="art up d1">${owl}</div>
     </div>
   </header>
   <main class="wrap">
-    <section class="cards" id="testlar" aria-label="Maktab boʻlimlari">
+    <section class="cards" id="testlar" aria-label="Maktab bo‘limlari">
     ${TESTS.map(t => `<article class="card" style="--c:${esc(t.color)}">
       <div class="pic">${iconFor(t)}</div>
       <div class="body">
@@ -504,37 +504,37 @@ function home() {
       <span class="kicker">Qanday ishlaydi</span>
       <h2>Uch qadamda tayyor</h2>
       <div class="steps">
-        <div class="step" style="--k:#ffe08a"><span class="n">1</span><div class="ic">${STEP_ICONS[0]}</div><h3>Maktabni tanlang</h3><p>Har bir boʻlimda oʻz testi va vaqti bor.</p></div>
+        <div class="step" style="--k:#ffe08a"><span class="n">1</span><div class="ic">${STEP_ICONS[0]}</div><h3>Maktabni tanlang</h3><p>Har bir bo‘limda o‘z testi va vaqti bor.</p></div>
         <div class="step" style="--k:#bdf0dc"><span class="n">2</span><div class="ic">${STEP_ICONS[1]}</div><h3>Vaqt ichida yeching</h3><p>Savollarni xohlagan tartibda yeching, raqamlar orqali istalgan savolga qayting.</p></div>
-        <div class="step" style="--k:#ffd0e1"><span class="n">3</span><div class="ic">${STEP_ICONS[2]}</div><h3>Natijani koʻring</h3><p>Vaqt tugasa, test oʻzi yakunlanadi. Har bir savolning toʻgʻri javobi koʻrsatiladi.</p></div>
+        <div class="step" style="--k:#ffd0e1"><span class="n">3</span><div class="ic">${STEP_ICONS[2]}</div><h3>Natijani ko‘ring</h3><p>Vaqt tugasa, test o‘zi yakunlanadi. Har bir savolning to‘g‘ri javobi ko‘rsatiladi.</p></div>
       </div>
     </section>
 
     <section class="parents">
       <div>
         <span class="kicker">Ota-onalar uchun</span>
-        <h2>Farzandingiz qayerda turganini aniq koʻrasiz</h2>
-        <p>Har bir testdan keyin umumiy ball, boʻlimlar boʻyicha natija va har bir savolning toʻgʻri javobi chiqadi.</p>
+        <h2>Farzandingiz qayerda turganini aniq ko‘rasiz</h2>
+        <p>Har bir testdan keyin umumiy ball, bo‘limlar bo‘yicha natija va har bir savolning to‘g‘ri javobi chiqadi.</p>
       </div>
       <div class="feat">
-        <div><i style="--k:#5b3df0">📊</i><b>Boʻlimlar boʻyicha natija</b><span>Grammatika, lugʻat va oʻqish alohida</span></div>
-        <div><i style="--k:#0c8f8f">⏱</i><b>Imtihondagidek vaqt</b><span>Vaqtni toʻgʻri taqsimlashga oʻrganadi</span></div>
-        <div><i style="--k:#e8573b">🔍</i><b>Xatolar tahlili</b><span>Toʻgʻri javob va bergan javob yonma-yon</span></div>
+        <div><i style="--k:#5b3df0">📊</i><b>Bo‘limlar bo‘yicha natija</b><span>Grammatika, lug‘at va o‘qish alohida</span></div>
+        <div><i style="--k:#0c8f8f">⏱</i><b>Imtihondagidek vaqt</b><span>Vaqtni to‘g‘ri taqsimlashga o‘rganadi</span></div>
+        <div><i style="--k:#e8573b">🔍</i><b>Xatolar tahlili</b><span>To‘g‘ri javob va bergan javob yonma-yon</span></div>
         <div><i style="--k:#d99a00">📱</i><b>Telefonda qulay</b><span>Kompyuter shart emas</span></div>
       </div>
     </section>
 
     <section class="price" id="narx">
       <div class="in">
-        <div><div class="lbl">Oylik obuna</div><div class="sum">59 000 soʻm <small>/ oyiga</small></div></div>
-        <ul><li>Uchala maktab boʻlimi</li><li>Cheksiz testlar</li><li>Har bir savol tahlili</li></ul>
-        <span class="soon">⏳ Toʻlov tez orada</span>
+        <div><div class="lbl">Oylik obuna</div><div class="sum">59 000 so‘m <small>/ oyiga</small></div></div>
+        <ul><li>Uchala maktab bo‘limi</li><li>Cheksiz testlar</li><li>Har bir savol tahlili</li></ul>
+        <span class="soon">⏳ To‘lov tez orada</span>
       </div>
     </section>
   </main>
   <footer><div class="wrap">
     <a class="logo" href="#">${logoSvg}Edunity</a>
-    <p>Hozircha saytda namunaviy savollar turibdi. Grammatika, lugʻat va oʻqish savollari aralash beriladi.</p>
+    <p>Hozircha saytda namunaviy savollar turibdi. Grammatika, lug‘at va o‘qish savollari aralash beriladi.</p>
   </div></footer>`;
 }
 
@@ -649,18 +649,18 @@ function resultView() {
   const t = testById(S.id), r = score(S);
   const pct = r.n ? Math.round(r.ok / r.n * 100) : 0;
   const em = pct >= 85 ? '🏆' : pct >= 60 ? '🌟' : '💪';
-  const msg = pct >= 85 ? 'Aʼlo natija!' : pct >= 60 ? 'Yaxshi natija' : 'Koʻproq mashq qilish kerak';
-  const sub = pct >= 85 ? 'Imtihonga yaxshi tayyorgarlik koʻrinib turibdi.' : pct >= 60 ? 'Xato qilingan savollarni koʻrib chiqing va yana urinib koʻring.' : 'Quyidagi tahlildan toʻgʻri javoblarni oʻrganib, testni qayta topshiring.';
+  const msg = pct >= 85 ? 'A’lo natija!' : pct >= 60 ? 'Yaxshi natija' : 'Ko‘proq mashq qilish kerak';
+  const sub = pct >= 85 ? 'Imtihonga yaxshi tayyorgarlik ko‘rinib turibdi.' : pct >= 60 ? 'Xato qilingan savollarni ko‘rib chiqing va yana urinib ko‘ring.' : 'Quyidagi tahlildan to‘g‘ri javoblarni o‘rganib, testni qayta topshiring.';
   const blank = S.ans.filter(a => a === null).length;
   return `<div style="--c:${esc(t.color)}">
   <header class="rtop">${pct >= 60 ? confetti() : ''}<div class="wrap">
     <div class="ring" style="--p:${pct}"><div><b>${r.ok}/${r.n}</b><span>${pct}%</span></div></div>
-    <div><div class="em" aria-hidden="true">${em}</div><h1>${msg}</h1><p>${esc(t.name)} · ${r.n} tadan ${r.ok} ta toʻgʻri. ${sub}</p>
-    <div class="stats">${S.timeUp ? '<span>⏰ Vaqt tugadi</span>' : ''}<span>Sarflangan vaqt: ${fmtUsed(S.used)}</span><span>Notoʻgʻri: ${r.n - r.ok - blank}</span><span>Javobsiz: ${blank}</span></div></div>
+    <div><div class="em" aria-hidden="true">${em}</div><h1>${msg}</h1><p>${esc(t.name)} · ${r.n} tadan ${r.ok} ta to‘g‘ri. ${sub}</p>
+    <div class="stats">${S.timeUp ? '<span>⏰ Vaqt tugadi</span>' : ''}<span>Sarflangan vaqt: ${fmtUsed(S.used)}</span><span>Noto‘g‘ri: ${r.n - r.ok - blank}</span><span>Javobsiz: ${blank}</span></div></div>
   </div></header>
   <main class="wrap">
     <section class="rbox">
-      <h2>Boʻlimlar boʻyicha</h2>
+      <h2>Bo‘limlar bo‘yicha</h2>
       <div class="cats">${Object.keys(TYPES).filter(k => r.by[k]).map(k => `<div class="cat"><span>${TYPES[k]}</span><div class="track"><i style="width:${r.by[k].ok / r.by[k].n * 100}%"></i></div><em>${r.by[k].ok}/${r.by[k].n}</em></div>`).join('')}</div>
       <div class="acts"><button class="btn c again" id="again">Qayta topshirish</button><button class="btn line" id="home">Bosh sahifa</button></div>
     </section>
@@ -669,10 +669,10 @@ function resultView() {
       const q = t.questions[qi], a = S.ans[i], good = a === q.answer;
       const p = q.passage && t.passages && t.passages[q.passage];
       return `<div class="item ${good ? 'ok' : 'no'}">
-        <div class="top"><span>${i + 1}-savol</span><span class="type">${esc(TYPES[q.type] || q.type)}</span><span class="mark">${good ? '✓ Toʻgʻri' : a === null ? 'Javob berilmagan' : '✗ Notoʻgʻri'}</span></div>
+        <div class="top"><span>${i + 1}-savol</span><span class="type">${esc(TYPES[q.type] || q.type)}</span><span class="mark">${good ? '✓ To‘g‘ri' : a === null ? 'Javob berilmagan' : '✗ Noto‘g‘ri'}</span></div>
         ${p ? `<div class="pt">Matn: ${esc(p.title)}</div>` : ''}
         <div class="qt">${esc(q.q)}</div>
-        <div class="ans">${q.options.map((o, j) => `<div class="${j === q.answer ? 'r' : j === a ? 'w' : ''}"><b>${LET[j]}</b><span>${esc(o)}</span>${j === q.answer ? '<small>Toʻgʻri javob</small>' : j === a ? '<small>Sizning javobingiz</small>' : ''}</div>`).join('')}</div>
+        <div class="ans">${q.options.map((o, j) => `<div class="${j === q.answer ? 'r' : j === a ? 'w' : ''}"><b>${LET[j]}</b><span>${esc(o)}</span>${j === q.answer ? '<small>To‘g‘ri javob</small>' : j === a ? '<small>Sizning javobingiz</small>' : ''}</div>`).join('')}</div>
       </div>`;
     }).join('')}
     </section>
@@ -713,7 +713,7 @@ app.addEventListener('click', e => {
     case 'next': return go(S.cur + 1);
     case 'fin': {
       const left = S.ans.filter(a => a === null).length;
-      return modal('Testni yakunlaysizmi?', left ? `Javob berilmagan savollar: ${left} ta. Yakunlagandan keyin javoblarni oʻzgartirib boʻlmaydi.` : 'Barcha savollarga javob berdingiz.', 'Yakunlash', 'Davom etish', () => finish(false), left ? '🤔' : '🎉');
+      return modal('Testni yakunlaysizmi?', left ? `Javob berilmagan savollar: ${left} ta. Yakunlagandan keyin javoblarni o‘zgartirib bo‘lmaydi.` : 'Barcha savollarga javob berdingiz.', 'Yakunlash', 'Davom etish', () => finish(false), left ? '🤔' : '🎉');
     }
     case 'exit': return modal('Testdan chiqasizmi?', 'Javoblaringiz saqlanmaydi va natija hisoblanmaydi.', 'Chiqish', 'Davom etish', () => { S = { screen: 'home' }; render(); window.scrollTo(0, 0); }, '👋');
     case 'again': case 'again2': return start(S.id);
