@@ -284,13 +284,105 @@ footer p{margin:0;color:var(--mute);font-size:14px;max-width:40em}
              passage: "id" }       // faqat o'qish savollari uchun
      ===================================================================== -->
 <script>
+// Olmosh va sifat savollari: Prezident va Al-Xorazmiy bo'limlarida birga ishlatiladi
+const OLMOSH_SIFAT = [
+  { type: "olmosh", q: "Look! That is ___ house, and the blue car is ours too.", options: ["we", "us", "our", "ours"], answer: 2, note: "Otdan oldin egalik olmoshi: “our house”." },
+  { type: "olmosh", q: "Do ___ want some juice, Aziz?", options: ["he", "she", "you", "it"], answer: 2, note: "Aziz bilan gaplashyapmiz, unga “you” deymiz: “Do you want”." },
+  { type: "olmosh", q: "My grandparents live in Bukhara. I visit ___ every summer.", options: ["they", "their", "our", "them"], answer: 3, note: "Fe’ldan keyin to‘ldiruvchi olmosh: “visit them”." },
+  { type: "olmosh", q: "This book isn’t mine. Is it ___, Malika?", options: ["you", "your", "yours", "yourself"], answer: 2, note: "Otsiz turgan egalik olmoshi: “yours”." },
+  { type: "olmosh", q: "— What’s ___? — It’s a pencil case.", options: ["these", "those", "this", "they"], answer: 2, note: "“What’s” (what is) birlikda: “What’s this?”" },
+  { type: "olmosh", q: "Dilnoza is ill. Let’s call ___ after school.", options: ["she", "her", "hers", "he"], answer: 1, note: "Fe’ldan keyin to‘ldiruvchi olmosh: “call her”." },
+  { type: "olmosh", q: "My sister and ___ go to the same school.", options: ["me", "I", "mine", "my"], answer: 1, note: "Gapda ega bo‘lib kelgan: “My sister and I go ...”." },
+  { type: "olmosh", q: "I like ___ new trainers.", options: ["that", "this", "these", "one"], answer: 2, note: "“Trainers” ko‘plikda, yaqindagi narsa: “these”." },
+  { type: "olmosh", q: "I don’t eat carrots. I don’t like ___.", options: ["it", "they", "them", "its"], answer: 2, note: "“Carrots” ko‘plik, fe’ldan keyin: “them”." },
+  { type: "olmosh", q: "She wants to play with us, but ___ don’t want to play with ___.", options: ["us / she", "we / her", "we / she", "she / us"], answer: 1, note: "Ega o‘rnida “we”, predlogdan keyin “her”." },
+  { type: "olmosh", q: "Nilufar is going to the cinema and I’m going with ___.", options: ["she", "I", "me", "her"], answer: 3, note: "Predlogdan keyin to‘ldiruvchi olmosh: “with her”." },
+  { type: "olmosh", q: "He wants the books. Please give ___ to ___.", options: ["them / him", "they / he", "he / them", "it / him"], answer: 0, note: "“Books” → “them”, “to” dan keyin “him”." },
+  { type: "olmosh", q: "___ favourite colour is green. I wear it a lot.", options: ["His", "Me", "My", "Their"], answer: 2, note: "Keyingi gapda “I”, demak “My favourite colour”." },
+  { type: "olmosh", q: "My aunt bought a new phone and put it in ___ pocket.", options: ["it", "its", "she", "her"], answer: 3, note: "Xolamning cho‘ntagi: egalik olmoshi “her”." },
+  { type: "olmosh", q: "— ___ bag is this? — It’s Sardor’s.", options: ["What", "Who", "Whose", "Where"], answer: 2, note: "Kimniki ekanini so‘rash: “Whose bag?”" },
+  { type: "olmosh", q: "We know their phone number, but they don’t know ___.", options: ["ours", "our", "we", "us"], answer: 0, note: "Otsiz egalik olmoshi: “ours” (our number)." },
+  { type: "olmosh", q: "Bekzod is a friend of ___.", options: ["me", "my", "mine", "I"], answer: 2, note: "“A friend of mine” turg‘un ibora." },
+  { type: "olmosh", q: "My cousins are coming today. I’ve heard a lot of good things about ___.", options: ["their", "them", "they", "our"], answer: 1, note: "Predlogdan keyin to‘ldiruvchi olmosh: “about them”." },
+  { type: "olmosh", q: "Our neighbours have two cats, but I don’t know ___ names.", options: ["their", "theirs", "them", "they"], answer: 0, note: "Otdan oldin egalik olmoshi: “their names”." },
+  { type: "olmosh", q: "— Which is your bag? — ___ is the red one.", options: ["My", "I", "Me", "Mine"], answer: 3, note: "Otsiz egalik olmoshi: “Mine is the red one”." },
+  { type: "olmosh", q: "I cut ___ with a knife while I was cooking.", options: ["me", "myself", "I", "my"], answer: 1, note: "Harakat o‘zimga qaytsa: “myself”." },
+  { type: "olmosh", q: "Be careful with the hot tea! Don’t burn ___.", options: ["you", "yourself", "your", "me"], answer: 1, note: "Buyruq gapda o‘zingni kuydirma: “yourself”." },
+  { type: "olmosh", q: "Laziz and Otabek are best friends. They sit next to ___ in class.", options: ["themselves", "their", "each other", "ourselves"], answer: 2, note: "Bir-birining yonida: “each other”." },
+  { type: "olmosh", q: "There are three girls, and all the ___ bags are pink.", options: ["girl", "girls", "girl’s", "girls’"], answer: 3, note: "Ko‘plikdagi egalik: “girls’ bags”." },
+  { type: "olmosh", q: "— Where is my pencil? — You’re holding ___ in your hand!", options: ["its", "them", "it", "it’s"], answer: 2, note: "Bitta narsa, fe’ldan keyin: “holding it”." },
+  { type: "olmosh", q: "Rustam is a driver, but ___ brother is a pilot.", options: ["her", "his", "he", "him"], answer: 1, note: "Rustamning akasi: “his brother”." },
+  { type: "olmosh", q: "My parents are on holiday, so I’m at home by ___.", options: ["myself", "me", "I", "my"], answer: 0, note: "“By myself” — yolg‘iz o‘zim." },
+  { type: "olmosh", q: "Children, you can make the sandwiches ___. I’m busy.", options: ["you", "yourself", "yourselves", "themselves"], answer: 2, note: "Bolalar (ko‘plik): “yourselves”." },
+  { type: "olmosh", q: "Do you like ___ jeans? I got them yesterday.", options: ["this", "that", "these", "one"], answer: 2, note: "“Jeans” ko‘plik: “these jeans”." },
+  { type: "olmosh", q: "These pencils are broken. Have you got any new ___?", options: ["one", "ones", "this", "that"], answer: 1, note: "Ko‘plikdagi otni takrorlamaslik uchun: “ones”." },
+  { type: "olmosh", q: "We saw ___ birds in the garden this morning.", options: ["some", "any", "much", "none"], answer: 0, note: "Darak gapda: “some birds”." },
+  { type: "olmosh", q: "Could you give me ___ paper, please? I want to draw.", options: ["some", "any", "many", "few"], answer: 0, note: "Iltimos so‘raganda: “some”." },
+  { type: "olmosh", q: "— How many sweets are left? — ___. We ate them all.", options: ["Any", "No", "None", "Many"], answer: 2, note: "Hech biri qolmadi, ot yo‘q: “None”." },
+  { type: "olmosh", q: "There are ___ clouds in the sky today.", options: ["no", "not", "none", "any"], answer: 0, note: "“There are” + no + ot: “no clouds”." },
+  { type: "olmosh", q: "Jamshid doesn’t have ___ brothers or sisters.", options: ["no", "not", "none", "any"], answer: 3, note: "Inkor gapda: “any”." },
+  { type: "olmosh", q: "The room was empty. ___ was there.", options: ["Anybody", "Nobody", "Somebody", "Nothing"], answer: 1, note: "Xona bo‘sh, hech kim yo‘q: “Nobody”." },
+  { type: "olmosh", q: "I don’t know ___ about computers.", options: ["anybody", "something", "anything", "somebody"], answer: 2, note: "Inkor gapda narsa haqida: “anything”." },
+  { type: "olmosh", q: "My uncle works ___ in the north of Uzbekistan.", options: ["something", "anywhere", "anybody", "somewhere"], answer: 3, note: "Darak gapda joy: “somewhere”." },
+  { type: "olmosh", q: "Did ___ call me while I was out?", options: ["something", "anywhere", "anyone", "nothing"], answer: 2, note: "Odam haqida so‘roq: “anyone”." },
+  { type: "olmosh", q: "Last Sunday it snowed ___.", options: ["all day", "all days", "everyday", "each days"], answer: 0, note: "Kun bo‘yi: “all day”." },
+  { type: "olmosh", q: "It’s a nice park. It’s quiet and there are flowers ___.", options: ["everybody", "everywhere", "everyone", "everyday"], answer: 1, note: "Hamma joyda: “everywhere”." },
+  { type: "olmosh", q: "My grandfather walks in the park ___ morning.", options: ["all", "some", "any", "every"], answer: 3, note: "Har kuni ertalab: “every morning”." },
+  { type: "olmosh", q: "Some of ___ are going to the museum tomorrow.", options: ["we", "our", "us", "I"], answer: 2, note: "“Of” dan keyin to‘ldiruvchi olmosh: “some of us”." },
+  { type: "olmosh", q: "My grandmother has lived in this village ___ her life.", options: ["some", "all", "no", "every"], answer: 1, note: "Butun umri: “all her life”." },
+  { type: "olmosh", q: "I invited ten classmates to my party, but ___ of them came because of the snow.", options: ["some", "all", "none", "every"], answer: 2, note: "Qor sabab hech kim kelmadi: “none of them”." },
+  { type: "olmosh", q: "— Which T-shirt do you want, the red one or the green one? — I like ___ of them. They’re both ugly.", options: ["neither", "either", "both", "some"], answer: 0, note: "Ikkalasi ham yoqmaydi: “neither of them”." },
+  { type: "olmosh", q: "My cousin reads a lot. She knows ___ about history.", options: ["a lot of", "a lot", "many", "not"], answer: 1, note: "Otsiz: “a lot”; “a lot of” dan keyin ot kerak." },
+  { type: "olmosh", q: "We didn’t buy ___ presents this year.", options: ["much", "a lot", "some", "many"], answer: 3, note: "Sanaladigan ko‘plik ot, inkor gap: “many presents”." },
+  { type: "olmosh", q: "She is very busy. She has ___ free time.", options: ["little", "a little", "few", "a few"], answer: 0, note: "Sanalmaydigan ot, juda kam: “little time”." },
+  { type: "olmosh", q: "Our village is small. There are very ___ shops, so we go to the city.", options: ["little", "few", "a few", "a little"], answer: 1, note: "Sanaladigan ot, juda kam: “very few shops”." },
+  { type: "olmosh", q: "We stayed in Khiva for two days, and it was sunny on ___ days.", options: ["neither", "either", "both", "some"], answer: 2, note: "Ikkala kun ham: “both days”." },
+  { type: "olmosh", q: "— When did you visit Samarkand? — ___ weeks ago.", options: ["Few", "A few", "Little", "A little"], answer: 1, note: "Bir necha hafta oldin: “A few weeks ago”." },
+  { type: "olmosh", q: "The test was easy. I didn’t have ___ trouble with it.", options: ["many", "much", "a lot", "a few"], answer: 1, note: "Sanalmaydigan ot, inkor gap: “much trouble”." },
+  { type: "olmosh", q: "We can’t buy a ticket. ___ the tickets are sold.", options: ["Some", "Most", "All", "Any"], answer: 2, note: "Hammasi sotilgan: “All the tickets”." },
+  { type: "olmosh", q: "Let’s start the lesson. Everybody ___ here.", options: ["are", "were", "has", "is"], answer: 3, note: "“Everybody” birlikda: “is”." },
+  { type: "olmosh", q: "— Why are you crying? — There’s ___ in my eye.", options: ["something", "anything", "somebody", "everything"], answer: 0, note: "Darak gapda narsa: “something”." },
+  { type: "olmosh", q: "I’m hungry. I want ___ to eat.", options: ["something", "anything", "some", "any"], answer: 0, note: "Darak gapda: “something to eat”." },
+  { type: "olmosh", q: "— Which boy is your brother? — ___ with a blue cap.", options: ["Ones", "Somebody", "The one", "Anybody"], answer: 2, note: "Bitta aniq bola: “The one with ...”." },
+  { type: "sifat", q: "A bike is ___ than a car.", options: ["cheap", "cheaper", "the cheapest", "most cheap"], answer: 1, note: "“Than” bilan qiyosiy daraja: “cheaper”." },
+  { type: "sifat", q: "Our village is ___ than the city because it has many trees and flowers.", options: ["more beautiful", "most beautiful", "beautifully", "the most beautiful"], answer: 0, note: "Uzun sifat + than: “more beautiful”." },
+  { type: "sifat", q: "Shoxrux is ___ boy in our class.", options: ["taller", "tall", "the tallest", "tallest"], answer: 2, note: "Sinfdagi eng baland: “the tallest”." },
+  { type: "sifat", q: "The library is ___ from my house than the school.", options: ["further", "farer", "far", "the furthest"], answer: 0, note: "“Far” → “further” (than bilan)." },
+  { type: "sifat", q: "Let’s go by metro. It is ___ than going by taxi.", options: ["more easy", "easy", "easyer", "easier"], answer: 3, note: "“Easy” → “easier” (y → i)." },
+  { type: "sifat", q: "This is ___ restaurant in our town.", options: ["expensiver", "the most expensive", "most expensive", "more expensive"], answer: 1, note: "Shahardagi eng qimmat: “the most expensive”." },
+  { type: "sifat", q: "It’s an ___ watch.", options: ["more expensive", "most expensive", "expensive", "expensiver"], answer: 2, note: "Qiyos yo‘q, oddiy daraja: “an expensive watch”." },
+  { type: "sifat", q: "Our school is ___. It was built last year.", options: ["new", "newer", "newest", "more new"], answer: 0, note: "Qiyos yo‘q, oddiy daraja: “new”." },
+  { type: "sifat", q: "Many people in that country are very ___.", options: ["richer", "the richest", "rich", "richest"], answer: 2, note: "“Very” + oddiy daraja: “very rich”." },
+  { type: "sifat", q: "These apples are very ___ because Mum picked them this morning.", options: ["fresher", "freshest", "the freshest", "fresh"], answer: 3, note: "“Very” + oddiy daraja: “very fresh”." },
+  { type: "sifat", q: "___ mountain in the world is Everest.", options: ["Highest", "Higher", "The highest", "High"], answer: 2, note: "Orttirma daraja “the” bilan: “The highest”." },
+  { type: "sifat", q: "In Uzbekistan, ___ day of the year is in December.", options: ["hottest", "the hottest", "shortest", "the shortest"], answer: 3, note: "Dekabrda kun eng qisqa; orttirma daraja “the” bilan: “the shortest”." },
+  { type: "sifat", q: "The blue whale is ___ animal in the world.", options: ["bigger", "the biggest", "bad", "the worst"], answer: 1, note: "Dunyodagi eng katta: “the biggest”." },
+  { type: "sifat", q: "This is ___ building in our town. It is 900 years old.", options: ["newest", "older", "the oldest", "newer"], answer: 2, note: "Eng qadimgi: “the oldest”." },
+  { type: "sifat", q: "Yesterday was ___ day of my life. I lost my phone and missed the bus.", options: ["badder", "baddest", "the worst", "worse"], answer: 2, note: "“Bad” → “the worst”." },
+  { type: "sifat", q: "My grandmother can knit very ___.", options: ["quick", "quickly", "quickest", "the quickest"], answer: 1, note: "Fe’lni tasvirlaydi, ravish: “quickly”." },
+  { type: "sifat", q: "Everyone loved the concert because the children sang ___.", options: ["wonderfully", "wonderful", "the most wonderful", "wonderfuller"], answer: 0, note: "Fe’lni tasvirlaydi, ravish: “wonderfully”." },
+  { type: "sifat", q: "You can get to the park ___ by bus.", options: ["hardly", "easy", "easily", "easiest"], answer: 2, note: "Fe’lni tasvirlaydi, ravish: “easily”." },
+  { type: "sifat", q: "Don’t drive so ___!", options: ["fastly", "fast", "faster", "the fastest"], answer: 1, note: "“Fast” ravish ham “fast”; “fastly” so‘zi yo‘q." },
+  { type: "sifat", q: "I studied a lot, so I did the test very ___.", options: ["good", "well", "better", "bad"], answer: 1, note: "“Good” ning ravishi: “well”." },
+  { type: "sifat", q: "I fell asleep. The cartoon was very ___.", options: ["bored", "boring", "worried", "worrying"], answer: 1, note: "Narsa zeriktiradi: “boring” (-ing)." },
+  { type: "sifat", q: "I find maths very ___.", options: ["interesting", "interested", "enjoyed", "enjoying"], answer: 0, note: "Fan qiziqarli: “interesting” (-ing)." },
+  { type: "sifat", q: "Aziza was ___ with her low mark.", options: ["enjoying", "boring", "disappointed", "disappointing"], answer: 2, note: "Odam his qiladi: “disappointed” (-ed)." },
+  { type: "sifat", q: "Grandpa told us a very ___ story, and we laughed a lot.", options: ["amused", "tired", "tiring", "amusing"], answer: 3, note: "Hikoya kuldiradi: “amusing” (-ing)." },
+  { type: "sifat", q: "Sanjar has nothing to do. He feels ___.", options: ["boring", "bored", "amazing", "disappointing"], answer: 1, note: "Odam zerikadi: “bored” (-ed)." },
+  { type: "sifat", q: "I want to buy this jacket, but it’s ___ expensive for me.", options: ["too", "enough", "most", "more"], answer: 0, note: "Haddan tashqari: “too expensive”." },
+  { type: "sifat", q: "I can’t lift this box. It’s ___ heavy.", options: ["enough", "more", "most", "too"], answer: 3, note: "Haddan tashqari og‘ir: “too heavy”." },
+  { type: "sifat", q: "We couldn’t all sit at the table because it wasn’t big ___.", options: ["too", "enough", "better", "worse"], answer: 1, note: "Sifatdan keyin: “big enough”." },
+  { type: "sifat", q: "Madina didn’t win the race because she wasn’t fast ___.", options: ["enough", "too", "more", "most"], answer: 0, note: "Sifatdan keyin: “fast enough”." },
+  { type: "sifat", q: "Don’t swim in the river. It’s ___ deep.", options: ["enough", "too", "most", "more"], answer: 1, note: "Haddan tashqari chuqur: “too deep”." }
+];
+
 const TESTS = [
 {
   id: "prezident",
   name: "Prezident maktabi",
   short: "P",
   color: "#1d5bd8",
-  about: "Grammatika: otlar, artikllar, zamonlar va fe’l shakllari. 98 ta savoldan har safar 20 tasi.",
+  about: "Grammatika: otlar, artikllar, olmoshlar, sifatlar, zamonlar va fe’l shakllari. 186 ta savoldan har safar 20 tasi.",
   count: 20,
   minutes: 40,
   passages: {},
@@ -392,7 +484,8 @@ const TESTS = [
     { type: "fel", q: "I don’t mind ___ the dishes.", options: ["washing", "wash", "to wash", "washed"], answer: 0, note: "“Don’t mind” + -ing." },
     { type: "fel", q: "We hope ___ the match tomorrow.", options: ["win", "winning", "won", "to win"], answer: 3, note: "“Hope” + to." },
     { type: "fel", q: "My friend suggested ___ to the zoo.", options: ["go", "to go", "going", "went"], answer: 2, note: "“Suggest” + -ing." },
-    { type: "fel", q: "Kamron has decided ___ English every day.", options: ["learning", "learn", "to learn", "learnt"], answer: 2, note: "“Decide” + to." }
+    { type: "fel", q: "Kamron has decided ___ English every day.", options: ["learning", "learn", "to learn", "learnt"], answer: 2, note: "“Decide” + to." },
+    ...OLMOSH_SIFAT
   ]
 },
 {
@@ -400,29 +493,11 @@ const TESTS = [
   name: "Al-Xorazmiy maktabi",
   short: "X",
   color: "#0c8f8f",
-  about: "Ixtisoslashgan va Prezident maktabi testlariga yaqin savollar.",
+  about: "Grammatika: olmoshlar va sifatlar. 88 ta savoldan har safar 15 tasi.",
   count: 15,
   minutes: 35,
-  passages: {
-    fair: { title: "Sunny Hill School Fair", text: "Date: Friday, 14 May\nTime: 2 pm – 5 pm\nPlace: the school playground\n\nThere will be games, music and a cake stall. Tickets cost 5,000 sum for children and 10,000 sum for adults. All the money will buy new books for the school library. Please bring your own water bottle!" }
-  },
-  questions: [
-    { type: "grammar", q: "She ___ a new bike last week.", options: ["buy", "buys", "buying", "bought"], answer: 3 },
-    { type: "grammar", q: "I can't find ___ pencil. Can I use yours?", options: ["my", "me", "I", "mine"], answer: 0 },
-    { type: "grammar", q: "How ___ milk is there in the fridge?", options: ["many", "much", "any", "some"], answer: 1 },
-    { type: "grammar", q: "Tom is the ___ boy in our class.", options: ["tall", "taller", "more tall", "tallest"], answer: 3 },
-    { type: "grammar", q: "They ___ TV now. They are doing their homework.", options: ["aren't watching", "don't watch", "isn't watching", "not watching"], answer: 0 },
-    { type: "grammar", q: "The cat is sleeping ___ the sofa.", options: ["on", "at", "of", "to"], answer: 0 },
-    { type: "vocab", q: "Which month comes after March?", options: ["February", "May", "April", "June"], answer: 2 },
-    { type: "vocab", q: "You wear ___ on your feet.", options: ["gloves", "a hat", "shoes", "a scarf"], answer: 2 },
-    { type: "vocab", q: "A baby cat is called a ___.", options: ["puppy", "kitten", "calf", "lamb"], answer: 1 },
-    { type: "vocab", q: "Choose the correct spelling.", options: ["beautifull", "beatiful", "butiful", "beautiful"], answer: 3 },
-    { type: "reading", passage: "fair", q: "Where is the fair?", options: ["in the library", "in the playground", "in a classroom", "in the park"], answer: 1 },
-    { type: "reading", passage: "fair", q: "How long is the fair?", options: ["two hours", "three hours", "four hours", "five hours"], answer: 1 },
-    { type: "reading", passage: "fair", q: "How much is a ticket for a child?", options: ["5,000 sum", "10,000 sum", "15,000 sum", "It is free."], answer: 0 },
-    { type: "reading", passage: "fair", q: "What will the money buy?", options: ["cakes", "toys", "library books", "water bottles"], answer: 2 },
-    { type: "reading", passage: "fair", q: "What should visitors bring with them?", options: ["a cake", "a book", "a ball", "a water bottle"], answer: 3 }
-  ]
+  passages: {},
+  questions: [...OLMOSH_SIFAT]
 },
 {
   id: "ixtisos",
@@ -461,7 +536,7 @@ const TESTS = [
 {
 const app = document.getElementById('app');
 const LET = 'ABCD';
-const TYPES = { grammar: 'Grammatika', vocab: 'Lug‘at', reading: 'O‘qish', ot: 'Otlar (is/are)', artikl: 'Artikllar', zamon: 'Zamonlar', fel: 'Fe’l shakllari' };
+const TYPES = { grammar: 'Grammatika', vocab: 'Lug‘at', reading: 'O‘qish', ot: 'Otlar (is/are)', artikl: 'Artikllar', zamon: 'Zamonlar', fel: 'Fe’l shakllari', olmosh: 'Olmoshlar', sifat: 'Sifatlar' };
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const testById = id => TESTS.find(t => t.id === id);
 const pad = n => String(n).padStart(2, '0');
@@ -611,7 +686,7 @@ function home() {
   </main>
   <footer><div class="wrap">
     <a class="logo" href="#">${logoSvg}Edunity</a>
-    <p>Prezident maktabi bo‘limida 98 ta savoldan har safar tasodifiy 20 tasi chiqadi. Boshqa bo‘limlarda hozircha namunaviy savollar turibdi.</p>
+    <p>Har urinishda savollar tasodifiy tanlanadi: Prezident maktabi bo‘limida 186 ta savoldan 20 tasi, Al-Xorazmiy bo‘limida 88 ta savoldan 15 tasi. Ixtisoslashgan bo‘limda hozircha namunaviy savollar turibdi.</p>
   </div></footer>`;
 }
 
