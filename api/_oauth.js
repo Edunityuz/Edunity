@@ -57,6 +57,8 @@ function make(name) {
   const P = PROVIDERS[name];
   return L.handler(async (req, res) => {
     const origin = L.siteOrigin(req);
+    // www.edunity.uz dan kirilsa, asosiy manzilga o'tamiz: Telegram va Google'da bitta manzil ro'yxatdan o'tgan
+    if (/^https:\/\/www\.edunity\.uz$/.test(origin)) return L.redirect(res, 'https://edunity.uz' + req.url);
     const redirectUri = `${origin}/api/auth/${name}`;
     const url = new URL(req.url, origin);
     const sp = url.searchParams;
