@@ -1,0 +1,8 @@
+{
+  "name": "edunity",
+  "private": true,
+  "description": "Edunity: ingliz tili testlari sayti (statik index.html + /api funksiyalari)",
+  "dependencies": {
+    "pg": "^8.16.3"
+  }
+}

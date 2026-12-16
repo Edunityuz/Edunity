@@ -1,0 +1,33 @@
+// GET  /api/me            -> kim kirgan (yoki null) va qaysi kirish usullari yoqilgan
+// POST /api/me {action:"logout"}                       -> chiqish
+// POST /api/me {action:"profile", childName, targetSchool} -> farzand ismi va maqsad maktab
+const L = require('./_lib');
+
+const SCHOOLS = ['', 'prezident', 'xorazmiy', 'ixtisos'];
+
+module.exports = L.handler(async (req, res) => {
+  const providers = L.providers();
+  if (req.method === 'GET') {
+    if (!L.dbConfigured()) return L.json(res, 200, { user: null, providers, ready: false });
+    const u = await L.currentUser(req);
+    let sub = false;
+    if (u) sub = (await L.q(`select 1 from edunity.subscription_requests where user_id = $1`, [u.id])).rowCount > 0;
+    return L.json(res, 200, { user: L.publicUser(u), waitlist: sub, providers, ready: true });
+  }
+  if (req.method !== 'POST') return L.json(res, 405, { error: 'method' });
+  if (!L.sameOrigin(req)) return L.json(res, 403, { error: 'origin' });
+  const b = await L.readBody(req);
+  if (b.action === 'logout') {
+    if (L.dbConfigured()) await L.endSession(req, res);
+    return L.json(res, 200, { ok: true });
+  }
+  if (b.action === 'profile') {
+    const u = await L.currentUser(req);
+    if (!u) return L.json(res, 401, { error: 'login' });
+    const child = String(b.childName || '').trim().replace(/\s+/g, ' ').slice(0, 60);
+    const school = SCHOOLS.includes(b.targetSchool) ? b.targetSchool : '';
+    await L.q(`update edunity.users set child_name = $2, target_school = $3 where id = $1`, [u.id, child || null, school || null]);
+    return L.json(res, 200, { ok: true });
+  }
+  return L.json(res, 400, { error: 'action' });
+});

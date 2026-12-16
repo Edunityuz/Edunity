@@ -239,6 +239,84 @@ footer p{margin:0;color:var(--mute);font-size:14px;max-width:40em}
 .item .note{margin-top:10px;font-size:15px;color:var(--mute);line-height:1.45}
 .ans small{margin-left:auto;font-size:13px;font-weight:800;white-space:nowrap}
 
+/* hisob: kirish, natijalar, obuna */
+.acc{display:flex;align-items:center;gap:8px}
+.btn.sm{min-height:42px;padding:0 16px;font-size:15px;border-radius:13px;gap:8px}
+.btn.sun.sm{box-shadow:0 4px 0 #d99a00}
+.me{display:inline-flex;align-items:center;gap:8px;min-height:42px;padding:0 14px 0 5px;border-radius:999px;background:rgb(255 255 255 / .16);border:2px solid rgb(255 255 255 / .4);color:#fff;font-weight:800;font-size:15px;max-width:220px}
+.me .av{flex:none;width:32px;height:32px;border-radius:50%;background:var(--sun);color:#1d2340;display:grid;place-items:center;font-family:"Baloo 2",sans-serif;font-size:17px;overflow:hidden}
+.me .av img{width:100%;height:100%;object-fit:cover}
+.me .nm{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.signup{margin:14px 0 0;font-size:15px;opacity:.95}
+.signup button{color:var(--sun);font-weight:800;text-decoration:underline;text-underline-offset:3px;padding:0}
+.price .side{display:grid;gap:10px;justify-items:center}
+.price .side .btn{min-width:210px}
+.price .side .soon{padding:6px 14px;font-size:14px}
+.done-pill{display:inline-flex;align-items:center;gap:8px;background:var(--okbg);color:var(--ok);font-weight:800;border-radius:999px;padding:10px 18px;font-size:15px}
+.dlg.wide{max-width:460px;text-align:left}
+.dlg.wide h3{text-align:center}
+.dlg.wide .em,.dlg.wide>p{text-align:center}
+.dlg .x{position:absolute;top:10px;right:10px;width:40px;height:40px;border-radius:12px;font-size:22px;color:var(--mute)}
+.dlg{position:relative}
+.dlg .stack{display:grid;gap:12px;margin-top:6px}
+.dlg .stack .btn{width:100%}
+.btn.tg{background:#229ed9;color:#fff;box-shadow:0 5px 0 #1a7fae}
+.btn.gg{background:#fff;color:#1d2340;border:2px solid var(--line);box-shadow:0 4px 0 var(--line)}
+.btn.tg svg,.btn.gg svg{width:24px;height:24px;flex:none}
+.btn[aria-disabled="true"]{opacity:.5;pointer-events:none}
+.fine{font-size:13.5px;color:var(--mute);margin:14px 0 0;text-align:center}
+.fld{display:grid;gap:6px;margin-top:14px;font-weight:800;font-size:15px}
+.fld input,.fld select{font:inherit;font-weight:700;color:var(--ink);border:2px solid var(--line);border-radius:14px;min-height:50px;padding:0 14px;background:#fff;width:100%}
+.fld input:focus,.fld select:focus{outline:3px solid var(--sun);outline-offset:1px;border-color:var(--brand)}
+.dlg .row.mt{margin-top:20px}
+.sumbox{text-align:center;background:var(--panel);border-radius:18px;padding:16px;margin:4px 0 14px}
+.sumbox b{display:block;font-family:"Baloo 2",sans-serif;font-size:40px;line-height:1.05}
+.sumbox small{color:var(--mute);font-weight:700}
+.dlg ul.ben{list-style:none;margin:0 0 14px;padding:0;display:grid;gap:8px}
+.dlg ul.ben li{display:flex;gap:10px;align-items:center;font-weight:700}
+.dlg ul.ben li::before{content:"✓";flex:none;display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--okbg);color:var(--ok);font-size:14px;font-weight:800}
+.dlg .soon{display:flex;justify-content:center;white-space:normal;text-align:center}
+.save{display:flex;align-items:center;gap:12px;flex-wrap:wrap;border-radius:16px;padding:12px 14px;margin-top:18px;font-weight:800;font-size:15.5px;background:var(--panel)}
+.save.ok{background:var(--okbg);color:var(--ok)}
+.save.bad{background:var(--badbg);color:var(--bad)}
+.save .btn{min-height:42px;padding:0 16px;font-size:15px;margin-left:auto}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:30;background:#1d2340;color:#fff;font-weight:800;border-radius:16px;padding:12px 18px;box-shadow:var(--shadow);max-width:calc(100% - 32px);animation:tin .3s both}
+@keyframes tin{from{opacity:0;transform:translate(-50%,14px)}}
+/* natijalar sahifasi */
+.rhead{background:linear-gradient(140deg,#2f45e8 0%,#5b3df0 48%,#9b3ef0 100%);color:#fff;padding-bottom:70px;border-radius:0 0 clamp(26px,5vw,48px) clamp(26px,5vw,48px)}
+.rhead h1{font-size:clamp(32px,4.8vw,48px);margin-top:8px}
+.rhead p{margin:8px 0 0;opacity:.92}
+.rhead .back{display:inline-flex;align-items:center;gap:6px;color:#fff;font-weight:800;padding:8px 0}
+.tsum{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:-48px;position:relative;z-index:2}
+.tsum .box{background:var(--card);border-radius:var(--r);box-shadow:var(--shadow);padding:18px;border-top:6px solid var(--c)}
+.tsum h3{font-size:20px}
+.tsum .nums{display:flex;gap:14px;margin-top:10px;flex-wrap:wrap}
+.tsum .nums div{display:grid}
+.tsum .nums b{font-family:"Baloo 2",sans-serif;font-size:28px;line-height:1.1;color:var(--c)}
+.tsum .nums span{font-size:13px;color:var(--mute);font-weight:700}
+.spark{display:flex;align-items:flex-end;gap:4px;height:44px;margin-top:12px}
+.spark i{flex:1;max-width:18px;border-radius:5px 5px 2px 2px;background:color-mix(in srgb,var(--c) 70%,#fff);min-height:4px}
+.tsum .none{color:var(--mute);font-size:15px;margin:10px 0 0}
+.hist h2{font-size:26px;margin:30px 0 12px}
+.att{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:center;background:var(--card);border:2px solid var(--line);border-radius:18px;padding:12px 14px;margin-bottom:10px}
+.att .pc{width:58px;height:58px;border-radius:16px;display:grid;place-items:center;font-family:"Baloo 2",sans-serif;font-weight:800;font-size:20px;color:#fff;background:var(--c)}
+.att b{display:block}
+.att small{color:var(--mute);font-weight:700;font-size:14px}
+.att .sc{font-weight:800;text-align:right;white-space:nowrap}
+.att .sc small{display:block}
+.empty{background:var(--card);border-radius:var(--r);border:2px dashed var(--line);padding:28px;text-align:center;margin-top:24px}
+.empty p{color:var(--mute);margin:8px 0 18px}
+@media(max-width:900px){.tsum{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){
+ .acc .reg,.acc .nm,.acc .lbl{display:none}
+ .me{padding:0 5px}
+ .price .side{justify-items:stretch}
+ .save .btn{margin-left:0;width:100%}
+ .att{grid-template-columns:auto minmax(0,1fr)}
+ .att .sc{grid-column:2;text-align:left}
+ .att .sc small{display:inline;margin-left:6px}
+}
+
 @media(max-width:900px){
  .hero .main{grid-template-columns:minmax(0,1fr)}
  .art{order:-1;max-width:420px;margin:0 auto -6px;width:100%}
@@ -629,13 +707,15 @@ function home() {
     <nav class="top"><div class="wrap">
       <a class="logo" href="#" aria-label="Edunity bosh sahifa">${logoSvg}Edunity</a>
       <div class="links"><a href="#testlar">Testlar</a><a href="#qanday">Qanday ishlaydi</a><a href="#narx">Narx</a></div>
+      <div class="acc" id="acc">${accBar()}</div>
     </div></nav>
     <div class="wrap main">
       <div>
         <span class="pill up"><i>★</i>5-sinfga kirish imtihoniga tayyorlov</span>
         <h1 class="up d1">Ingliz tilidan imtihonga <span class="hl">quvnoq<svg viewBox="0 0 200 20" preserveAspectRatio="none" aria-hidden="true"><path d="M4 14C50 4 150 4 196 12" fill="none" stroke="#ff6fa5" stroke-width="7" stroke-linecap="round"/></svg></span> tayyorlov</h1>
         <p class="lead up d2">Maktabingizni tanlang, testni vaqt ichida yeching va natijangizni darhol ko‘ring. Har bir xato ustida birga ishlaymiz.</p>
-        <div class="cta up d3"><a class="btn sun" href="#testlar">Testni boshlash →</a><a class="btn ghost" href="#narx">Narxni ko‘rish</a></div>
+        <div class="cta up d3"><a class="btn sun" href="#testlar">Testni boshlash →</a><button class="btn ghost" data-act="sub">Obuna bo‘lish</button></div>
+        <div id="signup">${signupLine()}</div>
         <div class="trust up d3"><span><b>3</b>ta maktab bo‘limi</span><span><b>⏱</b>Vaqtli test</span><span><b>✓</b>Har bir javob tahlili</span></div>
       </div>
       <div class="art up d1">${owl}</div>
@@ -682,7 +762,7 @@ function home() {
       <div class="in">
         <div><div class="lbl">Oylik obuna</div><div class="sum">59 000 so‘m <small>/ oyiga</small></div></div>
         <ul><li>Uchala maktab bo‘limi</li><li>Cheksiz testlar</li><li>Har bir savol tahlili</li></ul>
-        <span class="soon">⏳ To‘lov tez orada</span>
+        <div class="side" id="pside">${priceSide()}</div>
       </div>
     </section>
   </main>
@@ -785,6 +865,7 @@ function finish(timeUp) {
   const end = Math.min(Date.now(), S.endAt);
   S = { screen: 'result', id: S.id, qs: S.qs, ans: S.ans, timeUp: !!timeUp, used: end - S.startAt };
   render(); window.scrollTo(0, 0);
+  saveResult();
 }
 
 function score(st) {
@@ -824,6 +905,7 @@ function resultView() {
     <section class="rbox">
       <h2>Bo‘limlar bo‘yicha</h2>
       <div class="cats">${Object.keys(TYPES).filter(k => r.by[k]).map(k => `<div class="cat"><span>${TYPES[k]}</span><div class="track"><i style="width:${r.by[k].ok / r.by[k].n * 100}%"></i></div><em>${r.by[k].ok}/${r.by[k].n}</em></div>`).join('')}</div>
+      <div id="savebox">${saveBox()}</div>
       <div class="acts"><button class="btn c again" id="again">Qayta topshirish</button><button class="btn line" id="home">Bosh sahifa</button></div>
     </section>
     <section class="rev"><h2>Javoblar tahlili</h2>
@@ -843,6 +925,266 @@ function resultView() {
   </main></div>`;
 }
 
+/* ---------- hisob: kirish, natijalar, obuna ---------- */
+// A.ready = server (/api) ishlayapti; A.loaded = /api/me javobi keldi
+const A = { loaded: false, ready: false, user: null, providers: { telegram: false, google: false }, waitlist: false, results: null, resErr: false };
+const PENDING = 'ed_pending_results';
+const SCHOOL_NAMES = { prezident: 'Prezident maktabi', xorazmiy: 'Al-Xorazmiy maktabi', ixtisos: 'Ixtisoslashgan maktab' };
+const tgSvg = `<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#fff"/><path d="M5.4 11.7l11.3-4.4c.5-.2 1 .1.8.9l-1.9 9c-.1.6-.5.8-1.1.5l-3-2.2-1.4 1.4c-.2.2-.3.3-.6.3l.2-3.1 5.6-5.1c.2-.2 0-.3-.4-.1l-6.9 4.4-3-.9c-.6-.2-.6-.6.4-.7z" fill="#229ed9"/></svg>`;
+const ggSvg = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22.5 12.2c0-.8-.1-1.5-.2-2.2H12v4.2h5.9c-.3 1.4-1 2.5-2.2 3.3v2.7h3.5c2.1-1.9 3.3-4.7 3.3-8z" fill="#4285f4"/><path d="M12 23c3 0 5.5-1 7.2-2.7l-3.5-2.7c-1 .7-2.2 1.1-3.7 1.1-2.9 0-5.3-1.9-6.2-4.5H2.2v2.8C4 20.6 7.7 23 12 23z" fill="#34a853"/><path d="M5.8 14.2c-.2-.7-.4-1.4-.4-2.2s.1-1.5.4-2.2V7H2.2C1.4 8.5 1 10.2 1 12s.4 3.5 1.2 5l3.6-2.8z" fill="#fbbc05"/><path d="M12 5.4c1.6 0 3.1.6 4.2 1.7l3.1-3.1C17.5 2.1 15 1 12 1 7.7 1 4 3.4 2.2 7l3.6 2.8C6.7 7.3 9.1 5.4 12 5.4z" fill="#ea4335"/></svg>`;
+
+async function api(path, body) {
+  const opt = { credentials: 'same-origin', headers: { Accept: 'application/json' } };
+  if (body !== undefined) { opt.method = 'POST'; opt.headers['Content-Type'] = 'application/json'; opt.body = JSON.stringify(body); }
+  const r = await fetch(path, opt);
+  let data = null;
+  try { data = await r.json(); } catch {}
+  if (!r.ok) { const e = new Error((data && data.error) || 'http_' + r.status); e.status = r.status; throw e; }
+  return data || {};
+}
+
+const firstName = u => String((u && u.name) || '').trim().split(/\s+/)[0] || 'Hisob';
+const initial = u => (firstName(u)[0] || '?').toUpperCase();
+const pendingGet = () => { try { const a = JSON.parse(localStorage.getItem(PENDING) || '[]'); return Array.isArray(a) ? a : []; } catch { return []; } };
+const pendingSet = a => { try { a.length ? localStorage.setItem(PENDING, JSON.stringify(a.slice(-10))) : localStorage.removeItem(PENDING); } catch {} };
+
+function accBar() {
+  if (A.user) {
+    const av = A.user.photo ? `<img src="${esc(A.user.photo)}" alt="" referrerpolicy="no-referrer">` : esc(initial(A.user));
+    return `<button class="btn ghost sm" data-act="results" aria-label="Mening natijalarim">📊<span class="lbl">Mening natijalarim</span></button>
+      <button class="me" data-act="account" aria-label="Hisobim: ${esc(A.user.name)}"><span class="av">${av}</span><span class="nm">${esc(firstName(A.user))}</span></button>`;
+  }
+  return `<button class="btn ghost sm" data-act="login">Kirish</button><button class="btn sun sm reg" data-act="register">Ro‘yxatdan o‘tish</button>`;
+}
+function signupLine() {
+  if (A.user) return `<p class="signup">Salom, ${esc(firstName(A.user))}! Natijalaringiz saqlanib boradi. <button data-act="results">Mening natijalarim →</button></p>`;
+  return `<p class="signup">Ro‘yxatdan o‘tish bepul, natijalaringiz saqlanib boradi. <button data-act="register">Ro‘yxatdan o‘tish</button></p>`;
+}
+function priceSide() {
+  if (A.waitlist) return `<span class="done-pill">✓ Siz navbatdasiz</span><span class="soon">⏳ To‘lov tez orada</span>`;
+  return `<button class="btn c" style="--c:#7b3ff2" data-act="sub">Obuna bo‘lish</button><span class="soon">⏳ To‘lov tez orada</span>`;
+}
+function refreshAcc() {
+  const set = (id, html) => { const el = document.getElementById(id); if (el) el.innerHTML = html; };
+  set('acc', accBar()); set('signup', signupLine()); set('pside', priceSide()); set('savebox', saveBox());
+  if (S.screen === 'results') render();
+}
+
+function toast(text, ms = 3600) {
+  document.querySelectorAll('.toast').forEach(t => t.remove());
+  const t = document.createElement('div');
+  t.className = 'toast'; t.setAttribute('role', 'status'); t.textContent = text;
+  document.body.appendChild(t);
+  setTimeout(() => t.remove(), ms);
+}
+
+// umumiy oyna (dialog); ichidagi [data-act] tugmalar pastdagi umumiy ishlovchi orqali ishlaydi
+function sheet(html, opts = {}) {
+  document.querySelectorAll('.ov.acc-ov').forEach(o => o.remove());
+  const ov = document.createElement('div');
+  ov.className = 'ov acc-ov';
+  ov.innerHTML = `<div class="dlg wide" role="dialog" aria-modal="true" aria-labelledby="dlg-t"><button class="x" data-act="close" aria-label="Yopish">×</button>${html}</div>`;
+  document.body.appendChild(ov);
+  ov.addEventListener('click', e => { if (e.target === ov) ov.remove(); });
+  const f = ov.querySelector(opts.focus || '.btn, input');
+  if (f) f.focus();
+  return ov;
+}
+const closeSheet = () => document.querySelectorAll('.ov.acc-ov').forEach(o => o.remove());
+
+function loginSheet(mode = 'login', next = '') {
+  const reg = mode === 'register';
+  const q = next ? `?keyin=${encodeURIComponent(next)}` : '';
+  const pv = A.providers || {};
+  const none = !A.ready || (!pv.telegram && !pv.google);
+  const btn = (p, cls, icon, label) => pv[p] && A.ready
+    ? `<a class="btn ${cls}" href="/api/auth/${p}${q}">${icon}${label}</a>`
+    : `<span class="btn ${cls}" aria-disabled="true">${icon}${label} (tez orada)</span>`;
+  const why = next === 'sub' ? 'Obunaga yozilish uchun avval kiring.' : next === 'natija' ? 'Natijangizni saqlash uchun kiring.' : '';
+  sheet(`<div class="em" aria-hidden="true">${reg ? '🎒' : '👋'}</div>
+    <h3 id="dlg-t">${reg ? 'Ro‘yxatdan o‘tish' : 'Kirish'}</h3>
+    <p>${why ? esc(why) + ' ' : ''}${reg ? 'Bepul. Telegram yoki Google orqali bir bosishda hisob ochiladi va natijalar saqlanib boradi.' : 'Telegram yoki Google hisobingiz bilan kiring. Birinchi marta kirsangiz, hisob o‘zi ochiladi.'}</p>
+    <div class="stack">${btn('telegram', 'tg', tgSvg, 'Telegram orqali')}${btn('google', 'gg', ggSvg, 'Google orqali')}</div>
+    <p class="fine">${none ? 'Kirish hozir sozlanmoqda va tez orada ishga tushadi. Testlarni hozir ham kirmasdan yechish mumkin.' : 'Parol so‘ralmaydi. Saytga faqat ismingiz va profil rasmingiz o‘tadi.'}</p>`);
+}
+
+function profileForm(title, em, text, withLogout) {
+  const u = A.user || {};
+  sheet(`<div class="em" aria-hidden="true">${em}</div><h3 id="dlg-t">${esc(title)}</h3><p>${esc(text)}</p>
+    <label class="fld">Farzandingiz ismi <input id="pf-child" maxlength="60" autocomplete="off" placeholder="Masalan, Aziz" value="${esc(u.childName || '')}"></label>
+    <label class="fld">Qaysi maktabga tayyorlanmoqda?
+      <select id="pf-school"><option value="">Hali tanlanmagan</option>${Object.keys(SCHOOL_NAMES).map(k => `<option value="${k}"${u.targetSchool === k ? ' selected' : ''}>${SCHOOL_NAMES[k]}</option>`).join('')}</select></label>
+    <div class="row mt"><button class="btn line" data-act="${withLogout ? 'logout' : 'close'}">${withLogout ? 'Chiqish' : 'Keyinroq'}</button><button class="btn c" style="--c:#3b4cf0" data-act="save-profile">Saqlash</button></div>`, { focus: '#pf-child' });
+}
+const welcomeSheet = () => profileForm(`Xush kelibsiz, ${firstName(A.user)}!`, '🎉', 'Hisobingiz ochildi. Farzandingiz haqida yozib qo‘ysangiz, natijalar sahifasida ko‘rinadi (ixtiyoriy).', false);
+const accountSheet = () => profileForm(A.user ? A.user.name : 'Hisobim', '🦉', A.user && A.user.provider === 'google' ? 'Google orqali kirgansiz.' : 'Telegram orqali kirgansiz.', true);
+
+function subSheet(justJoined) {
+  const head = `<div class="em" aria-hidden="true">⭐</div><h3 id="dlg-t">Oylik obuna</h3>
+    <div class="sumbox"><b>59 000 so‘m</b><small>oyiga</small></div>
+    <ul class="ben"><li>Uchala maktab bo‘limi</li><li>Cheksiz testlar</li><li>Har bir savol tahlili</li><li>Natijalar tarixi</li></ul>`;
+  let tail;
+  if (A.waitlist) tail = `<p class="soon">${justJoined ? '✓ Navbatga yozildingiz!' : '✓ Siz navbatdasiz'}</p><p class="fine">To‘lov ochilganda shu yerda «To‘lash» tugmasi chiqadi. Hozircha barcha testlar ochiq.</p>`;
+  else if (A.user) tail = `<p class="soon">⏳ To‘lov tez orada ochiladi</p><div class="stack" style="margin-top:14px"><button class="btn c" style="--c:#7b3ff2" data-act="join">Navbatga yozilish</button></div><p class="fine">Navbatga yozilsangiz, to‘lov ochilishi bilan birinchilardan bo‘lib obuna bo‘lasiz. Hozir hech narsa to‘lanmaydi.</p>`;
+  else tail = `<p class="soon">⏳ To‘lov tez orada ochiladi</p><div class="stack" style="margin-top:14px"><button class="btn c" style="--c:#7b3ff2" data-act="login-sub">Kirib, navbatga yozilish</button></div><p class="fine">Hozircha barcha testlar ochiq va bepul.</p>`;
+  sheet(head + tail);
+}
+
+async function joinWaitlist(quiet) {
+  try {
+    await api('/api/subscribe', {});
+    A.waitlist = true; refreshAcc();
+    if (quiet) toast('✓ Obuna navbatiga yozildingiz'); else subSheet(true);
+  } catch (e) {
+    if (e.status === 401) { A.user = null; refreshAcc(); return loginSheet('login', 'sub'); }
+    toast('Navbatga yozib bo‘lmadi. Birozdan keyin qayta urinib ko‘ring.');
+  }
+}
+
+/* natijani saqlash */
+function resultRecord() {
+  const t = testById(S.id), r = score(S);
+  return { testId: t.id, testName: t.name, ok: r.ok, n: r.n, seconds: Math.round(S.used / 1000), timeUp: !!S.timeUp, by: r.by, at: new Date().toISOString() };
+}
+function saveBox() {
+  if (S.screen !== 'result' || !A.loaded || !A.ready) return '';
+  const st = S.save;
+  if (st === 'saved') return `<div class="save ok">✓ Natija «Mening natijalarim» sahifasiga saqlandi <button class="btn line" data-act="results">Ko‘rish</button></div>`;
+  if (st === 'saving') return `<div class="save">⏳ Natija saqlanmoqda…</div>`;
+  if (st === 'error') return `<div class="save bad">Natijani saqlab bo‘lmadi. <button class="btn line" data-act="retry-save">Qayta urinish</button></div>`;
+  if (!A.user) return `<div class="save">💾 Natijani saqlab, o‘sishni kuzatish uchun kiring <button class="btn c" style="--c:#3b4cf0" data-act="login-save">Kirish</button></div>`;
+  return '';
+}
+async function saveResult() {
+  if (S.screen !== 'result' || S.saved) return;
+  if (!S.rec) S.rec = resultRecord();
+  if (!A.loaded) return; // /api/me javobidan keyin qayta chaqiriladi
+  if (!A.user) { if (A.ready && !S.pendingStored) { pendingSet(pendingGet().concat([S.rec])); S.pendingStored = true; } return refreshAcc(); }
+  S.save = 'saving'; refreshAcc();
+  try {
+    await api('/api/results', S.rec);
+    S.saved = true; S.save = 'saved'; A.results = null;
+    if (S.pendingStored) { pendingSet(pendingGet().filter(x => x.at !== S.rec.at)); S.pendingStored = false; }
+  } catch (e) {
+    if (e.status === 401) { A.user = null; S.save = null; S.saved = false; refreshAcc(); return saveResult(); }
+    S.save = 'error';
+  }
+  refreshAcc();
+}
+async function flushPending() {
+  const list = pendingGet();
+  if (!list.length || !A.user) return 0;
+  try { const r = await api('/api/results', { results: list }); pendingSet([]); A.results = null; return r.saved || 0; } catch { return 0; }
+}
+
+/* mening natijalarim */
+async function openResults() {
+  S = { screen: 'results' }; render(); window.scrollTo(0, 0);
+  if (!A.user) return;
+  if (!A.results) {
+    try { A.results = (await api('/api/results')).results || []; A.resErr = false; }
+    catch (e) { if (e.status === 401) { A.user = null; refreshAcc(); } A.resErr = true; }
+    if (S.screen === 'results') render();
+  }
+}
+function fmtDate(iso) {
+  const d = new Date(iso);
+  return `${pad(d.getDate())}.${pad(d.getMonth() + 1)}.${d.getFullYear()} · ${pad(d.getHours())}:${pad(d.getMinutes())}`;
+}
+function resultsView() {
+  const who = A.user && A.user.childName ? `${esc(A.user.childName)}ning testlari` : 'Har bir urinish shu yerda saqlanadi';
+  let body;
+  if (!A.loaded) body = `<div class="empty"><p>Yuklanmoqda…</p></div>`;
+  else if (!A.user) body = `<div class="empty"><h3>Natijalarni ko‘rish uchun kiring</h3><p>Kirgandan keyin har bir test natijasi shu yerda saqlanib boradi.</p><button class="btn c" style="--c:#3b4cf0" data-act="login-res">Kirish</button></div>`;
+  else if (A.resErr) body = `<div class="empty"><h3>Natijalarni yuklab bo‘lmadi</h3><p>Internetni tekshirib, qayta urinib ko‘ring.</p><button class="btn line" data-act="results">Qayta urinish</button></div>`;
+  else if (!A.results) body = `<div class="empty"><p>Yuklanmoqda…</p></div>`;
+  else {
+    const rs = A.results;
+    const sum = TESTS.map(t => {
+      const mine = rs.filter(x => x.testId === t.id);
+      const last10 = mine.slice(0, 10).reverse();
+      return `<div class="box" style="--c:${esc(t.color)}"><h3>${esc(t.name)}</h3>${mine.length ? `
+        <div class="nums"><div><b>${mine.length}</b><span>urinish</span></div><div><b>${Math.max(...mine.map(x => x.pct))}%</b><span>eng yaxshi</span></div><div><b>${mine[0].pct}%</b><span>oxirgi</span></div></div>
+        <div class="spark" aria-label="Oxirgi urinishlar foizi">${last10.map(x => `<i style="height:${Math.max(4, x.pct)}%" title="${x.pct}%"></i>`).join('')}</div>`
+        : `<p class="none">Hali urinish yo‘q</p>`}</div>`;
+    }).join('');
+    const list = rs.length ? rs.map(x => {
+      const t = testById(x.testId);
+      return `<div class="att" style="--c:${esc(t ? t.color : '#3b4cf0')}"><span class="pc">${x.pct}%</span>
+        <div><b>${esc(x.testName || (t && t.name) || x.testId)}</b><small>${fmtDate(x.at)}</small></div>
+        <div class="sc">${x.ok}/${x.n} to‘g‘ri<small>${x.timeUp ? '⏰ vaqt tugadi' : fmtUsed((x.seconds || 0) * 1000)}</small></div></div>`;
+    }).join('') : `<div class="empty"><h3>Hali natija yo‘q</h3><p>Birinchi testni yeching, natija shu yerda paydo bo‘ladi.</p><button class="btn sun" data-act="home-tests">Testni boshlash</button></div>`;
+    body = `<section class="tsum">${sum}</section><section class="hist"><h2>Barcha urinishlar</h2>${list}</section>`;
+  }
+  return `<header class="rhead"><nav class="top"><div class="wrap">
+      <a class="logo" href="#" data-act="home" aria-label="Edunity bosh sahifa">${logoSvg}Edunity</a>
+      <div class="acc" id="acc">${accBar()}</div></div></nav>
+    <div class="wrap"><button class="back" data-act="home">← Bosh sahifa</button><h1>Mening natijalarim</h1><p>${who}</p></div></header>
+    <main class="wrap" style="padding-bottom:48px">${body}</main>`;
+}
+
+async function saveProfile() {
+  const child = (document.getElementById('pf-child') || {}).value || '';
+  const school = (document.getElementById('pf-school') || {}).value || '';
+  try {
+    await api('/api/me', { action: 'profile', childName: child, targetSchool: school });
+    A.user.childName = child.trim(); A.user.targetSchool = school;
+    closeSheet(); refreshAcc(); toast('Saqlandi');
+  } catch (e) { toast('Saqlab bo‘lmadi. Qayta urinib ko‘ring.'); }
+}
+async function logout() {
+  try { await api('/api/me', { action: 'logout' }); } catch {}
+  A.user = null; A.results = null; A.waitlist = false; closeSheet();
+  if (S.screen === 'results') { S = { screen: 'home' }; render(); } else refreshAcc();
+  toast('Hisobdan chiqdingiz');
+}
+
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-act]'); if (!b) return;
+  const act = b.dataset.act;
+  if (b.tagName === 'A' && act === 'home') e.preventDefault();
+  switch (act) {
+    case 'close': return closeSheet();
+    case 'login': return loginSheet('login');
+    case 'register': return loginSheet('register');
+    case 'login-sub': return loginSheet('login', 'sub');
+    case 'login-save': return loginSheet('login', 'natija');
+    case 'login-res': return loginSheet('login', 'natijalar');
+    case 'account': return accountSheet();
+    case 'save-profile': return saveProfile();
+    case 'logout': return logout();
+    case 'results': closeSheet(); if (S.screen === 'results' || A.resErr) A.results = null; A.resErr = false; return openResults();
+    case 'sub': return subSheet(false);
+    case 'join': return joinWaitlist(false);
+    case 'retry-save': return saveResult();
+    case 'home': closeSheet(); S = { screen: 'home' }; render(); window.scrollTo(0, 0); return;
+    case 'home-tests': S = { screen: 'home' }; render(); { const c = document.getElementById('testlar'); if (c) c.scrollIntoView(); } return;
+  }
+});
+
+async function loadMe() {
+  // kirishdan qaytganda manzil satridagi belgi: ?kirish=ok|bekor|xato|sozlanmagan
+  const sp = new URLSearchParams(location.search);
+  const back = sp.get('kirish'), isNew = sp.get('yangi') === '1', next = sp.get('keyin') || '';
+  if (back) history.replaceState(null, '', location.pathname + location.hash);
+  try {
+    const d = await api('/api/me');
+    A.ready = !!d.ready; A.user = d.user || null; A.providers = d.providers || A.providers; A.waitlist = !!d.waitlist;
+  } catch { A.ready = false; }
+  A.loaded = true;
+  refreshAcc();
+  if (S.screen === 'result') saveResult();
+  if (back === 'ok' && A.user) {
+    const n = await flushPending();
+    if (next === 'sub') { if (!A.waitlist) await joinWaitlist(isNew); else if (!isNew) subSheet(false); }
+    else if (next === 'natija' || next === 'natijalar') { await openResults(); if (n) toast(n === 1 ? 'Natijangiz saqlandi' : `${n} ta natija saqlandi`); }
+    else toast(`Xush kelibsiz, ${firstName(A.user)}!`);
+    if (isNew) welcomeSheet();
+  } else if (back === 'bekor') toast('Kirish bekor qilindi');
+  else if (back === 'sozlanmagan') toast('Bu kirish usuli hali sozlanmagan');
+  else if (back === 'xato' || back === 'ok') toast('Kirishda xatolik bo‘ldi. Qayta urinib ko‘ring.');
+}
+
 function render() {
   clearInterval(tick); tick = null;
   if (S.screen === 'test' && testById(S.id)) {
@@ -850,6 +1192,8 @@ function render() {
     tick = setInterval(updTimer, 500); updTimer();
   } else if (S.screen === 'result' && testById(S.id)) {
     app.innerHTML = resultView();
+  } else if (S.screen === 'results') {
+    app.innerHTML = resultsView();
   } else {
     S = { screen: 'home' }; app.innerHTML = home();
   }
@@ -895,10 +1239,10 @@ document.addEventListener('keydown', e => {
 document.addEventListener('visibilitychange', updTimer);
 
 window.claude?.hot?.snapshot?.(() => S);
-const boot = d => { if (d && d.screen) S = d; render(); };
+const boot = d => { if (d && d.screen) S = d; render(); loadMe(); };
 window.claude?.hot?.ready ? window.claude.hot.ready(boot) : boot(window.claude?.hot?.data ?? {});
 
-window.__test = { get S() { return S; }, start, pick, go, finish, score }; // sinov uchun
+window.__test = { get S() { return S; }, get A() { return A; }, start, pick, go, finish, score, loadMe, openResults }; // sinov uchun
 }
 </script>
 <script defer src="/_vercel/insights/script.js"></script>

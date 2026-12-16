@@ -1,0 +1,258 @@
+// Umumiy yordamchi kod: ma'lumotlar bazasi, sessiya (kirish) va javoblar.
+// "_" bilan boshlangan fayl Vercel'da alohida manzil bo'lmaydi.
+const crypto = require('crypto');
+const { Pool } = require('pg');
+
+const SESSION_COOKIE = 'ed_sess';
+const SESSION_DAYS = 60;
+
+/* ---------- ma'lumotlar bazasi ---------- */
+let pool = null;
+let ready = null;
+
+function dbUrl() {
+  return process.env.DATABASE_URL || process.env.POSTGRES_URL || '';
+}
+
+function getPool() {
+  if (pool) return pool;
+  const raw = dbUrl();
+  if (!raw) throw httpError(503, 'db_not_configured');
+  const u = new URL(raw);
+  const local = ['localhost', '127.0.0.1', ''].includes(u.hostname);
+  pool = new Pool({
+    host: u.hostname || undefined,
+    port: u.port ? Number(u.port) : 5432,
+    user: decodeURIComponent(u.username),
+    password: decodeURIComponent(u.password),
+    database: decodeURIComponent(u.pathname.replace(/^\//, '')) || 'postgres',
+    // Supabase pooler sertifikati zanjirida o'z CA'si bor, shuning uchun u yerda tekshiruv yumshatiladi
+    ssl: local ? false : { rejectUnauthorized: !/supabase\.(com|co)$/.test(u.hostname) },
+    max: 3,
+    idleTimeoutMillis: 10000,
+    connectionTimeoutMillis: 10000
+  });
+  return pool;
+}
+
+const SCHEMA = `
+create schema if not exists edunity;
+create table if not exists edunity.users (
+  id bigserial primary key,
+  provider text not null,
+  provider_id text not null,
+  name text,
+  username text,
+  email text,
+  photo text,
+  child_name text,
+  target_school text,
+  created_at timestamptz not null default now(),
+  last_login timestamptz not null default now(),
+  unique (provider, provider_id)
+);
+create table if not exists edunity.sessions (
+  token_hash text primary key,
+  user_id bigint not null references edunity.users(id) on delete cascade,
+  created_at timestamptz not null default now(),
+  expires_at timestamptz not null
+);
+create index if not exists sessions_user_idx on edunity.sessions(user_id);
+create table if not exists edunity.results (
+  id bigserial primary key,
+  user_id bigint not null references edunity.users(id) on delete cascade,
+  test_id text not null,
+  test_name text,
+  correct int not null,
+  total int not null,
+  percent int not null,
+  used_seconds int,
+  time_up boolean not null default false,
+  breakdown jsonb,
+  created_at timestamptz not null default now()
+);
+create index if not exists results_user_idx on edunity.results(user_id, created_at desc);
+create table if not exists edunity.subscription_requests (
+  user_id bigint primary key references edunity.users(id) on delete cascade,
+  plan text not null default 'oylik',
+  created_at timestamptz not null default now()
+);
+alter table edunity.users enable row level security;
+alter table edunity.sessions enable row level security;
+alter table edunity.results enable row level security;
+alter table edunity.subscription_requests enable row level security;
+`;
+
+async function db() {
+  const p = getPool();
+  if (!ready) {
+    ready = p.query(SCHEMA).catch(e => { ready = null; throw e; });
+  }
+  await ready;
+  return p;
+}
+
+async function q(text, params) {
+  const p = await db();
+  return p.query(text, params);
+}
+
+/* ---------- yordamchilar ---------- */
+function httpError(status, code) {
+  const e = new Error(code);
+  e.status = status; e.code = code;
+  return e;
+}
+
+const sha256 = s => crypto.createHash('sha256').update(s).digest('hex');
+const randomToken = (n = 32) => crypto.randomBytes(n).toString('base64url');
+
+function parseCookies(req) {
+  const out = {};
+  String(req.headers.cookie || '').split(';').forEach(p => {
+    const i = p.indexOf('=');
+    if (i > 0) {
+      const k = p.slice(0, i).trim();
+      try { out[k] = decodeURIComponent(p.slice(i + 1).trim()); } catch { out[k] = p.slice(i + 1).trim(); }
+    }
+  });
+  return out;
+}
+
+function isLocal(req) {
+  return /^(localhost|127\.0\.0\.1)(:\d+)?$/.test(String(req.headers.host || ''));
+}
+
+function cookie(req, name, value, maxAgeSec) {
+  const parts = [`${name}=${encodeURIComponent(value)}`, 'Path=/', 'HttpOnly', 'SameSite=Lax'];
+  if (!isLocal(req)) parts.push('Secure');
+  parts.push(`Max-Age=${Math.max(0, Math.floor(maxAgeSec))}`);
+  return parts.join('; ');
+}
+
+function addCookie(res, c) {
+  const prev = res.getHeader('Set-Cookie');
+  res.setHeader('Set-Cookie', prev ? [].concat(prev, c) : [c]);
+}
+
+// Saytning o'z manzili (sinov sahifasi yoki edunity.uz). Boshqa domenlar qabul qilinmaydi.
+function siteOrigin(req) {
+  const host = String(req.headers['x-forwarded-host'] || req.headers.host || '').split(',')[0].trim().toLowerCase();
+  const ok = /^(([a-z0-9-]+\.)*edunity\.uz|[a-z0-9-]+\.vercel\.app|localhost(:\d+)?|127\.0\.0\.1(:\d+)?)$/.test(host);
+  if (!ok) throw httpError(400, 'bad_host');
+  const proto = isLocal(req) ? 'http' : 'https';
+  return `${proto}://${host}`;
+}
+
+function json(res, status, body) {
+  res.statusCode = status;
+  res.setHeader('Content-Type', 'application/json; charset=utf-8');
+  res.setHeader('Cache-Control', 'no-store');
+  res.end(JSON.stringify(body));
+}
+
+function redirect(res, url) {
+  res.statusCode = 302;
+  res.setHeader('Location', url);
+  res.setHeader('Cache-Control', 'no-store');
+  res.end();
+}
+
+async function readBody(req) {
+  if (req.body !== undefined && req.body !== null) {
+    if (typeof req.body === 'string') { try { return JSON.parse(req.body || '{}'); } catch { return {}; } }
+    if (Buffer.isBuffer(req.body)) { try { return JSON.parse(req.body.toString('utf8') || '{}'); } catch { return {}; } }
+    return req.body;
+  }
+  const chunks = [];
+  let size = 0;
+  for await (const c of req) { size += c.length; if (size > 64 * 1024) throw httpError(413, 'too_large'); chunks.push(c); }
+  try { return JSON.parse(Buffer.concat(chunks).toString('utf8') || '{}'); } catch { return {}; }
+}
+
+// POST so'rovlari faqat saytning o'zidan kelishi kerak
+function sameOrigin(req) {
+  const o = req.headers.origin;
+  if (!o) return true;
+  try { return new URL(o).origin === siteOrigin(req); } catch { return false; }
+}
+
+/* ---------- sessiya ---------- */
+async function currentUser(req) {
+  const tok = parseCookies(req)[SESSION_COOKIE];
+  if (!tok || tok.length > 200) return null;
+  const r = await q(
+    `select u.id, u.provider, u.name, u.username, u.email, u.photo, u.child_name, u.target_school, u.created_at
+       from edunity.sessions s join edunity.users u on u.id = s.user_id
+      where s.token_hash = $1 and s.expires_at > now()`, [sha256(tok)]);
+  return r.rows[0] || null;
+}
+
+async function startSession(req, res, userId) {
+  const tok = randomToken();
+  await q(`insert into edunity.sessions (token_hash, user_id, expires_at) values ($1, $2, now() + ($3 || ' days')::interval)`,
+    [sha256(tok), userId, String(SESSION_DAYS)]);
+  await q(`delete from edunity.sessions where expires_at < now()`);
+  addCookie(res, cookie(req, SESSION_COOKIE, tok, SESSION_DAYS * 86400));
+}
+
+async function endSession(req, res) {
+  const tok = parseCookies(req)[SESSION_COOKIE];
+  if (tok) await q(`delete from edunity.sessions where token_hash = $1`, [sha256(tok)]);
+  addCookie(res, cookie(req, SESSION_COOKIE, '', 0));
+}
+
+async function upsertUser(p) {
+  const r = await q(
+    `insert into edunity.users (provider, provider_id, name, username, email, photo)
+     values ($1, $2, $3, $4, $5, $6)
+     on conflict (provider, provider_id) do update set
+       name = coalesce(excluded.name, edunity.users.name),
+       username = coalesce(excluded.username, edunity.users.username),
+       email = coalesce(excluded.email, edunity.users.email),
+       photo = coalesce(excluded.photo, edunity.users.photo),
+       last_login = now()
+     returning id, (xmax = 0) as created`,
+    [p.provider, String(p.providerId), clip(p.name, 120), clip(p.username, 64), clip(p.email, 200), clip(p.photo, 500)]);
+  return r.rows[0];
+}
+
+const clip = (v, n) => (v === undefined || v === null || v === '') ? null : String(v).slice(0, n);
+
+function publicUser(u) {
+  if (!u) return null;
+  return {
+    name: u.name || u.username || (u.email ? u.email.split('@')[0] : 'Foydalanuvchi'),
+    provider: u.provider,
+    photo: u.photo || null,
+    childName: u.child_name || '',
+    targetSchool: u.target_school || '',
+    since: u.created_at
+  };
+}
+
+function providers() {
+  return {
+    telegram: !!(process.env.TELEGRAM_CLIENT_ID && process.env.TELEGRAM_CLIENT_SECRET),
+    google: !!(process.env.GOOGLE_CLIENT_ID && process.env.GOOGLE_CLIENT_SECRET)
+  };
+}
+
+function handler(fn) {
+  return async (req, res) => {
+    try {
+      await fn(req, res);
+    } catch (e) {
+      const status = e.status || 500;
+      if (status >= 500) console.error('[edunity api]', e && e.stack || e);
+      if (!res.headersSent) json(res, status, { error: e.code || 'server_error' });
+      else try { res.end(); } catch {}
+    }
+  };
+}
+
+module.exports = {
+  q, db, httpError, sha256, randomToken, parseCookies, cookie, addCookie, siteOrigin, json, redirect,
+  readBody, sameOrigin, currentUser, startSession, endSession, upsertUser, publicUser, providers, handler,
+  dbConfigured: () => !!dbUrl(), _resetForTests: () => { pool = null; ready = null; }
+};
