@@ -128,6 +128,7 @@ a{color:inherit}
 .price li{display:flex;gap:10px;align-items:center;font-weight:700}
 .price li::before{content:"✓";flex:none;display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--okbg);color:var(--ok);font-size:14px;font-weight:800}
 .soon{display:inline-flex;align-items:center;gap:8px;background:#fff4d1;color:#7a5200;font-weight:800;border-radius:999px;padding:10px 18px;font-size:15px;border:2px dashed #f0c14b;white-space:nowrap}
+.soon.free{background:var(--okbg);color:var(--ok);border-color:#7fd3ad}
 
 footer{margin-top:clamp(40px,6vw,72px);padding-block:28px 40px;border-top:2px solid var(--line)}
 footer .wrap{display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-between;align-items:center}
@@ -622,6 +623,11 @@ const STEP_ICONS = [
 ];
 
 /* ---------- bosh sahifa ---------- */
+/* 2027-yil 1-yanvargacha (Toshkent vaqti) bepul; undan keyin eski yozuv qaytadi */
+const FREE_UNTIL = Date.parse('2027-01-01T00:00:00+05:00');
+const isFree = () => Date.now() < FREE_UNTIL;
+const offerBadge = () => isFree() ? '<span class="soon free">🎁 1-yanvargacha bepul</span>' : '<span class="soon">⏳ To‘lov tez orada</span>';
+
 function home() {
   return `<header class="hero">
     <span class="deco" style="font-size:180px;left:-30px;top:120px">A</span>
@@ -682,7 +688,7 @@ function home() {
       <div class="in">
         <div><div class="lbl">Oylik obuna</div><div class="sum">59 000 so‘m <small>/ oyiga</small></div></div>
         <ul><li>Uchala maktab bo‘limi</li><li>Cheksiz testlar</li><li>Har bir savol tahlili</li></ul>
-        <span class="soon">⏳ To‘lov tez orada</span>
+        ${offerBadge()}
       </div>
     </section>
   </main>
