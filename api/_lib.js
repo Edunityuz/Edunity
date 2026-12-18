@@ -234,7 +234,8 @@ function publicUser(u) {
 function providers() {
   return {
     telegram: !!(process.env.TELEGRAM_CLIENT_ID && process.env.TELEGRAM_CLIENT_SECRET),
-    google: !!(process.env.GOOGLE_CLIENT_ID && process.env.GOOGLE_CLIENT_SECRET)
+    google: !!(process.env.GOOGLE_CLIENT_ID && process.env.GOOGLE_CLIENT_SECRET),
+    telegramApp: !!process.env.TELEGRAM_BOT_TOKEN
   };
 }
 

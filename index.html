@@ -1397,6 +1397,24 @@ function resultView() {
 // A.ready = server (/api) ishlayapti; A.loaded = /api/me javobi keldi
 const A = { loaded: false, ready: false, user: null, providers: { telegram: false, google: false }, waitlist: false, results: null, resErr: false };
 const PENDING = 'ed_pending_results';
+// Sayt @Edunity_bot ichida (Telegram Mini App) ochilganmi? Telegram foydalanuvchi ma'lumotini manzilning # qismida beradi.
+const TG = (() => {
+  try {
+    const h = new URLSearchParams(location.hash.slice(1));
+    let d = h.get('tgWebAppData');
+    if (d) sessionStorage.setItem('ed_tg_init', d);
+    else d = sessionStorage.getItem('ed_tg_init');
+    if (!d) return null;
+    // Telegram skripti # qismini o'qib olgach, manzilni tozalaymiz
+    const clean = () => { if (/tgWebApp/.test(location.hash)) history.replaceState(null, '', location.pathname + location.search); };
+    const s = document.createElement('script'); s.src = 'https://telegram.org/js/telegram-web-app.js';
+    s.onload = () => { try { window.Telegram.WebApp.ready(); window.Telegram.WebApp.expand(); } catch {} clean(); };
+    s.onerror = clean;
+    document.head.appendChild(s);
+    return { get init() { return (window.Telegram && window.Telegram.WebApp && window.Telegram.WebApp.initData) || d; } };
+  } catch { return null; }
+})();
+const tgAppLogin = () => !!(TG && A.ready && A.providers && A.providers.telegramApp);
 const SCHOOL_NAMES = { prezident: 'Prezident maktabi', xorazmiy: 'Al-Xorazmiy maktabi', ixtisos: 'Ixtisoslashgan maktab' };
 const tgSvg = `<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#fff"/><path d="M5.4 11.7l11.3-4.4c.5-.2 1 .1.8.9l-1.9 9c-.1.6-.5.8-1.1.5l-3-2.2-1.4 1.4c-.2.2-.3.3-.6.3l.2-3.1 5.6-5.1c.2-.2 0-.3-.4-.1l-6.9 4.4-3-.9c-.6-.2-.6-.6.4-.7z" fill="#229ed9"/></svg>`;
 const ggSvg = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22.5 12.2c0-.8-.1-1.5-.2-2.2H12v4.2h5.9c-.3 1.4-1 2.5-2.2 3.3v2.7h3.5c2.1-1.9 3.3-4.7 3.3-8z" fill="#4285f4"/><path d="M12 23c3 0 5.5-1 7.2-2.7l-3.5-2.7c-1 .7-2.2 1.1-3.7 1.1-2.9 0-5.3-1.9-6.2-4.5H2.2v2.8C4 20.6 7.7 23 12 23z" fill="#34a853"/><path d="M5.8 14.2c-.2-.7-.4-1.4-.4-2.2s.1-1.5.4-2.2V7H2.2C1.4 8.5 1 10.2 1 12s.4 3.5 1.2 5l3.6-2.8z" fill="#fbbc05"/><path d="M12 5.4c1.6 0 3.1.6 4.2 1.7l3.1-3.1C17.5 2.1 15 1 12 1 7.7 1 4 3.4 2.2 7l3.6 2.8C6.7 7.3 9.1 5.4 12 5.4z" fill="#ea4335"/></svg>`;
@@ -1465,7 +1483,9 @@ function loginSheet(mode = 'login', next = '') {
   const q = next ? `?keyin=${encodeURIComponent(next)}` : '';
   const pv = A.providers || {};
   const none = !A.ready || (!pv.telegram && !pv.google);
-  const btn = (p, cls, icon, label) => pv[p] && A.ready
+  const btn = (p, cls, icon, label) => p === 'telegram' && tgAppLogin()
+    ? `<button class="btn ${cls}" data-act="tg-app" data-next="${esc(next)}">${icon}${label}</button>`
+    : pv[p] && A.ready
     ? `<a class="btn ${cls}" href="/api/auth/${p}${q}">${icon}${label}</a>`
     : `<span class="btn ${cls}" aria-disabled="true">${icon}${label} (tez orada)</span>`;
   // Faqat sozlangan kirish usullarini ko'rsatamiz; hech biri sozlanmagan bo'lsa, ikkalasi "tez orada" bo'lib turadi.
@@ -1605,6 +1625,7 @@ async function saveProfile() {
 }
 async function logout() {
   try { await api('/api/me', { action: 'logout' }); } catch {}
+  try { sessionStorage.setItem('ed_tg_noauto', '1'); } catch {}
   A.user = null; A.results = null; A.waitlist = false; closeSheet();
   if (S.screen === 'results') { S = { screen: 'home' }; render(); } else refreshAcc();
   toast('Hisobdan chiqdingiz');
@@ -1624,6 +1645,7 @@ document.addEventListener('click', e => {
     case 'account': return accountSheet();
     case 'save-profile': return saveProfile();
     case 'logout': return logout();
+    case 'tg-app': closeSheet(); return tgLogin(b.dataset.next || '', true);
     case 'results': closeSheet(); if (S.screen === 'results' || A.resErr) A.results = null; A.resErr = false; return openResults();
     case 'sub': return subSheet(false);
     case 'join': return joinWaitlist(false);
@@ -1632,6 +1654,30 @@ document.addEventListener('click', e => {
     case 'home-tests': S = { screen: 'home' }; render(); { const c = document.getElementById('testlar'); if (c) c.scrollIntoView(); } return;
   }
 });
+
+async function afterLogin(isNew, next) {
+  const n = await flushPending();
+  if (next === 'sub') { if (!A.waitlist) await joinWaitlist(isNew); else if (!isNew) subSheet(false); }
+  else if (next === 'natija' || next === 'natijalar') { await openResults(); if (n) toast(n === 1 ? 'Natijangiz saqlandi' : `${n} ta natija saqlandi`); }
+  else toast(`Xush kelibsiz, ${firstName(A.user)}!`);
+  if (isNew) welcomeSheet();
+}
+
+// Telegram ichida: Telegram bergan ma'lumot bilan bir bosishda (yoki o'zi) kirish
+async function tgLogin(next, loud) {
+  if (!TG) return;
+  try {
+    const r = await api('/api/auth/telegram-app', { initData: TG.init });
+    try { sessionStorage.removeItem('ed_tg_noauto'); } catch {}
+    const d = await api('/api/me');
+    A.user = d.user || null; A.waitlist = !!d.waitlist;
+    refreshAcc();
+    if (S.screen === 'result') saveResult();
+    if (A.user) await afterLogin(!!r.created, next);
+  } catch (e) {
+    if (loud) toast('Kirishda xatolik bo‘ldi. Qayta urinib ko‘ring.');
+  }
+}
 
 async function loadMe() {
   // kirishdan qaytganda manzil satridagi belgi: ?kirish=ok|bekor|xato|sozlanmagan
@@ -1645,13 +1691,9 @@ async function loadMe() {
   A.loaded = true;
   refreshAcc();
   if (S.screen === 'result') saveResult();
-  if (back === 'ok' && A.user) {
-    const n = await flushPending();
-    if (next === 'sub') { if (!A.waitlist) await joinWaitlist(isNew); else if (!isNew) subSheet(false); }
-    else if (next === 'natija' || next === 'natijalar') { await openResults(); if (n) toast(n === 1 ? 'Natijangiz saqlandi' : `${n} ta natija saqlandi`); }
-    else toast(`Xush kelibsiz, ${firstName(A.user)}!`);
-    if (isNew) welcomeSheet();
-  } else if (back === 'bekor') toast('Kirish bekor qilindi');
+  if (back === 'ok' && A.user) await afterLogin(isNew, next);
+  else if (!back && !A.user && tgAppLogin() && sessionStorage.getItem('ed_tg_noauto') !== '1') await tgLogin('', false);
+  else if (back === 'bekor') toast('Kirish bekor qilindi');
   else if (back === 'sozlanmagan') toast('Bu kirish usuli hali sozlanmagan');
   else if (back === 'xato' || back === 'ok') toast('Kirishda xatolik bo‘ldi. Qayta urinib ko‘ring.');
 }
