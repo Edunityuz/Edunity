@@ -1038,7 +1038,7 @@ const TESTS = [
   name: "Ixtisoslashgan maktablar",
   short: "I",
   color: "#e8573b",
-  about: "Demo rejimi: 15 ta savol, 35 daqiqa.",
+  about: "Grammatika, lug‘at va o‘qish: otlar, artikllar, olmoshlar, sifatlar, zamonlar, fe’l shakllari, modal fe’llar, predloglar, bog‘lovchilar va ta’riflar. 600+ savoldan har safar 15 tasi.",
   count: 15,
   minutes: 35,
   passages: {
@@ -1063,6 +1063,8 @@ const TESTS = [
   ]
 }
 ];
+// Ixtisoslashgan bo'limga Prezident bo'limidagi barcha savollar ham qo'shiladi (namunaviy savollar ham qoladi)
+TESTS.find(t => t.id === "ixtisos").questions.push(...TESTS.find(t => t.id === "prezident").questions);
 </script>
 <!-- ======================= SAVOLLAR TUGADI ======================= -->
 
@@ -1227,7 +1229,7 @@ function home() {
   </main>
   <footer><div class="wrap">
     <a class="logo" href="#">${logoSvg}Edunity</a>
-    <p>Har urinishda savollar tasodifiy tanlanadi: Prezident maktabi bo‘limida 600+ savoldan 20 tasi, Al-Xorazmiy bo‘limida 500+ savoldan 15 tasi. Ixtisoslashgan bo‘limda hozircha namunaviy savollar turibdi.</p>
+    <p>Har urinishda savollar tasodifiy tanlanadi: Prezident maktabi bo‘limida 600+ savoldan 20 tasi, Al-Xorazmiy bo‘limida 500+ savoldan 15 tasi, Ixtisoslashgan bo‘limda 600+ savoldan 15 tasi.</p>
   </div></footer>`;
 }
 
