@@ -106,6 +106,19 @@ a{color:inherit}
 .step p{margin:0;color:var(--mute);font-size:16px}
 .step .n{position:absolute;top:16px;right:18px;font-family:"Baloo 2",sans-serif;font-weight:800;font-size:40px;line-height:1;color:var(--panel)}
 
+/* lug'at bo'limi kirish kartasi */
+.vocab{margin-top:clamp(28px,4vw,40px);display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);gap:20px;align-items:center;background:linear-gradient(135deg,#2ccf9a,#0ea5c6);color:#fff;border-radius:clamp(26px,4vw,40px);padding:clamp(24px,4vw,44px);text-decoration:none;box-shadow:0 6px 0 #0b8aa6,var(--shadow);position:relative;overflow:hidden;transition:transform .2s}
+.vocab:hover{transform:translateY(-4px)}
+.vocab::before{content:"";position:absolute;width:260px;height:260px;border-radius:50%;background:rgb(255 255 255 / .12);right:-70px;top:-90px}
+.vocab .kicker{color:#0b5e57;background:#fff}
+.vocab h2{font-size:clamp(28px,3.6vw,40px);margin-top:12px}
+.vocab p{margin:10px 0 18px;color:#e9fffa;max-width:32em}
+.vocab .vpics{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;justify-items:center}
+.vocab .vpics span{display:grid;place-items:center;width:clamp(58px,8vw,78px);aspect-ratio:1;border-radius:22px;background:rgb(255 255 255 / .9);font-size:clamp(30px,4vw,40px);box-shadow:0 4px 0 rgb(0 0 0 / .1);animation:float 4s ease-in-out infinite}
+.vocab .vpics span:nth-child(2n){animation-delay:-1.3s;transform:rotate(6deg)}
+.vocab .vpics span:nth-child(3n){animation-delay:-2.6s}
+@media(max-width:700px){.vocab{grid-template-columns:minmax(0,1fr)}.vocab .vpics{grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;order:-1}.vocab .vpics span{width:100%;border-radius:14px;font-size:clamp(22px,6vw,30px)}.vocab .btn{width:100%}}
+
 /* parents */
 .parents{margin-top:clamp(40px,6vw,72px);background:#1d2340;color:#fff;border-radius:clamp(26px,4vw,40px);padding:clamp(26px,4vw,48px);display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(22px,4vw,44px);align-items:center;position:relative;overflow:hidden}
 .parents::before{content:"";position:absolute;width:320px;height:320px;border-radius:50%;background:radial-gradient(circle,rgb(123 63 242 / .55),transparent 70%);right:-80px;top:-120px}
@@ -1499,7 +1512,7 @@ function home() {
     <span class="deco" style="font-size:120px;right:6%;top:-10px">?</span>
     <nav class="top"><div class="wrap">
       <a class="logo" href="#" aria-label="Edunity bosh sahifa">${logoSvg}Edunity</a>
-      <div class="links"><a href="#testlar">Testlar</a><a href="#qanday">Qanday ishlaydi</a><a href="#narx">Narx</a></div>
+      <div class="links"><a href="#testlar">Testlar</a><a href="/lugat">Lug‘at</a><a href="#qanday">Qanday ishlaydi</a><a href="#narx">Narx</a></div>
       <div class="acc" id="acc">${accBar()}</div>
     </div></nav>
     <div class="wrap main">
@@ -1526,6 +1539,16 @@ function home() {
       <button class="btn c go" id="go-${esc(t.id)}" data-start="${esc(t.id)}">Testni boshlash</button>
     </article>`).join('')}
     </section>
+
+    <a class="vocab" href="/lugat" aria-label="Lug‘at bo‘limini ochish">
+      <div class="vt">
+        <span class="kicker">✨ Yangi: Lug‘at</span>
+        <h2>So‘zlarni o‘yin orqali o‘rganamiz</h2>
+        <p>24 mavzu, 460+ so‘z: rasm, tarjima va talaffuzli kartochkalar, keyin qiziqarli o‘yinlar. So‘zlar osondan qiyinga qarab boradi.</p>
+        <span class="btn sun">Lug‘atni ochish →</span>
+      </div>
+      <div class="vpics" aria-hidden="true"><span>🦁</span><span>🍎</span><span>🚌</span><span>⭐</span><span>🎈</span><span>🦉</span></div>
+    </a>
 
     <section class="sec" id="qanday">
       <span class="kicker">Qanday ishlaydi</span>
