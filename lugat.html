@@ -110,7 +110,8 @@ a{color:inherit}
 .emo{font-size:1em;line-height:1}
 .sw{display:block;width:.95em;height:.95em;border-radius:50%;border:.05em solid rgb(29 35 64 / .15);box-shadow:inset 0 -.08em 0 rgb(0 0 0 / .12)}
 .nm{font-family:"Baloo 2",sans-serif;font-weight:800;color:var(--brand2);font-size:.85em;line-height:1}
-.nop{font-size:.8em;opacity:.35;filter:grayscale(.3)}
+.ltr{display:grid;place-items:center;width:.9em;height:.9em;border-radius:.24em;background:color-mix(in srgb,var(--c) 16%,#fff);color:var(--c);border:.03em solid color-mix(in srgb,var(--c) 35%,#fff);font-family:"Baloo 2",sans-serif;font-weight:800;line-height:1}
+.ltr b{font-size:.6em}
 .scene{position:relative;display:block;width:1.4em;height:1em}
 .scene i{position:absolute;display:block}
 .scene .bx{background:linear-gradient(#d9a066,#c4874a);border-radius:.04em;box-shadow:inset 0 0 0 .02em #9c6532}
@@ -351,7 +352,8 @@ function pic(w) {
   if (p[0] === '#') return `<span class="pic"><span class="sw" style="background:${esc(p)}"></span></span>`;
   if (p.startsWith('txt:')) return `<span class="pic"><span class="nm">${esc(p.slice(4))}</span></span>`;
   if (p.startsWith('pos:')) return `<span class="pic"><span class="scene">${SCENES[p.slice(4)] || ''}</span></span>`;
-  if (p === '-') return `<span class="pic"><span class="nop">${w.topic.icon}</span></span>`;
+  // rasmsiz so'z: rasm o'rniga so'zning bosh harfi (boshqa so'zning rasmi bilan adashtirmaslik uchun)
+  if (p === '-') return `<span class="pic"><span class="ltr" style="--c:${w.topic.color}"><b>${esc(w.en[0].toUpperCase())}</b></span></span>`;
   return `<span class="pic"><span class="emo">${p}</span></span>`;
 }
 const starRow = n => `<span class="stars" aria-label="${n} yulduz">${[1, 2, 3].map(i => `<span class="${i <= n ? '' : 'off'}">⭐</span>`).join('')}</span>`;
