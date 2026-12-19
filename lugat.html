@@ -73,6 +73,12 @@ a{color:inherit}
 .tile.lock::after{content:"🔒";position:absolute;top:8px;right:10px;font-size:20px}
 .tile.next{outline:4px solid var(--sun);outline-offset:2px;animation:up .5s both,glow 1.6s ease-in-out infinite}
 @keyframes glow{50%{outline-color:#ffe08a}}
+.secs{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 16px}
+.secs button{display:inline-flex;align-items:center;gap:6px;min-height:46px;padding:0 14px;border-radius:14px;background:rgb(255 255 255 / .14);border:2px solid rgb(255 255 255 / .35);color:#fff;font-weight:800;font-size:15px}
+.secs button small{font-weight:700;opacity:.8;font-size:12px}
+.secs button.on{background:#fff;color:#3b1fa8;border-color:#fff;box-shadow:0 4px 0 rgb(0 0 0 / .15)}
+.secabout{margin:22px 0 -8px;color:var(--mute);font-size:15px}
+.secabout b{color:var(--ink)}
 .mix{display:flex;align-items:center;gap:14px;flex-wrap:wrap;background:#1d2340;color:#fff;border-radius:24px;padding:18px 20px;margin-top:24px}
 .mix .e{font-size:42px}
 .mix div{flex:1 1 200px}
@@ -251,6 +257,7 @@ a{color:inherit}
 <body>
 <div id="app"><div class="wrap" style="padding-block:40px">Yuklanmoqda…</div></div>
 <script src="/lugat-words.js"></script>
+<script src="/lugat-words-qiyin.js"></script>
 <script>
 {
 const app = document.getElementById('app');
@@ -266,7 +273,9 @@ const LEVELS = {
   3: { name: '3-bosqich', tag: 'Qiyinroq', k: '#ffd0e1', opts: 4 }
 };
 const TOPICS = (window.VOCAB || []).map((t, idx) => {
-  const topic = { id: t.id, level: t.level, name: uzfix(t.name), icon: t.icon, color: t.color, nogap: !!t.nogap, idx };
+  const section = t.section || 'oddiy';
+  // qiyinroq bo'limda o'yin bir pog'ona qiyinroq: ko'proq variant, bo'sh joy va harf yig'ish ertaroq chiqadi
+  const topic = { id: t.id, section, level: t.level, eff: section === 'qiyin' ? Math.min(3, t.level + 1) : t.level, name: uzfix(t.name), icon: t.icon, color: t.color, nogap: !!t.nogap, idx };
   topic.words = t.words.trim().split('\n').map(l => l.split('|').map(s => s.trim())).filter(p => p.length >= 4).map(([en, uz, pic, ex]) => {
     const w = { en, uz: uzfix(uz), pic, ex, topic, hasPic: pic !== '-' };
     w.re = new RegExp('(^|[^A-Za-z-])(' + reEsc(en) + ')(?![A-Za-z])', 'i');
@@ -274,6 +283,12 @@ const TOPICS = (window.VOCAB || []).map((t, idx) => {
   });
   return topic;
 });
+const SECTIONS = {
+  oddiy: { name: 'Oddiy so‘zlar', icon: '🌱', about: 'Kundalik so‘zlar: ranglar, hayvonlar, oila, maktab va boshqalar.' },
+  qiyin: { name: 'Qiyinroq so‘zlar', icon: '🚀', about: 'Prezident, Al-Xorazmiy va ixtisoslashgan maktab testlarida uchraydigan so‘zlar.' }
+};
+const secTopics = sec => TOPICS.filter(t => t.section === sec);
+Object.keys(SECTIONS).forEach(sec => secTopics(sec).forEach((t, i, a) => { t.sidx = i; t.prev = a[i - 1] || null; t.next = a[i + 1] || null; }));
 const ALL = TOPICS.flatMap(t => t.words);
 const topicById = id => TOPICS.find(t => t.id === id);
 
@@ -285,7 +300,7 @@ P.topics = P.topics || {}; P.xp = P.xp || 0; P.day = P.day || { last: '', n: 0 }
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(P)); } catch (e) {} };
 const tp = id => (P.topics[id] = P.topics[id] || { stars: 0, best: 0, plays: 0, seen: false });
 const starsOf = id => (P.topics[id] && P.topics[id].stars) || 0;
-const unlocked = t => P.unlockAll || t.idx === 0 || starsOf(t.id) > 0 || starsOf(TOPICS[t.idx - 1].id) > 0;
+const unlocked = t => P.unlockAll || !t.prev || starsOf(t.id) > 0 || starsOf(t.prev.id) > 0;
 const totalStars = () => TOPICS.reduce((s, t) => s + starsOf(t.id), 0);
 const dayKey = d => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
 const streakNow = () => { const t = dayKey(new Date()), y = dayKey(new Date(Date.now() - 864e5)); return (P.day.last === t || P.day.last === y) ? P.day.n : 0; };
@@ -361,14 +376,17 @@ function nav(backHtml) {
 function render(html, keep) { app.innerHTML = html; if (!keep) window.scrollTo(0, 0); }
 
 /* ---------- mavzular xaritasi ---------- */
+const curSec = () => (SECTIONS[P.sec] ? P.sec : 'oddiy');
 function mapView() {
-  const nextT = TOPICS.find(t => unlocked(t) && starsOf(t.id) === 0);
+  const sec = curSec(), list = secTopics(sec);
+  const nextT = list.find(t => unlocked(t) && starsOf(t.id) === 0);
   const lv = [1, 2, 3].map(l => {
-    const ts = TOPICS.filter(t => t.level === l);
+    const ts = list.filter(t => t.level === l);
+    if (!ts.length) return '';
     const got = ts.reduce((s, t) => s + starsOf(t.id), 0);
     return `<section class="lvl"><div class="lvl-h" style="--k:${LEVELS[l].k}"><h2>${LEVELS[l].name}</h2><span class="pill">${LEVELS[l].tag}</span><small>⭐ ${got} / ${ts.length * 3}</small></div>
     <div class="tiles">${ts.map((t, i) => `<button class="tile ${unlocked(t) ? '' : 'lock'} ${nextT === t ? 'next' : ''}" style="--c:${t.color};animation-delay:${i * .04}s" data-a="topic" data-id="${t.id}">
-      <div class="tp"><span class="num">${t.idx + 1}</span><span>${t.icon}</span></div>
+      <div class="tp"><span class="num">${t.sidx + 1}</span><span>${t.icon}</span></div>
       <h3>${esc(t.name)}</h3>
       <div class="meta"><span>${t.words.length} so‘z</span>${starRow(starsOf(t.id))}</div>
     </button>`).join('')}</div></section>`;
@@ -379,13 +397,15 @@ function mapView() {
       <span class="tag">✨ Yangi bo‘lim</span>
       <h1>Lug‘at</h1>
       <p>So‘zni kartochkada rasm va tarjimasi bilan o‘rgan, keyin o‘yinda tekshir. Har mavzudan 3 tagacha ⭐ yig‘! So‘zlar osondan qiyinga qarab boradi.</p>
+      <div class="secs" role="tablist">${Object.entries(SECTIONS).map(([k, v]) => `<button class="${k === sec ? 'on' : ''}" role="tab" aria-selected="${k === sec}" data-a="sec" data-sec="${k}">${v.icon} ${v.name} <small>${secTopics(k).reduce((n, t) => n + t.words.length, 0)} so‘z</small></button>`).join('')}</div>
       ${nextT ? `<button class="btn sun" data-a="topic" data-id="${nextT.id}">▶ Davom etish: ${esc(nextT.name)}</button>` : `<button class="btn sun" data-a="mix">🎲 Aralash o‘yin</button>`}
     </div><div class="owl">${owlSvg}</div></div>
   </div></header>
   <main class="wrap">
+    <p class="secabout"><b>${SECTIONS[sec].icon} ${SECTIONS[sec].name}:</b> ${SECTIONS[sec].about}</p>
     ${lv}
-    <div class="mix"><span class="e">🎲</span><div><b>Aralash o‘yin</b><span>Ochilgan barcha mavzulardan 10 ta tasodifiy savol. Har kuni bir marta o‘ynab, 🔥 seriyani uzmang!</span></div><button class="btn sun" data-a="mix">O‘ynash</button></div>
-    <p class="note">${ALL.length} ta so‘z, ${TOPICS.length} ta mavzu. Natijalar shu qurilmada saqlanadi.</p>
+    <div class="mix"><span class="e">🎲</span><div><b>Aralash o‘yin</b><span>Shu bo‘limda ochilgan mavzulardan 10 ta tasodifiy savol. Har kuni bir marta o‘ynab, 🔥 seriyani uzmang!</span></div><button class="btn sun" data-a="mix">O‘ynash</button></div>
+    <p class="note">${list.reduce((n, t) => n + t.words.length, 0)} ta so‘z, ${list.length} ta mavzu. Natijalar shu qurilmada saqlanadi.</p>
     <button class="linkbtn" data-a="unlockall">${P.unlockAll ? 'Mavzularni ketma-ket ochiladigan qilish' : 'Ota-ona yoki o‘qituvchi uchun: barcha mavzularni ochish'}</button>
   </main>`);
 }
@@ -394,10 +414,11 @@ function mapView() {
 function topicView(id) {
   const t = topicById(id); if (!t) return go('map');
   S = { screen: 'topic', id };
+  if (P.sec !== t.section) { P.sec = t.section; save(); }
   const st = tp(t.id);
   render(`<header class="vtop" style="background:linear-gradient(140deg,${t.color},color-mix(in srgb,${t.color} 55%,#3b1fa8))"><div class="wrap">
     ${nav(`<button class="back" data-a="map">← Mavzular</button>`)}
-    <div class="tban"><div class="big">${t.icon}</div><div><span class="tag">${LEVELS[t.level].name} · ${LEVELS[t.level].tag}</span><h1>${esc(t.name)}</h1><p>${t.words.length} ta so‘z · ${starRow(st.stars)}</p></div></div>
+    <div class="tban"><div class="big">${t.icon}</div><div><span class="tag">${t.section === 'qiyin' ? 'Qiyinroq so‘zlar · ' + LEVELS[t.level].name : LEVELS[t.level].name + ' · ' + LEVELS[t.level].tag}</span><h1>${esc(t.name)}</h1><p>${t.words.length} ta so‘z · ${starRow(st.stars)}</p></div></div>
   </div></header>
   <main class="wrap">
     <div class="acts" style="--c:${t.color}">
@@ -484,7 +505,7 @@ function distract(w, k, pool, needPic, fallback) {
 }
 function makeQ(w, type, level) {
   const k = LEVELS[level].opts - 1;
-  const same = w.topic.words, lvl = ALL.filter(x => x.topic.level === w.topic.level);
+  const same = w.topic.words, lvl = ALL.filter(x => x.topic.section === w.topic.section && x.topic.level === w.topic.level);
   let opts, mode = 'en';
   if (type === 'pic') opts = distract(w, k, same, true, lvl);
   else if (type === 'listen') { mode = w.hasPic ? 'pic' : 'en'; opts = distract(w, k, same, w.hasPic, lvl); }
@@ -536,12 +557,12 @@ function buildRound(cands, level, n = 10, withMatch = true) {
 function startGame(mode) {
   let cands, level, title, topicId = S.id;
   if (mode === 'topic') {
-    const t = topicById(topicId); cands = t.words; level = t.level; title = t.name;
+    const t = topicById(topicId); cands = t.words; level = t.eff; title = t.name;
   } else if (mode === 'retry') {
-    const t = topicById(topicId); cands = S.missed.slice(); level = t ? t.level : 2; title = 'Xatolar ustida ishlash';
+    const t = topicById(topicId); cands = S.missed.slice(); level = t ? t.eff : 2; title = 'Xatolar ustida ishlash';
   } else {
-    const open = TOPICS.filter(unlocked);
-    cands = open.flatMap(t => t.words); level = Math.max(...open.map(t => t.level)); title = 'Aralash o‘yin'; topicId = null;
+    const open = secTopics(curSec()).filter(unlocked);
+    cands = open.flatMap(t => t.words); level = Math.max(...open.map(t => t.eff)); title = 'Aralash o‘yin'; topicId = null;
   }
   const qs = mode === 'retry' ? buildRound(cands, level, cands.length, false) : buildRound(cands, level, 10, true);
   S = { screen: 'game', mode, id: topicId, title, level, qs, cur: 0, ok: 0, streak: 0, best: 0, missed: [], xp: 0, answered: false, msg: null };
@@ -634,7 +655,7 @@ function finish() {
   P.xp += S.xp; markDay();
   if (S.mode === 'topic') {
     const t = topicById(S.id), st = tp(t.id);
-    const nextT = TOPICS[t.idx + 1];
+    const nextT = t.next;
     const wasOpen = nextT ? unlocked(nextT) : true;
     st.plays++; st.best = Math.max(st.best, pct); st.stars = Math.max(st.stars, stars);
     if (nextT && !wasOpen && unlocked(nextT)) unlockedNew = nextT;
@@ -652,7 +673,7 @@ function doneView() {
     ['Zo‘r natija!', 'Yana ozgina mashq qilsangiz, 3 ta yulduz sizniki!'],
     ['Ajoyib! Siz haqiqiy chempionsiz! 🏆', 'Bu mavzudagi so‘zlarni juda yaxshi bilasiz.']
   ][r.stars];
-  const nextT = t ? TOPICS[t.idx + 1] : null;
+  const nextT = t ? t.next : null;
   const showStars = S.mode === 'topic';
   render(`<main class="wrap" style="--c:${t ? t.color : 'var(--brand)'}"><div class="done">
     <div class="owl">${owlSvg}</div>
@@ -681,10 +702,11 @@ app.addEventListener('click', e => {
   const a = b.dataset.a;
   switch (a) {
     case 'map': return go('map');
+    case 'sec': P.sec = b.dataset.sec; save(); return mapView();
     case 'unlockall': P.unlockAll = !P.unlockAll; save(); return mapView();
     case 'topic': {
       const t = topicById(b.dataset.id);
-      if (!unlocked(t)) return toast(`Bu mavzu ochilishi uchun “${TOPICS[t.idx - 1].name}” mavzusidan kamida 1 ta ⭐ oling.`);
+      if (!unlocked(t)) return toast(`Bu mavzu ochilishi uchun “${t.prev.name}” mavzusidan kamida 1 ta ⭐ oling.`);
       return topicView(t.id);
     }
     case 'topicback': return topicView(S.id);
