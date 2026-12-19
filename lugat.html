@@ -64,7 +64,7 @@ a{color:inherit}
 .tile .tp{height:84px;background:var(--c);display:grid;place-items:center;position:relative;overflow:hidden}
 .tile .tp::before{content:"";position:absolute;width:110px;height:110px;border-radius:50%;background:rgb(255 255 255 / .16);left:-30px;top:-46px}
 .tile .tp span{position:relative;font-size:46px;line-height:1;filter:drop-shadow(0 3px 0 rgb(0 0 0 / .12))}
-.tile .num{position:absolute;top:8px;left:10px;background:rgb(255 255 255 / .9);color:#1d2340;border-radius:999px;font-weight:800;font-size:12px;padding:1px 8px}
+.tile .tp .num{position:absolute;top:8px;left:10px;background:rgb(255 255 255 / .9);color:#1d2340;border-radius:999px;font-weight:800;font-size:12px;padding:1px 8px}
 .tile h3{font-size:19px;padding:10px 12px 0}
 .tile .meta{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:4px 12px 0;color:var(--mute);font-weight:700;font-size:14px}
 .stars{letter-spacing:1px;font-size:15px;white-space:nowrap}
@@ -157,6 +157,7 @@ a{color:inherit}
 .opts.pics{grid-template-columns:repeat(2,minmax(0,1fr))}
 .opts.pics .opt{min-height:118px}
 .opts.pics .opt .pic{font-size:64px}
+.opts.pics .opt .scene{font-size:1.25em}
 .opt.ok{background:var(--okbg);border-color:#2ccf9a;color:var(--ok);box-shadow:0 4px 0 #9fe0c4;animation:pop .35s}
 .opt.bad{background:var(--badbg);border-color:#f08a78;color:var(--bad);box-shadow:0 4px 0 #f5b5aa;animation:shake .4s}
 .opt.dim{opacity:.45}
@@ -363,7 +364,7 @@ const SCENES = {
   on: BX(33, 50, 34, 45) + BL(39, 19.5),
   under: BX(14, 30, 72, 8, 'tb') + BX(19, 37, 5, 58, 'tb') + BX(76, 37, 5, 58, 'tb') + BL(39, 64),
   next: BX(16, 45, 36, 50) + BL(62, 64),
-  behind: `<i class="bx" style="left:30%;top:46%;width:40%;height:49%;z-index:3"></i>` + BL(39, 24, 22, 1),
+  behind: `<i class="bx" style="left:26%;top:42%;width:48%;height:53%;z-index:3"></i>` + BL(46, 27, 20, 1),
   front: `<i class="bx" style="left:30%;top:26%;width:40%;height:50%;z-index:1"></i>` + BL(36, 58, 27, 3),
   between: BX(5, 50, 28, 45) + BX(67, 50, 28, 45) + BL(39, 64),
   above: BX(33, 60, 34, 35) + BL(39, 2)
@@ -508,12 +509,18 @@ function canType(type, w, level) {
   }
 }
 function distract(w, k, pool, needPic, fallback) {
-  const ok = x => x !== w && x.en.toLowerCase() !== w.en.toLowerCase() && x.uz !== w.uz && (!needPic || (x.hasPic && x.pic !== w.pic));
-  let out = shuffle(pool.filter(ok)).slice(0, k);
-  if (out.length < k) {
-    const used = new Set(out.map(x => x.en.toLowerCase()));
-    out = out.concat(shuffle(fallback.filter(x => ok(x) && !used.has(x.en.toLowerCase()))).slice(0, k - out.length));
-  }
+  // javob variantlari bir-biridan farq qilsin: so'z, tarjima va (rasmli savolda) rasm takrorlanmasin
+  const out = [], seenEn = new Set([w.en.toLowerCase()]), seenUz = new Set([w.uz]), seenPic = new Set([w.pic]);
+  const take = list => {
+    for (const x of shuffle(list)) {
+      if (out.length >= k) break;
+      if (seenEn.has(x.en.toLowerCase()) || seenUz.has(x.uz)) continue;
+      if (needPic && (!x.hasPic || seenPic.has(x.pic))) continue;
+      out.push(x); seenEn.add(x.en.toLowerCase()); seenUz.add(x.uz); seenPic.add(x.pic);
+    }
+  };
+  take(pool);
+  if (out.length < k) take(fallback);
   return out;
 }
 function makeQ(w, type, level) {
@@ -601,7 +608,7 @@ function optBtns(q) {
     let st = '';
     if (S.answered) st = o === q.w ? 'ok' : (i === q.picked ? 'bad' : 'dim');
     const label = q.mode === 'pic' ? pic(o) : q.mode === 'uz' ? esc(o.uz) : esc(o.en);
-    return `<button class="opt ${st}" data-a="pick" data-i="${i}" ${S.answered ? 'disabled' : ''}><span class="k">${i + 1}</span>${label}</button>`;
+    return `<button class="opt ${st}" data-a="pick" data-i="${i}" ${q.mode === 'pic' ? `aria-label="${i + 1}-javob"` : ''} ${S.answered ? 'disabled' : ''}><span class="k">${i + 1}</span>${label}</button>`;
   }).join('')}</div>`;
 }
 function nextBtn() { return S.answered && !S.lastOk ? `<button class="btn c nextb" data-a="next">Davom etish →</button>` : ''; }
