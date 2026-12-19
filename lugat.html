@@ -502,7 +502,7 @@ const PROMPT = {
 function canType(type, w, level) {
   switch (type) {
     case 'pic': return w.hasPic;
-    case 'listen': return !!synth;
+    case 'listen': return false; // tinglab topish o'yini olib tashlangan
     case 'gap': return level >= 2 && !w.topic.nogap && w.re.test(w.ex);
     case 'spell': return /^[a-z]+$/i.test(w.en) && w.en.length >= 3 && (level === 3 ? w.en.length <= 9 : w.en.length <= 5) && level >= 2;
     default: return true;
@@ -556,7 +556,7 @@ function buildRound(cands, level, n = 10, withMatch = true) {
   const targets = [];
   let src = shuffle(cands);
   while (targets.length < n && src.length) targets.push(src.pop());
-  const types = ['pic', 'listen', 'en2uz', 'uz2en', 'gap', 'spell'];
+  const types = ['pic', 'en2uz', 'uz2en', 'gap', 'spell'];
   let last = '';
   const qs = targets.map(w => {
     const lv = Math.max(level, 1);
