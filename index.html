@@ -1183,13 +1183,67 @@ const NOTICE_SAVOLLAR = [
   { type: "notice", sign: {"k": "paper", "t": "Restaurant", "x": "Sorry! Our cook is ill today, so the restaurant is closed. We open again tomorrow at 10 a.m.", "i": "🍽️"}, q: "What does this notice mean?", options: ["The restaurant needs new workers.", "Tomorrow it opens at a new time.", "The restaurant is not open today."], answer: 2, note: "Bugun restoran yopiq." }
 ];
 
+// O‘zimiz tuzgan e’lon savollari (oson daraja) — faqat Prezident va Al-Xorazmiy
+const YANGI_NOTICE = [
+  { type: "notice", sign: {"k": "paper", "t": "Lost!", "x": "Small brown dog called Rex. If you see him, please tell Mr Karimov at house 12.", "i": "🐶"}, q: "What does this notice say?", options: ["Someone's dog is missing.", "Someone wants to buy a dog.", "You can buy a dog at house 12."], answer: 0, note: "lost – yo‘qolgan: kimningdir iti yo‘qolgan." },
+  { type: "notice", sign: {"k": "door", "t": "PLEASE KNOCK", "x": "before you come in", "i": "✊"}, q: "What should you do?", options: ["Open the door quickly.", "Knock on the door first.", "Wait outside all day."], answer: 1, note: "knock – eshikni taqillatmoq." },
+  { type: "notice", sign: {"k": "dark", "t": "SALE", "x": "Everything 50% off – today only!", "i": "🏷️"}, q: "What does this sign mean?", options: ["The shop is closed today.", "Everything in the shop is new.", "Things are half price today."], answer: 2, note: "50% off – yarim narxda." },
+  { type: "notice", sign: {"k": "road", "t": "SLOW DOWN", "x": "SCHOOL BUS STOP", "i": "🚌"}, q: "What does this sign mean?", options: ["Drivers must go slowly here.", "You can park your car here.", "The bus doesn't stop here."], answer: 0, note: "slow down – sekinlashing." },
+  { type: "notice", sign: {"k": "board", "t": "Green Garden Restaurant", "x": "Kids eat free on Sundays!", "i": "🍝"}, q: "What does this sign mean?", options: ["Children can't come on Sundays.", "Children don't pay for food on Sundays.", "The restaurant is closed on Sundays."], answer: 1, note: "free – bepul." },
+  { type: "notice", sign: {"k": "phone", "t": "Mum", "x": "Don't forget your PE kit! You have sport today.", "i": ""}, q: "What does Mum want?", options: ["She wants you to buy new clothes.", "She wants you to stay at home.", "She wants you to take your sports clothes."], answer: 2, note: "PE kit – sport kiyimi." },
+  { type: "notice", sign: {"k": "paper", "t": "School library", "x": "Please return all books by Friday.", "i": "📚"}, q: "What must pupils do?", options: ["Bring the books back before the weekend.", "Buy new books on Friday.", "Read in the library every Friday."], answer: 0, note: "return – qaytarmoq, by Friday – jumagacha." },
+  { type: "notice", sign: {"k": "door", "t": "QUIET PLEASE", "x": "Pupils are doing a test.", "i": "🤫"}, q: "What does this sign mean?", options: ["The test is finished.", "Don't make noise here now.", "You can talk loudly here."], answer: 1, note: "quiet – jim, test – sinov." },
+  { type: "notice", sign: {"k": "board", "t": "Sunny Ice Cream", "x": "Buy one, get one free!", "i": "🍦"}, q: "What does this sign mean?", options: ["Ice cream is free for everyone.", "You can only buy one ice cream.", "You get two ice creams for the price of one."], answer: 2, note: "buy one, get one free – bittasini olsangiz, ikkinchisi bepul." },
+  { type: "notice", sign: {"k": "road", "t": "DANGER", "x": "DEEP WATER – NO SWIMMING", "i": "🌊"}, q: "What does this sign mean?", options: ["You mustn't swim here.", "You can learn to swim here.", "The water is warm here."], answer: 0, note: "no swimming – cho‘milish mumkin emas." },
+  { type: "notice", sign: {"k": "web", "t": "city-zoo", "x": "Buy your zoo tickets on our website and pay less!", "i": "🦁"}, q: "What does the website say?", options: ["The zoo is closed today.", "Tickets on the website are cheaper.", "You can't buy tickets on the website."], answer: 1, note: "pay less – kamroq to‘laysiz." },
+  { type: "notice", sign: {"k": "paper", "t": "Class 4B", "x": "Bring a photo of your family for our English lesson on Monday.", "i": "📸"}, q: "What must pupils bring on Monday?", options: ["a new English book", "their parents", "a family photo"], answer: 2, note: "photo of your family – oila surati." },
+  { type: "notice", sign: {"k": "phone", "t": "Aziz", "x": "I'm at the cinema. The film starts in 10 minutes. Where are you?", "i": ""}, q: "Why is Aziz writing?", options: ["He is waiting for his friend.", "He wants to buy tickets.", "He is at home."], answer: 0, note: "Aziz kinoda do‘stini kutyapti." },
+  { type: "notice", sign: {"k": "label", "t": "MILK", "x": "Keep in the fridge.", "i": "🥛"}, q: "What does this label mean?", options: ["Drink the milk hot.", "Put the milk in a cold place.", "Keep the milk in the sun."], answer: 1, note: "fridge – muzlatkich." },
+  { type: "notice", sign: {"k": "dark", "t": "BUS 25", "x": "To the City Centre", "i": "🚌"}, q: "Where does this bus go?", options: ["to the airport", "to the zoo", "to the city centre"], answer: 2, note: "city centre – shahar markazi." },
+  { type: "notice", sign: {"k": "door", "t": "STAFF ONLY", "x": "", "i": "🔒"}, q: "What does this sign mean?", options: ["Only people who work here can go in.", "Everyone can go in.", "This room is for children."], answer: 0, note: "staff – xodimlar." },
+  { type: "notice", sign: {"k": "board", "t": "Toy Shop", "x": "Closed for lunch 1–2 p.m.", "i": "🧸"}, q: "What does this sign mean?", options: ["The shop opens at 1 p.m.", "You can't buy toys between 1 and 2 o'clock.", "The shop sells lunch."], answer: 1, note: "closed for lunch – tushlikka yopiq." },
+  { type: "notice", sign: {"k": "paper", "t": "Found!", "x": "A blue pencil case was found in the playground. Ask at the school office.", "i": "✏️"}, q: "What does this notice say?", options: ["You can buy pencil cases at the office.", "The playground is closed.", "You can get the lost pencil case from the office."], answer: 2, note: "found – topilgan." },
+  { type: "notice", sign: {"k": "road", "t": "NO PARKING", "x": "in front of the gate", "i": "🚗"}, q: "What does this sign mean?", options: ["Don't leave your car in front of the gate.", "You can park in front of the gate.", "Cars must drive fast here."], answer: 0, note: "no parking – mashina qo‘yish mumkin emas." },
+  { type: "notice", sign: {"k": "web", "t": "kids-camp", "x": "Summer camp for children aged 8–12. Swimming, games and music every day!", "i": "🏕️"}, q: "Who is the camp for?", options: ["all adults", "children from 8 to 12 years old", "only babies"], answer: 1, note: "aged 8–12 – 8 yoshdan 12 yoshgacha." },
+  { type: "notice", sign: {"k": "board", "t": "Fresh Bakery", "x": "Bread straight from the oven every morning at 7!", "i": "🥖"}, q: "What does this sign mean?", options: ["The bakery opens in the evening.", "The bread is from yesterday.", "You can buy hot bread early in the morning."], answer: 2, note: "straight from the oven – endigina pishgan." },
+  { type: "notice", sign: {"k": "paper", "t": "Sports Day", "x": "Sports Day is moved to next Tuesday because of the rain.", "i": "🏃"}, q: "What does this notice mean?", options: ["Sports Day will be on a different day.", "There will be no Sports Day this year.", "Sports Day is today in the rain."], answer: 0, note: "is moved – boshqa kunga ko‘chirildi." },
+  { type: "notice", sign: {"k": "phone", "t": "Dad", "x": "I'll be late. Please feed the cat when you get home.", "i": ""}, q: "What does Dad ask you to do?", options: ["take the cat to the doctor", "give the cat some food", "cook dinner for Dad"], answer: 1, note: "feed – ovqat bermoq." },
+  { type: "notice", sign: {"k": "door", "t": "PULL", "x": "do not push", "i": "🚪"}, q: "How do you open this door?", options: ["Push it hard.", "Use the window.", "Pull it towards you."], answer: 2, note: "pull – tortmoq, push – itarmoq." },
+  { type: "notice", sign: {"k": "dark", "t": "PLATFORM 3", "x": "Train to Samarkand – 10 minutes late", "i": "🚆"}, q: "What does this sign mean?", options: ["The train will come a little late.", "The train has already left.", "There is no train today."], answer: 0, note: "late – kechikkan." },
+  { type: "notice", sign: {"k": "board", "t": "Swimming lessons", "x": "for beginners – children who are learning to swim", "i": "🏊"}, q: "Who are the lessons for?", options: ["very good swimmers", "children who can't swim well yet", "only teachers"], answer: 1, note: "beginner – yangi boshlovchi." },
+  { type: "notice", sign: {"k": "paper", "t": "Art competition", "x": "Draw a picture of your town. The best picture wins a prize!", "i": "🖍️"}, q: "What do you need to do to win?", options: ["visit a different town", "buy a picture", "draw the best picture of your town"], answer: 2, note: "prize – sovrin." },
+  { type: "notice", sign: {"k": "board", "t": "Park Café", "x": "Open 8 a.m. – 8 p.m.", "i": "☕"}, q: "When can you go to the café?", options: ["between 8 in the morning and 8 in the evening", "only at night", "only on Sundays"], answer: 0, note: "a.m. – ertalab, p.m. – kechqurun." },
+  { type: "notice", sign: {"k": "road", "t": "ZOO", "x": "2 km ➜", "i": "🦒"}, q: "What does this sign tell you?", options: ["The zoo is closed.", "The zoo is two kilometres away.", "You can buy tickets here."], answer: 1, note: "2 km – ikki kilometr uzoqlikda." },
+  { type: "notice", sign: {"k": "web", "t": "school-news", "x": "Our school choir won second prize in the city competition. Well done, everyone!", "i": "🏆"}, q: "What is the news about?", options: ["The choir needs new singers.", "The competition is next week.", "The choir did very well in a competition."], answer: 2, note: "won second prize – ikkinchi o‘rinni oldi." },
+  { type: "notice", sign: {"k": "phone", "t": "Lola", "x": "Can I borrow your maths book? I left mine at school.", "i": ""}, q: "What does Lola want?", options: ["to use her friend's book for a short time", "to give her book to her friend", "to go to school now"], answer: 0, note: "borrow – vaqtincha olib turmoq." },
+  { type: "notice", sign: {"k": "paper", "t": "Classroom rules", "x": "Please put your phone in your bag during lessons.", "i": "📱"}, q: "What does this notice mean?", options: ["Bring your phone to every lesson.", "Don't use your phone in class.", "You can call your friends in class."], answer: 1, note: "during lessons – dars paytida." },
+  { type: "notice", sign: {"k": "board", "t": "Pet shop", "x": "We are open again after the holidays!", "i": "🐠"}, q: "What does this sign mean?", options: ["The shop is closing for the holidays.", "The shop sells holiday tickets.", "The shop was closed, but now it is open."], answer: 2, note: "open again – yana ochiq." },
+  { type: "notice", sign: {"k": "door", "t": "WET FLOOR", "x": "Be careful!", "i": "⚠️"}, q: "What does this sign mean?", options: ["You might fall, so walk carefully.", "You must clean the floor.", "You can run here."], answer: 0, note: "wet floor – pol ho‘l." },
+  { type: "notice", sign: {"k": "dark", "t": "CINEMA 2", "x": "Next show: 7:30 p.m.", "i": "🍿"}, q: "What does this sign tell you?", options: ["how much a ticket costs", "when the next film starts", "where to buy popcorn"], answer: 1, note: "next show – keyingi seans." },
+  { type: "notice", sign: {"k": "paper", "t": "Book fair", "x": "Come to our book fair in the school hall! All books cost 10,000 so‘m.", "i": "📖"}, q: "What does this notice say?", options: ["Books are free at the fair.", "The fair is in a shop.", "Every book has the same price."], answer: 2, note: "Hamma kitob bir xil narxda." },
+  { type: "notice", sign: {"k": "road", "t": "CYCLE PATH", "x": "NO CARS", "i": "🚲"}, q: "Who can use this path?", options: ["people on bikes", "cars and buses", "only lorries"], answer: 0, note: "cycle path – velosiped yo‘lagi." },
+  { type: "notice", sign: {"k": "label", "t": "ORANGE JUICE", "x": "Shake before you drink!", "i": "🍊"}, q: "What should you do first?", options: ["put it in the fridge for a day", "shake the bottle", "open the window"], answer: 1, note: "shake – chayqatmoq." },
+  { type: "notice", sign: {"k": "phone", "t": "Coach Rustam", "x": "Training is cancelled tomorrow. See you on Friday!", "i": ""}, q: "What does the coach say?", options: ["Training is longer tomorrow.", "Friday's training is cancelled.", "There is no training tomorrow."], answer: 2, note: "cancelled – bekor qilingan." },
+  { type: "notice", sign: {"k": "board", "t": "Hotel Silk Road", "x": "Breakfast 7–10 a.m. in the garden restaurant", "i": "🏨"}, q: "What does this sign tell guests?", options: ["when and where they can have breakfast", "how much a room costs", "where the swimming pool is"], answer: 0, note: "guests – mehmonlar." },
+  { type: "notice", sign: {"k": "paper", "t": "Help wanted", "x": "Can you help in the school garden on Saturday? Please tell Mr Aliev.", "i": "🌱"}, q: "What does this notice ask?", options: ["The garden is closed on Saturday.", "Pupils can help in the garden at the weekend.", "Mr Aliev sells plants."], answer: 1, note: "help wanted – yordam kerak." },
+  { type: "notice", sign: {"k": "door", "t": "EXIT", "x": "This way out", "i": "🏃"}, q: "What does this sign show?", options: ["where the toilets are", "where you can buy food", "how to go out of the building"], answer: 2, note: "exit – chiqish." },
+  { type: "notice", sign: {"k": "web", "t": "weather-today", "x": "Tomorrow: heavy rain all day. Take an umbrella!", "i": "☔"}, q: "What does the website tell you?", options: ["It will be very wet tomorrow.", "Tomorrow will be sunny.", "You can buy an umbrella here."], answer: 0, note: "heavy rain – kuchli yomg‘ir." },
+  { type: "notice", sign: {"k": "dark", "t": "MUSEUM CAFÉ", "x": "Free water for all visitors", "i": "💧"}, q: "What does this sign mean?", options: ["Water costs a lot here.", "Visitors don't pay for water.", "Only children can have water."], answer: 1, note: "free – bepul, visitors – tashrif buyuruvchilar." },
+  { type: "notice", sign: {"k": "paper", "t": "Lost and found", "x": "Have you lost a red scarf? It is in the teachers' room.", "i": "🧣"}, q: "Where can you find the red scarf?", options: ["in the playground", "in the shop", "in the teachers' room"], answer: 2, note: "teachers' room – o‘qituvchilar xonasi." },
+  { type: "notice", sign: {"k": "board", "t": "Fruit market", "x": "Fresh melons today – 5,000 so‘m each!", "i": "🍈"}, q: "What does this sign say?", options: ["You can buy a melon for 5,000 so‘m today.", "Melons are free today.", "There are no melons today."], answer: 0, note: "each – har biri." },
+  { type: "notice", sign: {"k": "road", "t": "CAUTION", "x": "ANIMALS ON THE ROAD", "i": "🐄"}, q: "What does this sign mean?", options: ["You can feed the animals here.", "Drivers should look out for cows and sheep.", "Animals can't cross here."], answer: 1, note: "caution – ehtiyot bo‘ling." },
+  { type: "notice", sign: {"k": "phone", "t": "Teacher", "x": "Tomorrow we are going to the museum. Wear comfortable shoes!", "i": ""}, q: "Why should pupils wear comfortable shoes?", options: ["They will play football.", "The museum sells shoes.", "They will walk a lot at the museum."], answer: 2, note: "comfortable – qulay." },
+  { type: "notice", sign: {"k": "label", "t": "SUN CREAM", "x": "Put on again after swimming.", "i": "☀️"}, q: "What does this label tell you?", options: ["Use the cream again when you come out of the water.", "Use it only once a day.", "Don't use it near water."], answer: 0, note: "put on again – yana surting." },
+  { type: "notice", sign: {"k": "paper", "t": "Birthday party", "x": "Come to Madina's party on Sunday at 4 p.m. Please wear something blue!", "i": "🎈"}, q: "What should guests do?", options: ["bring a blue cake", "wear blue clothes", "come on Saturday"], answer: 1, note: "wear something blue – ko‘k rangli kiyim kiying." }
+];
+
 const TESTS = [
 {
   id: "prezident",
   name: "Prezident maktabi",
   short: "P",
   color: "#1d5bd8",
-  about: "Grammatika va lug‘at: otlar, artikllar, olmoshlar, sifatlar, zamonlar, fe’l shakllari, modal fe’llar, predloglar, bog‘lovchilar, ta’riflar va e’lonlar. 800+ savoldan har safar 20 tasi.",
+  about: "Grammatika va lug‘at: otlar, artikllar, olmoshlar, sifatlar, zamonlar, fe’l shakllari, modal fe’llar, predloglar, bog‘lovchilar, ta’riflar va e’lonlar. 900+ savoldan har safar 20 tasi.",
   count: 20,
   minutes: 40,
   passages: {},
@@ -1295,7 +1349,8 @@ const TESTS = [
     ...OLMOSH_SIFAT,
     ...KITOB_SAVOLLAR,
     ...LUGAT_SAVOLLAR,
-    ...NOTICE_SAVOLLAR
+    ...NOTICE_SAVOLLAR,
+    ...YANGI_NOTICE
   ]
 },
 {
@@ -1303,11 +1358,11 @@ const TESTS = [
   name: "Al-Xorazmiy maktabi",
   short: "X",
   color: "#0c8f8f",
-  about: "Grammatika va lug‘at: olmoshlar, sifatlar, ta’riflar, zamonlar, modal fe’llar, predloglar, bog‘lovchilar va e’lonlar. 700+ savoldan har safar 15 tasi.",
+  about: "Grammatika va lug‘at: olmoshlar, sifatlar, ta’riflar, zamonlar, modal fe’llar, predloglar, bog‘lovchilar va e’lonlar. 800+ savoldan har safar 15 tasi.",
   count: 15,
   minutes: 35,
   passages: {},
-  questions: [...OLMOSH_SIFAT, ...KITOB_SAVOLLAR, ...LUGAT_SAVOLLAR, ...NOTICE_SAVOLLAR]
+  questions: [...OLMOSH_SIFAT, ...KITOB_SAVOLLAR, ...LUGAT_SAVOLLAR, ...NOTICE_SAVOLLAR, ...YANGI_NOTICE]
 },
 {
   id: "ixtisos",
@@ -1505,7 +1560,7 @@ function home() {
   </main>
   <footer><div class="wrap">
     <a class="logo" href="#">${logoSvg}Edunity</a>
-    <p>Har urinishda savollar tasodifiy tanlanadi: Prezident maktabi bo‘limida 800+ savoldan 20 tasi, Al-Xorazmiy bo‘limida 700+ savoldan 15 tasi, Ixtisoslashgan bo‘limda 800+ savoldan 15 tasi.</p>
+    <p>Har urinishda savollar tasodifiy tanlanadi: Prezident maktabi bo‘limida 900+ savoldan 20 tasi, Al-Xorazmiy bo‘limida 800+ savoldan 15 tasi, Ixtisoslashgan bo‘limda 800+ savoldan 15 tasi.</p>
   </div></footer>`;
 }
 
