@@ -1250,6 +1250,114 @@ const YANGI_NOTICE = [
   { type: "notice", sign: {"k": "paper", "t": "Birthday party", "x": "Come to Madina's party on Sunday at 4 p.m. Please wear something blue!", "i": "🎈"}, q: "What should guests do?", options: ["bring a blue cake", "wear blue clothes", "come on Saturday"], answer: 1, note: "wear something blue – ko‘k rangli kiyim kiying." }
 ];
 
+// Edunity o‘zi tuzgan namunaviy testlar (2026-12-19, Ruzi tekshirib joylashni so‘radi)
+const PREZIDENT_TEST1 = [
+  { type: "notice", sign: {"k": "board", "t": "CITY SWIMMING POOL", "x": "Closed for cleaning. Open again on Thursday.", "i": "🏊"}, q: "This notice tells you that…", options: ["you can swim there today.", "the pool will open again later this week.", "the pool is looking for new swimmers."], answer: 1, note: "Closed for cleaning – tozalash uchun yopiq; payshanba kuni yana ochiladi." },
+  { type: "notice", sign: {"k": "paper", "t": "TOY SWAP DAY", "x": "Sunflower School, Saturday, 10 a.m. – 1 p.m. Bring a toy you don't play with any more and choose a different one to take home!", "i": "🧸"}, q: "This advert tells you about", options: ["a shop that sells cheap toys.", "a new school in the town.", "a way to change an old toy for a different one."], answer: 2, note: "Swap – almashtirish: eski o‘yinchoqni olib kelib, boshqasini olib ketasiz." },
+  { type: "notice", sign: {"k": "board", "t": "Dogs", "x": "Please keep your dog on a lead.", "i": "🐕"}, q: "Where is this notice?", options: ["in a park", "in a classroom", "in a hospital"], answer: 0, note: "Itni bog‘ichda olib yurish va tozalab ketish – park/bog‘ uchun e’lon." },
+  { type: "notice", sign: {"k": "paper", "t": "Mum,", "x": "I've gone to Kamila's house to finish our science project. I'll be home before dinner. Laylo", "i": "📝"}, q: "Why did Laylo write this note?", options: ["to invite Kamila for dinner", "to tell Mum where she is", "to ask Mum to help with homework"], answer: 1, note: "Laylo onasiga qayerdaligini (Kamilaning uyida) aytmoqda." },
+  { type: "notice", sign: {"k": "dark", "t": "CITY MUSEUM", "x": "Children under 7: FREE. Please leave big bags at the front desk.", "i": "🏛️"}, q: "What does the notice say?", options: ["You must leave all bags at home.", "Children can't come to the museum.", "Young children don't have to pay."], answer: 2, note: "Children under 7: FREE – 7 yoshgacha bolalar bepul." },
+  { type: "tarif", q: "This animal has a very long neck and eats leaves from tall trees.", options: ["a camel", "a giraffe", "an elephant"], answer: 1, note: "giraffe – jirafa." },
+  { type: "tarif", q: "This person looks after animals when they are ill.", options: ["a vet", "a farmer", "a cook"], answer: 0, note: "vet – veterinar." },
+  { type: "tarif", q: "This person writes books and stories.", options: ["a reader", "a painter", "a writer"], answer: 2, note: "writer – yozuvchi." },
+  { type: "tarif", q: "You can sit on this in a park. It is long and often made of wood.", options: ["a swing", "a bench", "a slide"], answer: 1, note: "bench – o‘rindiq (skameyka)." },
+  { type: "tarif", q: "You eat this meal in the morning before school.", options: ["breakfast", "dinner", "supper"], answer: 0, note: "breakfast – nonushta." },
+  { type: "dialog", q: "Choose the best answer.\n“What time does the film start?”", options: ["For two hours.", "Yes, it does.", "At half past six."], answer: 2, note: "What time…? – soat nechada? Javob vaqt bilan: at half past six." },
+  { type: "dialog", q: "Choose the best answer.\n“Would you like some more soup?”", options: ["No, thanks. I'm full.", "I like soup very much.", "It's in the kitchen."], answer: 0, note: "Taklifga odobli javob: No, thanks. I'm full – rahmat, to‘ydim." },
+  { type: "dialog", q: "Choose the best answer.\n“Whose jacket is this?”", options: ["It's blue and warm.", "It's Bekzod's.", "It's on the chair."], answer: 1, note: "Whose – kimniki? Javob egalik bilan: Bekzod's." },
+  { type: "dialog", q: "Choose the best answer.\n“Oh no! I can't find my keys.”", options: ["Here you are.", "That's a good idea.", "Have you looked in your bag?"], answer: 2, note: "Muammoga yordam beruvchi javob: sumkangga qaradingmi?" },
+  { type: "dialog", q: "Choose the best answer.\n“How often do you go swimming?”", options: ["Twice a week.", "Last summer.", "At the sports centre."], answer: 0, note: "How often – qanchalik tez-tez? Javob: twice a week." },
+  { type: "gap", q: "Madina helps at an animal centre.\nMadina goes to the animal centre ___ Saturday morning.", options: ["all", "every", "always"], answer: 1, note: "every Saturday – har shanba." },
+  { type: "gap", q: "Madina helps at an animal centre.\nShe ___ the dogs and cats their food and water.", options: ["gives", "takes", "puts"], answer: 0, note: "give somebody something – kimgadir biror narsa bermoq." },
+  { type: "gap", q: "Madina helps at an animal centre.\nLast week, a small dog got lost, and Madina ___ it under a car.", options: ["looked", "searched", "found"], answer: 2, note: "found it – uni topdi (looked/searched bu tuzilishda to‘g‘ri kelmaydi)." },
+  { type: "gap", q: "Madina helps at an animal centre.\nThe dog was very ___ because it was cold and hungry.", options: ["funny", "frightened", "happy"], answer: 1, note: "frightened – qo‘rqib ketgan." },
+  { type: "gap", q: "Madina helps at an animal centre.\nMadina ___ to become a vet when she grows up.", options: ["wants", "thinks", "says"], answer: 0, note: "want to become – bo‘lishni xohlamoq." },
+  { type: "gap", passage: "p1_busy", q: "Which word goes in gap (1)?", options: ["for", "at", "with"], answer: 0, note: "important for – … uchun muhim." },
+  { type: "gap", passage: "p1_busy", q: "Which word goes in gap (2)?", options: ["on", "to", "in"], answer: 2, note: "live in a group – guruhda yashamoq." },
+  { type: "gap", passage: "p1_busy", q: "Which word goes in gap (3)?", options: ["much", "more", "many"], answer: 1, note: "more than – …dan ko‘proq." },
+  { type: "gap", passage: "p1_busy", q: "Which word goes in gap (4)?", options: ["on", "in", "at"], answer: 1, note: "in summer – yozda." },
+  { type: "gap", passage: "p1_busy", q: "Which word goes in gap (5)?", options: ["between", "into", "away"], answer: 2, note: "fly away – uchib ketmoq." },
+  { type: "reading", passage: "p1_star", q: "Why does the club meet in the evening?", options: ["The children are free after dinner.", "The teacher is busy in the daytime.", "You can see the stars well only when it is dark."], answer: 2, note: "1-xatboshi: yulduzlar faqat qorong‘ida yaxshi ko‘rinadi." },
+  { type: "reading", passage: "p1_star", q: "Why did Jasur go to the club the first time?", options: ["His friend asked him to come.", "His teacher told him to go.", "He already loved space."], answer: 0, note: "2-xatboshi: do‘sti Otabek taklif qilgan." },
+  { type: "reading", passage: "p1_star", q: "What surprised Jasur on his first evening?", options: ["how cold the evening was", "how clearly he could see Saturn's rings", "how many children were there"], answer: 1, note: "2-xatboshi: Saturn halqalari juda aniq ko‘ringan." },
+  { type: "reading", passage: "p1_star", q: "What do the children do when it is cloudy?", options: ["They go home early.", "They drink tea in the yard.", "They watch videos about space in the classroom."], answer: 2, note: "3-xatboshi: bulutli kunda sinfda video ko‘rishadi." },
+  { type: "reading", passage: "p1_star", q: "What has Jasur made for his bedroom?", options: ["a map of the stars", "a small telescope", "a video about planets"], answer: 0, note: "4-xatboshi: yulduzlar xaritasini yasagan." },
+  { type: "reading", passage: "p1_after", q: "Who does their homework away from home?", options: ["Sevara", "Doniyor", "Emma"], answer: 0, note: "Sevara uy vazifasini kutubxonada qiladi." },
+  { type: "reading", passage: "p1_after", q: "Who plays a game with someone in their family?", options: ["Sevara", "Doniyor", "Emma"], answer: 1, note: "Doniyor bobosi bilan shaxmat o‘ynaydi." },
+  { type: "reading", passage: "p1_after", q: "Who is getting ready for a big race?", options: ["Sevara", "Doniyor", "Emma"], answer: 2, note: "Emma bahorda katta suzish musobaqasiga tayyorlanmoqda." },
+  { type: "reading", passage: "p1_after", q: "Who looks after animals?", options: ["Sevara", "Doniyor", "Emma"], answer: 1, note: "Doniyor ikki quyonga qaraydi." },
+  { type: "reading", passage: "p1_after", q: "Who says they are not good at something yet?", options: ["Sevara", "Doniyor", "Emma"], answer: 0, note: "Sevara: I'm not very good yet (pianinoda)." },
+  { type: "reading", passage: "p1_ulugh", q: "What does the first paragraph tell us about Ulugh Beg?", options: ["He fought in a lot of wars.", "He was more interested in science than in wars.", "He didn't want to become a ruler."], answer: 1, note: "1-xatboshi: kitob, matematika va yulduzlarga qiziqqan." },
+  { type: "reading", passage: "p1_ulugh", q: "Who studied at Ulugh Beg's madrasah?", options: ["students from many countries", "only children from Samarkand", "only people from the king's family"], answer: 0, note: "2-xatboshi: ko‘p mamlakatlardan talabalar kelgan." },
+  { type: "reading", passage: "p1_ulugh", q: "What did Ulugh Beg and his team make at the observatory?", options: ["a map of Samarkand", "a new calendar for schools", "a list of more than a thousand stars"], answer: 2, note: "3-xatboshi: mingdan ortiq yulduz ro‘yxati." },
+  { type: "reading", passage: "p1_ulugh", q: "What happened after Ulugh Beg died?", options: ["People forgot where the observatory was.", "The observatory became a school.", "Scientists moved the observatory to another city."], answer: 0, note: "4-xatboshi: ko‘p yillar rasadxona joyi unutilgan." },
+  { type: "reading", passage: "p1_ulugh", q: "What can visitors do today?", options: ["study at the observatory", "see part of the old instrument", "watch the stars through the giant instrument"], answer: 1, note: "4-xatboshi: ulkan asbobning bir qismini ko‘rish mumkin." }
+];
+const XORAZMIY_TEST1 = [
+  { type: "vocab", q: "After I ___, I always dry my hair with a towel.", options: ["do my homework", "wash my hair", "feed the cat", "cleaned my room"], answer: 1, note: "wash my hair – sochimni yuvaman; sochni sochiq bilan quritish yuvishdan keyin bo‘ladi." },
+  { type: "tartib", q: "Choose the correct order of the sentence.\nat the weekend / my grandparents / always / visit / we", options: ["We visit always my grandparents at the weekend.", "Always we visit at the weekend my grandparents.", "We always visit my grandparents at the weekend.", "At the weekend visit we always my grandparents."], answer: 2, note: "Tartib: ega + always + fe’l + to‘ldiruvchi + vaqt." },
+  { type: "predlog", q: "The cat is sleeping ___ the sofa, so I can’t see it.", options: ["under", "on", "at", "into"], answer: 0, note: "under the sofa – divan ostida, shuning uchun ko‘rinmaydi." },
+  { type: "vocab", q: "She ___ the flowers in the garden every evening.", options: ["cooks", "drinks", "washes", "waters"], answer: 3, note: "water the flowers – gullarga suv quymoq." },
+  { type: "tartib", q: "Choose the right order of the sentence.\nMy little sister ___ late for school.  ( is / never )", options: ["never is", "is never", "never be", "are never"], answer: 1, note: "never ‘be’ fe’lidan keyin keladi: is never late." },
+  { type: "sifat", q: "An elephant is ___ a horse.", options: ["heavy than", "more heavy than", "heavier than", "heavier then"], answer: 2, note: "heavy → heavier than (qisqa sifat + -er + than)." },
+  { type: "reading", passage: "x1_water", q: "According to the text, how can people save water?", options: ["by watering plants at midday", "by leaving the tap running", "by washing the dishes more often", "by taking shorter showers"], answer: 3, note: "3-xatboshi: qisqaroq dush qabul qilish suvni tejaydi." },
+  { type: "vocab", q: "Choose the same meaning of the sentence:\nThere is nobody in the classroom.", options: ["The classroom is empty.", "The classroom is full.", "Everybody is in the classroom.", "The classroom is very small."], answer: 0, note: "nobody – hech kim yo‘q, demak sinf bo‘sh (empty)." },
+  { type: "vocab", q: "Please ___ the light when you leave the room.", options: ["close down", "turn off", "put away", "take off"], answer: 1, note: "turn off the light – chiroqni o‘chirmoq." },
+  { type: "ot", q: "Three ___ are brushing their ___ .", options: ["child / tooth", "childs / tooths", "children / teeth", "children / tooths"], answer: 2, note: "child → children, tooth → teeth (noto‘g‘ri ko‘plik)." },
+  { type: "olmosh", q: "Look at ___ birds in that tree over there!", options: ["those", "this", "these", "that"], answer: 0, note: "over there (uzoqda) + ko‘plik → those." },
+  { type: "vocab", q: "We usually ___ our homework after dinner.", options: ["make", "do", "play", "open"], answer: 1, note: "do homework – uy vazifasini bajarmoq (make emas)." },
+  { type: "reading", passage: "x1_camp", q: "What did the writer learn from the trip?", options: ["Camping is too dangerous for children.", "Putting up a tent is very easy.", "Owls are dangerous animals.", "You can have fun without a phone or a TV."], answer: 3, note: "Oxirgi xatboshi: telefon yoki televizorsiz ham zo‘r vaqt o‘tkazish mumkin." },
+  { type: "grammar", q: "There isn’t ___ milk in the fridge. Can you buy some?", options: ["some", "any", "many", "a"], answer: 1, note: "Inkor gapda sanalmaydigan ot bilan → any." },
+  { type: "olmosh", q: "A: Where are ___ parents?\nB: They are ___ work now.", options: ["you / in", "yours / on", "your / at", "your / on"], answer: 2, note: "your parents – sening ota-onang; at work – ishda." },
+  { type: "vocab", q: "Choose the synonym for “huge”.", options: ["tiny", "enormous", "narrow", "quiet"], answer: 1, note: "huge = enormous – juda katta, ulkan." },
+  { type: "vocab", q: "Choose the antonym for “slowly”.", options: ["quickly", "carefully", "quietly", "badly"], answer: 0, note: "slowly (sekin) ↔ quickly (tez)." },
+  { type: "vocab", q: "Choose the logical odd word.", options: ["apple", "pear", "ladder", "plum"], answer: 2, note: "apple, pear, plum – mevalar; ladder (narvon) meva emas." },
+  { type: "zamon", q: "Choose the correct past tense of “fly”.", options: ["flied", "flown", "flyed", "flew"], answer: 3, note: "fly – flew – flown; o‘tgan zamon: flew." },
+  { type: "tarjima", q: "Translate: “The kite got stuck at the top of a huge tree.”", options: ["Varrak kichkina daraxtning tagiga tushdi.", "Varrak ulkan daraxtdan uchib ketdi.", "Varrak ulkan daraxtning tepasiga ilinib qoldi.", "Varrak daraxt yonida yotardi."], answer: 2, note: "got stuck – ilinib qoldi; at the top – tepasida." },
+  { type: "vocab", q: "Find the opposite of: “Timur was very sad.”", options: ["Timur was very tired.", "Timur was very happy.", "Timur was very angry.", "Timur was very hungry."], answer: 1, note: "sad (xafa) ↔ happy (xursand)." },
+  { type: "zamon", q: "Choose the correct Present Simple negative:\n“Grandfather bought them a kite.”", options: ["Grandfather doesn’t buy them a kite.", "Grandfather don’t buy them a kite.", "Grandfather didn’t bought them a kite.", "Grandfather isn’t buy them a kite."], answer: 0, note: "Present Simple, he/she: doesn’t + fe’lning asosiy shakli (buy)." },
+  { type: "zamon", q: "Choose the correct question:\n“They went to the park on Saturday.”", options: ["Where they went on Saturday?", "Where did they go on Saturday?", "Where did they went on Saturday?", "Where do they went on Saturday?"], answer: 1, note: "Savol: Where + did + ega + fe’lning asosiy shakli (go)." },
+  { type: "tartib", q: "Put the words in the correct order:\nkite / the / high / flew / very", options: ["The very kite flew high.", "Flew the kite very high.", "The kite flew very high.", "The kite very high flew."], answer: 2, note: "Ega + fe’l + ravish: The kite flew very high." },
+  { type: "zamon", q: "Find the irregular verb:", options: ["climbed", "clapped", "crossed", "brought"], answer: 3, note: "bring – brought noto‘g‘ri fe’l; qolganlari -ed bilan." },
+  { type: "reading", passage: "x1_kite", q: "Find the TRUE statement:", options: ["The kite was a present from Grandfather.", "Lola held the string.", "The children climbed the tree.", "The kite was blue and green."], answer: 0, note: "1-xatboshi: varrak buvadan sovg‘a edi." },
+  { type: "reading", passage: "x1_kite", q: "Find the FALSE statement:", options: ["Mr Rashid was a young teacher.", "The string broke.", "The children crossed the river near the bridge.", "The children gave Mr Rashid two apples."], answer: 0, note: "Mr Rashid – keksa bog‘bon (old gardener), yosh o‘qituvchi emas." },
+  { type: "reading", passage: "x1_kite", q: "Complete the sentence:\n“Mr Rashid came back with a long ___”", options: ["rope", "ladder", "stick", "string"], answer: 1, note: "4-xatboshi: he came back with a long ladder." },
+  { type: "reading", passage: "x1_kite", q: "Why couldn’t the children get the kite down themselves?", options: ["They were afraid of the river.", "It was too dark.", "Mr Rashid told them to go home.", "The tree was too tall to climb."], answer: 3, note: "3-xatboshi: daraxt chiqish uchun juda baland edi." },
+  { type: "reading", passage: "x1_kite", q: "What happened at the end of the story?", options: ["They lost the kite again.", "They bought a new kite in a shop.", "They flew the kite again and told Grandfather the story.", "Mr Rashid kept the kite."], answer: 2, note: "Oxirgi xatboshi: yana uchirishdi va buvasiga hikoya qilib berishdi." }
+];
+const IXTISOS_TEST1 = [
+  { type: "olmosh", q: "Our dog is very happy. It is wagging ___ tail.", options: ["it’s", "it", "its", "they"], answer: 2, note: "its – uning (hayvon/narsa uchun egalik); it’s = it is." },
+  { type: "vocab", q: "Mum cooked a big plate of ___ with rice, carrots and meat.", options: ["plov", "ice cream", "tea", "juice"], answer: 0, note: "Guruch, sabzi va go‘shtdan – osh (plov)." },
+  { type: "olmosh", q: "Are ___ your shoes over there under the bed?", options: ["this", "those", "that", "it"], answer: 1, note: "Ko‘plik (shoes) + uzoqda → those." },
+  { type: "reading", passage: "i1_garden", q: "When does Malika water the plants?", options: ["every morning in spring", "only at the weekend in winter", "never, her grandmother does it", "every evening in summer"], answer: 3, note: "2-xatboshi: In summer, I water the plants every evening." },
+  { type: "grammar", q: "Which word CANNOT go in the space?\n___ has got a new bike.", options: ["My brother", "He", "They", "Aziza"], answer: 2, note: "has got – birlik (he/she) uchun; They bilan have got bo‘ladi." },
+  { type: "predlog", q: "We have English lessons ___ Tuesdays.", options: ["in", "on", "at", "by"], answer: 1, note: "Hafta kunlari bilan → on." },
+  { type: "zamon", q: "Yesterday my parents ___ at work, but I ___ at home.", options: ["were / was", "was / were", "was / was", "were / were"], answer: 0, note: "parents → were; I → was." },
+  { type: "zamon", q: "___ your sister like chocolate?", options: ["Do", "Is", "Are", "Does"], answer: 3, note: "she (your sister) + like → Does…?" },
+  { type: "olmosh", q: "A: Is this present for ___, Mum?\nB: Yes, Bobur. I bought ___ for you.", options: ["I / it", "my / them", "me / it", "mine / its"], answer: 2, note: "for me – men uchun; present birlik → it." },
+  { type: "tartib", q: "She ___ .", options: ["speaks very well English", "speaks English very well", "very well speaks English", "English speaks very well"], answer: 1, note: "Fe’l + to‘ldiruvchi + ravish: speaks English very well." },
+  { type: "artikl", q: "There are two ___ and ___ orange on the table.", options: ["knifes / a", "knives / a", "knives / an", "knife / an"], answer: 2, note: "knife → knives; unli tovush oldidan → an orange." },
+  { type: "vocab", q: "The first question was difficult, but the second one was ___ .", options: ["easy", "hard", "long", "late"], answer: 0, note: "difficult (qiyin) ↔ easy (oson)." },
+  { type: "sifat", q: "A: Your brother sings ___ !\nB: Thanks. He practises very ___ .", options: ["beautiful / hard", "beautifully / hardly", "beautiful / hardly", "beautifully / hard"], answer: 3, note: "sings beautifully (ravish); practise hard – qattiq mashq qilmoq (hardly – deyarli emas)." },
+  { type: "sifat", q: "My sister is taller ___ .", options: ["then me", "than me", "that me", "as me"], answer: 1, note: "Qiyoslashda: taller than me." },
+  { type: "reading", passage: "i1_outside", q: "What do doctors say children should do?", options: ["play computer games every day", "never use a phone", "sleep in the afternoon", "be active for at least one hour every day"], answer: 3, note: "3-xatboshi: kuniga kamida bir soat harakatda bo‘lish." },
+  { type: "olmosh", q: "Those are ___ books, not mine.", options: ["their", "theirs", "they", "them"], answer: 0, note: "Ot (books) oldidan egalik sifati: their books." },
+  { type: "vocab", q: "It’s very cold outside. Put on your ___ and gloves.", options: ["sandals", "shorts", "sunglasses", "scarf"], answer: 3, note: "Sovuqda – sharf (scarf) va qo‘lqop." },
+  { type: "olmosh", q: "Is ___ your bag here on my desk?", options: ["these", "those", "this", "they"], answer: 2, note: "Birlik (bag) + yaqinda (here) → this." },
+  { type: "reading", passage: "i1_letter", q: "Why does Jasmine’s street smell of bread in the morning?", options: ["Her mother bakes bread every day.", "Her house is next to a bakery.", "She walks to the beach.", "Tom likes bread very much."], answer: 1, note: "Xatda: My house is next to a bakery – uyi novvoyxona yonida." },
+  { type: "grammar", q: "Which word CANNOT go in the space?\n___ like playing football.", options: ["I", "We", "My friends", "Sami"], answer: 3, note: "Sami (u) bilan likes bo‘lishi kerak; like – I/we/they uchun." },
+  { type: "predlog", q: "My birthday is ___ May.", options: ["on", "in", "at", "to"], answer: 1, note: "Oylar bilan → in May." },
+  { type: "zamon", q: "A: ___ you at the party last night?\nB: No, I ___ .", options: ["Were / wasn’t", "Was / weren’t", "Were / weren’t", "Was / wasn’t"], answer: 0, note: "you → Were…?; I → wasn’t." },
+  { type: "zamon", q: "___ they playing in the garden now?", options: ["Do", "Does", "Are", "Is"], answer: 2, note: "Hozirgi davomli zamon, they → Are … playing?" },
+  { type: "olmosh", q: "A: Do you know Mr Aliyev?\nB: Yes, I know ___ well. He teaches ___ maths.", options: ["he / we", "him / us", "his / our", "him / we"], answer: 1, note: "Fe’ldan keyin obyekt olmoshi: know him, teaches us." },
+  { type: "tartib", q: "We ___ .", options: ["have usually lunch at school", "have lunch usually at school", "at school usually have lunch", "usually have lunch at school"], answer: 3, note: "usually asosiy fe’l oldidan: usually have lunch." },
+  { type: "artikl", q: "The farmer has twenty ___ and ___ old horse.", options: ["sheeps / a", "sheep / an", "sheep / a", "sheeps / an"], answer: 1, note: "sheep ko‘plikda ham sheep; unli oldidan → an old horse." },
+  { type: "vocab", q: "The shop opens early in the morning and closes ___ in the evening.", options: ["late", "soon", "fast", "slowly"], answer: 0, note: "early (erta) ↔ late (kech)." },
+  { type: "sifat", q: "A: That was a very ___ film.\nB: Yes, I watched it ___ .", options: ["interestingly / careful", "interested / careful", "interesting / carefully", "interesting / careful"], answer: 2, note: "film – interesting (sifat); watched carefully (ravish)." },
+  { type: "sifat", q: "Dilnoza is the ___ girl in ___ class.", options: ["cleverer / us", "most clever / ours", "cleverest / we", "cleverest / our"], answer: 3, note: "the + eng sifat: the cleverest; ot oldidan egalik: our class." },
+  { type: "reading", passage: "i1_bikes", q: "Why do many people in Amsterdam ride bikes to work or school?", options: ["It is cheap, quick and good for their health.", "Cars are not allowed in the city.", "The buses are too slow.", "They like old wooden bicycles."], answer: 0, note: "2-xatboshi: arzon, tez va sog‘liq uchun foydali." }
+];
+
 const TESTS = [
 {
   id: "prezident",
@@ -1260,7 +1368,7 @@ const TESTS = [
   count: 40,
   minutes: 40,
   noticeFirst: 5, // haqiqiy imtihondagidek: 1-5 savollar e'lonlar, keyin ta'riflar, lug'at va grammatika
-  passages: {},
+  passages: {"p1_busy": {"title": "Busy bees", "text": "Bees are small insects, but they are very important (1) ______ people. They fly from flower to flower and help plants to grow fruit and vegetables. A bee lives (2) ______ a big group called a colony. There can be (3) ______ than fifty thousand bees in one colony! Bees make honey (4) ______ summer and keep it for the cold months. If you see a bee, don't be afraid. Stay calm, and it will usually fly (5) ______ ."}, "p1_star": {"title": "The Star Club", "text": "Jasur is eleven and lives in a village near the mountains. Last year his teacher, Mr Karimov, started a Star Club at school. Every Friday evening the children meet in the school yard and look at the stars and planets through a big telescope. They always meet late, because you can only see the stars well when the sky is dark.\nAt first, Jasur didn't want to join because he thought it would be boring. But his best friend Otabek asked him to come once, and he loved it. On his first evening, he saw the rings of Saturn! He couldn't believe how clear they were.\nIn winter it is very cold, so the children wear warm coats and drink hot tea from a flask. When it is cloudy, they can't see anything, so Mr Karimov shows them videos about space in the classroom instead.\nNow Jasur reads books about space every week, and he has made a map of the stars for his bedroom wall. He wants to work at a space centre one day."}, "p1_after": {"title": "After school", "text": "Sevara: I have piano lessons on Mondays and Wednesdays. I'm not very good yet, but my teacher is very patient. On other days, I go to the library, because it's quiet and I can do my homework there. My little brother is too noisy at home!\n\nDoniyor: After school, I usually play chess with my grandfather. He taught me when I was six, and now I sometimes win! I also look after our two rabbits. I clean their cage every Thursday.\n\nEmma: I'm in the school swimming team, so I train three times a week. It's hard work, but I want to swim in a big race next spring. When I get home, I'm always hungry and tired, so I go to bed early."}, "p1_ulugh": {"title": "Ulugh Beg", "text": "Ulugh Beg was born in 1394. He was the grandson of Amir Temur, the famous ruler. When he was still a young man, he became the ruler of Samarkand. But Ulugh Beg was not like many other kings. He was more interested in books, maths and the stars than in fighting wars.\nIn Samarkand, he built a large school, called a madrasah, on Registan Square. Students came from many countries to study there, and Ulugh Beg sometimes taught lessons himself.\nLater, he built an observatory on a hill near the city. It had a huge instrument for measuring the positions of the Sun, the Moon and the stars. With his team of scientists, Ulugh Beg made a list of more than a thousand stars. It was one of the most exact star lists in the world at that time.\nAfter Ulugh Beg died in 1449, the observatory was destroyed, and for many years people forgot where it was. In 1908, an archaeologist found what was left of it. Today, visitors can see part of the giant instrument and a museum about this great scientist."}},
   questions: [
     { type: "ot", q: "My glasses ___ on the table.", options: ["is", "are"], answer: 1, note: "“Glasses” (ko‘zoynak) doim ko‘plikda: “are”." },
     { type: "ot", q: "The children ___ in the garden.", options: ["is", "are"], answer: 1, note: "“Children” — “child” so‘zining ko‘pligi: “are”." },
@@ -1364,7 +1472,8 @@ const TESTS = [
     ...KITOB_SAVOLLAR,
     ...LUGAT_SAVOLLAR,
     ...NOTICE_SAVOLLAR,
-    ...YANGI_NOTICE
+    ...YANGI_NOTICE,
+    ...PREZIDENT_TEST1
   ]
 },
 {
@@ -1372,21 +1481,22 @@ const TESTS = [
   name: "Al-Xorazmiy maktabi",
   short: "X",
   color: "#0c8f8f",
-  about: "Grammatika va lug‘at: olmoshlar, sifatlar, ta’riflar, zamonlar, modal fe’llar, predloglar, bog‘lovchilar va e’lonlar. 800+ savoldan har safar 15 tasi.",
+  about: "Grammatika va lug‘at: olmoshlar, sifatlar, ta’riflar, zamonlar, modal fe’llar, predloglar, bog‘lovchilar, o‘qish matnlari va e’lonlar. 800+ savoldan har safar 15 tasi.",
   count: 15,
   minutes: 35,
-  passages: {},
-  questions: [...OLMOSH_SIFAT, ...KITOB_SAVOLLAR, ...LUGAT_SAVOLLAR, ...NOTICE_SAVOLLAR, ...YANGI_NOTICE]
+  passages: {"x1_water": {"title": "Saving Water", "text": "Water is one of the most important things on our planet. People, animals and plants cannot live without it. But clean, fresh water does not last forever. In many countries, summers are getting hotter and drier, and some rivers and lakes are becoming smaller every year.\nAt home, we often waste water without noticing it. A dripping tap can waste a lot of water every day, and a long shower uses much more water than a short one. Some people leave the water running while they brush their teeth or wash the dishes.\nThere are many easy ways to save water. You can turn off the tap while you brush your teeth, take shorter showers and fix broken taps quickly. Gardeners can water their plants early in the morning or in the evening, when the sun is not so hot. If every family makes these small changes, together we can save millions of litres."}, "x1_camp": {"title": "My First Camping Trip", "text": "Last summer, my uncle took me and my cousin camping in the mountains for the first time. We carried our tents, sleeping bags and food in big backpacks and walked for three hours to reach a quiet place next to a small lake.\nPutting up the tent was harder than I expected. The wind kept blowing it away, and we laughed a lot before we finally did it. In the evening, my uncle made a fire, and we cooked potatoes and drank hot tea. Above us, the sky was full of bright stars. I had never seen so many in the city.\nAt night, I heard strange noises outside and felt a little scared, but my uncle said they were only owls. In the morning, we swam in the cold lake and then walked back down.\nThe trip showed me that you don’t need a phone or a TV to have a great time. Now I want to go camping every summer."}, "x1_kite": {"title": "The Runaway Kite", "text": "On Saturday morning, Timur and his little sister Lola went to the park with a new kite. It was a present from their grandfather, and it was red and yellow with a long tail.\nThe wind was strong that day, so the kite flew very high. Timur held the string tightly, and Lola clapped her hands. But suddenly the string broke! The kite flew over the river and got stuck at the top of a huge tree.\nTimur was very sad. “Grandfather will be upset,” he said. The children crossed the river near the bridge, but the tree was too tall to climb.\nJust then, an old gardener, Mr Rashid, walked past. He listened to the children and smiled. Then he went to his shed and came back with a long ladder. He climbed up slowly and brought the kite down.\n“Thank you so much!” said Timur and Lola, and they gave him two apples from their bag.\nIn the afternoon, they tied the kite to a new, stronger string and flew it again, but this time more carefully. When they got home, they told their grandfather the whole story, and he laughed."}},
+  questions: [...OLMOSH_SIFAT, ...KITOB_SAVOLLAR, ...LUGAT_SAVOLLAR, ...XORAZMIY_TEST1, ...NOTICE_SAVOLLAR, ...YANGI_NOTICE]
 },
 {
   id: "ixtisos",
   name: "Ixtisoslashgan maktablar",
   short: "I",
   color: "#e8573b",
-  about: "Grammatika, lug‘at va o‘qish: otlar, artikllar, olmoshlar, sifatlar, zamonlar, fe’l shakllari, modal fe’llar, predloglar, bog‘lovchilar va ta’riflar. 800+ savoldan har safar 15 tasi.",
+  about: "Grammatika, lug‘at va o‘qish: otlar, artikllar, olmoshlar, sifatlar, zamonlar, fe’l shakllari, modal fe’llar, predloglar, bog‘lovchilar, ta’riflar va o‘qish matnlari. 900+ savoldan har safar 15 tasi.",
   count: 15,
   minutes: 35,
   passages: {
+    "i1_garden": {"title": "My Grandmother’s Garden", "text": "My name is Malika. Every weekend, I visit my grandmother in her village. She has a big garden behind her house. There are apple and cherry trees, and she grows tomatoes, cucumbers and potatoes too. My favourite place is under the old walnut tree, where we sit and drink tea in the afternoon.\nIn spring, I help her to plant seeds. In summer, I water the plants every evening, because the days are very hot. My grandmother says that food from your own garden always tastes better than food from a shop. I think she is right: her tomatoes are the sweetest in the world!"}, "i1_outside": {"title": "Playing Outside", "text": "Today, many children spend hours every day in front of screens. They watch videos, play computer games and chat with friends on their phones. Screens can be useful for learning, but too much time with them is not good for our eyes, our sleep or our bodies.\nPlaying outside is one of the best things children can do. When you run, jump, ride a bike or play football with friends, your heart and muscles get stronger. Fresh air and sunlight also help you feel happier and sleep better at night. Children who play outside together often learn to share, take turns and solve problems.\nDoctors say that children should be active for at least one hour every day. So next time you want to pick up your phone, why not go to the park instead? Your body and your friends will thank you!"}, "i1_letter": {"title": "A Letter from Jasmine", "text": "Dear Nodira,\nThank you for your letter and the photos of Samarkand. The buildings look amazing! I live in a small town near the sea in England. My house is next to a bakery, so in the morning our street smells of fresh bread.\nI have a brother, Tom. He is eight and very noisy! We have a dog called Biscuit. Every evening, Tom and I take him for a walk on the beach.\nAt school, my favourite subject is art. Next week, our class is going to a museum in London by train. I’m very excited!\nPlease write soon and tell me about your school.\nLove, Jasmine"}, "i1_bikes": {"title": "Bicycles", "text": "Bicycles were invented about two hundred years ago. The first ones were made of wood and had no pedals: people pushed them along with their feet! Later, inventors added pedals, rubber tyres and brakes, and bicycles became faster and safer.\nToday, there are more than a billion bicycles in the world. In some cities, such as Amsterdam in the Netherlands, there are more bikes than people. Many people there ride to work or school every day, because it is cheap, quick and good for their health. Bikes also don’t make the air dirty like cars do.\nIf you ride a bike, remember to be safe. Always wear a helmet, check your brakes and follow the road rules. Riding a bike is a great way to stay fit and see your town!"},
     aziz: { title: "Aziz's Saturday", text: "Aziz is ten years old. He lives in a small house near the river with his parents and his little sister, Malika. Every Saturday, Aziz gets up at seven o'clock. First, he helps his father feed the chickens. Then he has breakfast: bread, cheese and green tea. At ten o'clock he goes to the park with his friend Bobur. They play football until lunch. In the afternoon, Aziz reads a book about space. He wants to be an astronaut one day." }
   },
   questions: [
@@ -1404,12 +1514,14 @@ const TESTS = [
     { type: "reading", passage: "aziz", q: "What does Aziz do first on Saturday?", options: ["He plays football.", "He feeds the chickens.", "He reads a book.", "He has breakfast."], answer: 1 },
     { type: "reading", passage: "aziz", q: "Who is Bobur?", options: ["his brother", "his father", "his friend", "his teacher"], answer: 2 },
     { type: "reading", passage: "aziz", q: "What does Aziz drink at breakfast?", options: ["milk", "juice", "coffee", "green tea"], answer: 3 },
-    { type: "reading", passage: "aziz", q: "What does Aziz want to be one day?", options: ["a doctor", "an astronaut", "a teacher", "a footballer"], answer: 1 }
+    { type: "reading", passage: "aziz", q: "What does Aziz want to be one day?", options: ["a doctor", "an astronaut", "a teacher", "a footballer"], answer: 1 },
+    ...IXTISOS_TEST1
   ]
 }
 ];
 // Ixtisoslashgan bo'limga Prezident bo'limidagi savollar qo'shiladi, faqat E’lonlar (notice) savollaridan tashqari (namunaviy savollar ham qoladi)
 TESTS.find(t => t.id === "ixtisos").questions.push(...TESTS.find(t => t.id === "prezident").questions.filter(q => q.type !== "notice"));
+Object.assign(TESTS.find(t => t.id === "ixtisos").passages, TESTS.find(t => t.id === "prezident").passages);
 </script>
 <!-- ======================= SAVOLLAR TUGADI ======================= -->
 
@@ -1417,7 +1529,7 @@ TESTS.find(t => t.id === "ixtisos").questions.push(...TESTS.find(t => t.id === "
 {
 const app = document.getElementById('app');
 const LET = 'ABCD';
-const TYPES = { grammar: 'Grammatika', vocab: 'Lug‘at', reading: 'O‘qish', ot: 'Otlar (is/are)', artikl: 'Artikllar', zamon: 'Zamonlar', fel: 'Fe’l shakllari', olmosh: 'Olmoshlar', sifat: 'Sifatlar', tarif: 'Lug‘at (ta’rif)', modal: 'Modal fe’llar', predlog: 'Predloglar', boglovchi: 'Bog‘lovchilar', notice: 'E’lonlar' };
+const TYPES = { grammar: 'Grammatika', vocab: 'Lug‘at', reading: 'O‘qish', ot: 'Otlar (is/are)', artikl: 'Artikllar', zamon: 'Zamonlar', fel: 'Fe’l shakllari', olmosh: 'Olmoshlar', sifat: 'Sifatlar', tarif: 'Lug‘at (ta’rif)', modal: 'Modal fe’llar', predlog: 'Predloglar', boglovchi: 'Bog‘lovchilar', notice: 'E’lonlar', dialog: 'Muloqot', gap: 'Bo‘sh joy', tartib: 'So‘z tartibi', tarjima: 'Tarjima' };
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const testById = id => TESTS.find(t => t.id === id);
 const pad = n => String(n).padStart(2, '0');
@@ -1584,7 +1696,7 @@ function home() {
   </main>
   <footer><div class="wrap">
     <a class="logo" href="#">${logoSvg}Edunity</a>
-    <p>Har urinishda savollar tasodifiy tanlanadi: Prezident maktabi bo‘limida 900+ savoldan 40 tasi, Al-Xorazmiy bo‘limida 800+ savoldan 15 tasi, Ixtisoslashgan bo‘limda 800+ savoldan 15 tasi.</p>
+    <p>Har urinishda savollar tasodifiy tanlanadi: Prezident maktabi bo‘limida 900+ savoldan 40 tasi, Al-Xorazmiy bo‘limida 800+ savoldan 15 tasi, Ixtisoslashgan bo‘limda 900+ savoldan 15 tasi.</p>
   </div></footer>`;
 }
 
