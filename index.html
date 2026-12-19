@@ -1243,9 +1243,10 @@ const TESTS = [
   name: "Prezident maktabi",
   short: "P",
   color: "#1d5bd8",
-  about: "Grammatika va lug‘at: otlar, artikllar, olmoshlar, sifatlar, zamonlar, fe’l shakllari, modal fe’llar, predloglar, bog‘lovchilar, ta’riflar va e’lonlar. 900+ savoldan har safar 20 tasi.",
-  count: 20,
-  minutes: 40,
+  about: "Grammatika va lug‘at: otlar, artikllar, olmoshlar, sifatlar, zamonlar, fe’l shakllari, modal fe’llar, predloglar, bog‘lovchilar, ta’riflar va e’lonlar. 900+ savoldan har safar 40 tasi, xuddi imtihondagidek.",
+  count: 40,
+  minutes: 60,
+  noticeFirst: 5, // haqiqiy imtihondagidek: 1-5 savollar e'lonlar, keyin ta'riflar, lug'at va grammatika
   passages: {},
   questions: [
     { type: "ot", q: "My glasses ___ on the table.", options: ["is", "are"], answer: 1, note: "“Glasses” (ko‘zoynak) doim ko‘plikda: “are”." },
@@ -1560,7 +1561,7 @@ function home() {
   </main>
   <footer><div class="wrap">
     <a class="logo" href="#">${logoSvg}Edunity</a>
-    <p>Har urinishda savollar tasodifiy tanlanadi: Prezident maktabi bo‘limida 900+ savoldan 20 tasi, Al-Xorazmiy bo‘limida 800+ savoldan 15 tasi, Ixtisoslashgan bo‘limda 800+ savoldan 15 tasi.</p>
+    <p>Har urinishda savollar tasodifiy tanlanadi: Prezident maktabi bo‘limida 900+ savoldan 40 tasi, Al-Xorazmiy bo‘limida 800+ savoldan 15 tasi, Ixtisoslashgan bo‘limda 800+ savoldan 15 tasi.</p>
   </div></footer>`;
 }
 
@@ -1588,6 +1589,19 @@ function start(id) {
       pickX.take++; left--;
     }
     qs = share.flatMap(x => shuffle(groups[x.k].slice()).slice(0, x.take)).sort((a, b) => a - b);
+  }
+  if (t.noticeFirst && n < all.length) {
+    // Prezident: imtihon tartibi — avval aniq noticeFirst ta e'lon, keyin ta'riflar, lug'at, so'ng grammatika
+    const shuf = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+    const isN = i => t.questions[i].type === 'notice';
+    const notices = shuf(all.filter(isN)).slice(0, t.noticeFirst).sort((a, b) => a - b);
+    let rest = qs.filter(i => !isN(i));
+    const pool = shuf(all.filter(i => !isN(i) && !rest.includes(i)));
+    while (rest.length < n - notices.length && pool.length) rest.push(pool.pop());
+    rest = rest.slice(0, n - notices.length);
+    const rank = i => ({ tarif: 0, vocab: 1 })[t.questions[i].type] ?? 2;
+    rest.sort((a, b) => rank(a) - rank(b) || a - b);
+    qs = [...notices, ...rest];
   }
   const now = Date.now();
   S = { screen: 'test', id, qs, ans: Array(n).fill(null), cur: 0, startAt: now, endAt: now + t.minutes * 60000 };
