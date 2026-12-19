@@ -1712,11 +1712,14 @@ function loginSheet(mode = 'login', next = '') {
   const btn = (p, cls, icon, label) => pv[p] && A.ready
     ? `<a class="btn ${cls}" href="/api/auth/${p}${q}">${icon}${label}</a>`
     : `<span class="btn ${cls}" aria-disabled="true">${icon}${label} (tez orada)</span>`;
+  // Faqat sozlangan kirish usullarini ko'rsatamiz; hech biri sozlanmagan bo'lsa, ikkalasi "tez orada" bo'lib turadi.
+  const show = p => none || pv[p];
+  const via = ['telegram', 'google'].filter(show).map(p => p === 'telegram' ? 'Telegram' : 'Google').join(' yoki ');
   const why = next === 'sub' ? 'Obunaga yozilish uchun avval kiring.' : next === 'natija' ? 'Natijangizni saqlash uchun kiring.' : '';
   sheet(`<div class="em" aria-hidden="true">${reg ? '🎒' : '👋'}</div>
     <h3 id="dlg-t">${reg ? 'Ro‘yxatdan o‘tish' : 'Kirish'}</h3>
-    <p>${why ? esc(why) + ' ' : ''}${reg ? 'Bepul. Telegram yoki Google orqali bir bosishda hisob ochiladi va natijalar saqlanib boradi.' : 'Telegram yoki Google hisobingiz bilan kiring. Birinchi marta kirsangiz, hisob o‘zi ochiladi.'}</p>
-    <div class="stack">${btn('telegram', 'tg', tgSvg, 'Telegram orqali')}${btn('google', 'gg', ggSvg, 'Google orqali')}</div>
+    <p>${why ? esc(why) + ' ' : ''}${reg ? `Bepul. ${via} orqali bir bosishda hisob ochiladi va natijalar saqlanib boradi.` : `${via} hisobingiz bilan kiring. Birinchi marta kirsangiz, hisob o‘zi ochiladi.`}</p>
+    <div class="stack">${show('telegram') ? btn('telegram', 'tg', tgSvg, 'Telegram orqali') : ''}${show('google') ? btn('google', 'gg', ggSvg, 'Google orqali') : ''}</div>
     <p class="fine">${none ? 'Kirish hozir sozlanmoqda va tez orada ishga tushadi. Testlarni hozir ham kirmasdan yechish mumkin.' : 'Parol so‘ralmaydi. Saytga faqat ismingiz va profil rasmingiz o‘tadi.'}</p>`);
 }
 
