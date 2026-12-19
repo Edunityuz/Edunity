@@ -162,6 +162,38 @@ footer p{margin:0;color:var(--mute);font-size:14px;max-width:40em}
 .passage{background:#fff8e6;border:2px solid #f6e3b0;border-radius:18px;padding:16px 18px;margin-bottom:18px;position:relative}
 .passage h3{font-size:20px;margin-bottom:6px;display:flex;align-items:center;gap:8px}
 .passage p{margin:0;white-space:pre-line;font-size:16.5px}
+/* e’lon rasmlari (o‘zimiz chizgan, CSS) */
+.sign{margin:4px 0 20px;display:flex;justify-content:center}
+.sign>div{max-width:min(100%,24em);text-align:center;font-size:17px;line-height:1.3;color:#1d2340}
+.sign.mini{justify-content:flex-start;margin:6px 0 10px}.sign.mini>div{font-size:13px}
+.sign b{display:block;font-family:"Baloo 2",sans-serif;font-weight:800;font-size:1.45em;line-height:1.15}
+.sign p{margin:.25em 0 0;white-space:pre-line;font-weight:700}
+.sg-i{display:block;font-size:1.7em;line-height:1;margin-bottom:.2em}
+.sg-road{background:#ffd43b;border:.32em solid #1d2340;border-radius:.9em;padding:.8em 1.4em;box-shadow:inset 0 0 0 .22em #ffd43b,inset 0 0 0 .36em #1d2340}
+.sg-road b,.sg-road p{text-transform:uppercase;font-weight:900}
+.sg-dark{background:#1d2340;color:#fff!important;border-radius:2em;padding:.8em 1.8em;box-shadow:0 .25em 0 #0b0f24}
+.sg-dark p{font-style:italic;font-weight:600}
+.sg-board{position:relative;margin-top:1.5em;background:#fff;border:.2em solid #1d2340;border-top:.55em solid #ff8a3d;border-radius:.6em;padding:.8em 1.3em .9em;box-shadow:0 .3em 0 #1d2340}
+.sg-board::before,.sg-board::after{content:"";position:absolute;top:-1.95em;width:.18em;height:1.45em;background:#8a6b3f}
+.sg-board::before{left:20%}.sg-board::after{right:20%}
+.sg-board b{color:#e2561f}
+.sg-paper{position:relative;text-align:left!important;background:#fffbe6 repeating-linear-gradient(transparent 0 1.45em,#efe3b4 1.45em 1.52em);padding:1.3em 1.3em .9em;transform:rotate(-1.5deg);box-shadow:0 .35em .9em rgb(0 0 0 / .16);border-radius:.2em}
+.sg-paper::before{content:"";position:absolute;top:.35em;left:50%;width:.75em;height:.75em;margin-left:-.37em;border-radius:50%;background:#ff5a5f;box-shadow:0 .12em 0 #b8323a}
+.sg-paper .sg-i{float:right;margin:0 0 .2em .4em}
+.sg-paper b{color:#5b3df0}
+.sg-door{background:#e8f4ff;border:.25em solid #1d2340;border-radius:.45em;padding:.7em 1.3em}
+.sg-door b{color:#d62839;text-transform:uppercase}
+.sg-label{background:#ff6b5a;color:#fff!important;border-radius:50%;padding:1.3em 2.1em;border:.22em dashed #fff;box-shadow:0 0 0 .25em #ff6b5a}
+.sg-phone{width:15em;background:#1d2340;border-radius:1.7em;padding:1.5em .7em 2em;position:relative}
+.sg-phone::after{content:"";position:absolute;bottom:.55em;left:50%;width:1em;height:1em;margin-left:-.5em;border-radius:50%;background:#3a4270}
+.sg-scr{background:#eef3ff;border-radius:.9em;padding:.8em .8em 1em;text-align:left}
+.sg-from{font-size:.8em;font-weight:800;color:#5b3df0;margin-bottom:.35em}
+.sg-bub{background:#fff;border-radius:1em 1em 1em .25em;padding:.6em .8em;font-weight:600;box-shadow:0 .1em .3em rgb(0 0 0 / .08)}
+.sg-web{width:min(100%,22em);border:.15em solid #c8d1e6;border-radius:.7em;overflow:hidden;background:#fff;text-align:left!important}
+.sg-bar{background:#eef1f8;padding:.45em .6em;display:flex;gap:.3em;align-items:center}
+.sg-bar i{width:.6em;height:.6em;border-radius:50%;background:#ff6b5a}.sg-bar i+i{background:#ffc531}.sg-bar i+i+i{background:#2ccf9a}
+.sg-bar span{flex:1;margin-left:.4em;background:#fff;border-radius:99px;font-size:.75em;padding:.15em .8em;color:#667;font-weight:700}
+.sg-body{padding:.9em 1em;display:flex;gap:.6em;align-items:flex-start}.sg-body .sg-i{margin:0}.sg-body p{margin:0}
 .q{font-size:clamp(21px,2.7vw,26px);font-weight:800;margin:0 0 18px;white-space:pre-line;line-height:1.35}
 .opts{display:grid;gap:12px}
 .opt{display:flex;align-items:center;gap:14px;width:100%;text-align:left;border:2px solid var(--line);border-radius:18px;padding:12px 14px;min-height:62px;background:var(--card);font-size:18px;font-weight:700;box-shadow:0 3px 0 var(--line);transition:transform .12s,border-color .15s,background .15s,box-shadow .12s}
@@ -1113,42 +1145,42 @@ const LUGAT_SAVOLLAR = [
 
 // E’lonlar (Notice) — faqat Prezident va Al-Xorazmiy bo‘limlarida
 const NOTICE_SAVOLLAR = [
-  { type: "notice", q: "A road sign says: “CAREFUL! THE ROAD IS ICY.” What does it mean?", options: ["You must drive carefully here.", "You can eat cheaply here.", "You can stay on holiday here."], answer: 0, note: "Yo‘l muzlagan, ehtiyot bo‘lib haydash kerak." },
-  { type: "notice", q: "A sign says: “Ali's Café – the cheapest food in town!” What does it mean?", options: ["You can find a job here.", "You can eat here for little money.", "You must go in this way."], answer: 1, note: "cheapest – eng arzon: bu yerda arzon ovqatlanish mumkin." },
-  { type: "notice", q: "A sign says: “WORK CENTRE – We will help you find a job!” What does it mean?", options: ["You must go in this way.", "You must drive carefully here.", "You can find work here."], answer: 2, note: "job – ish: bu yerda ish topish mumkin." },
-  { type: "notice", q: "A sign says: “Campsite open every month of the year!” What does it mean?", options: ["You can stay here on holiday at any time.", "You can find work here.", "You must not go in this way."], answer: 0, note: "Lager yil bo‘yi ochiq: istalgan paytda dam olish mumkin." },
-  { type: "notice", q: "A sign on a door says: “NO ENTRY – PLEASE USE THE OTHER DOOR.” What does it mean?", options: ["You must drive carefully here.", "You must not go in through this door.", "You can eat cheaply here."], answer: 1, note: "Bu eshikdan kirish mumkin emas, boshqa eshikdan foydalaning." },
-  { type: "notice", q: "A sign says: “CITY TAXI – open day and night.” What does it mean?", options: ["You pay the same price but get more.", "There are two prices for tickets.", "You can get a taxi at any time."], answer: 2, note: "day and night – kechayu kunduz: taksi istalgan vaqtda bor." },
-  { type: "notice", q: "A bottle says: “APPLE JUICE – 20% more for the same price!” What does it mean?", options: ["You get more juice for the same money.", "Children may not come in.", "There are two prices for tickets."], answer: 0, note: "Narx o‘sha, lekin sharbat ko‘proq." },
-  { type: "notice", q: "A sign at a swimming pool says: “8 p.m. – 10 p.m.: adults only.” What does it mean?", options: ["You can buy food here on Sunday.", "Children cannot swim here in the evening.", "You pay the same price but get more."], answer: 1, note: "adults only – faqat kattalar uchun: kechqurun bolalar kira olmaydi." },
-  { type: "notice", q: "A sign at a zoo says: “Tickets: adults $8, children and pensioners $4.” What does it mean?", options: ["You can buy food here on Sunday.", "You can get a car at any time.", "There are two different ticket prices."], answer: 2, note: "Chiptaning ikki xil narxi bor." },
-  { type: "notice", q: "A sign says: “Bella's Burgers – open from 11 a.m. every day of the week.” What does it mean?", options: ["You can buy food here on Sunday.", "Children may not come in.", "You pay the same price but get more."], answer: 0, note: "every day of the week – haftaning har kuni, demak yakshanba ham." },
-  { type: "notice", q: "A sign says: “LIFT BROKEN.” What does it mean?", options: ["You can't go to class.", "You have to use the stairs.", "You should drive carefully."], answer: 1, note: "Lift buzilgan, zinadan chiqish kerak." },
-  { type: "notice", q: "A sign says: “Sorry! Today's lesson is cancelled.” What does it mean?", options: ["You must pay in cash.", "You mustn't take your suitcase.", "There is no class today."], answer: 2, note: "cancelled – bekor qilingan: bugun dars yo‘q." },
-  { type: "notice", q: "A road sign says: “SCHOOL – CHILDREN CROSSING.” What does it mean?", options: ["Drivers should go slowly and carefully.", "You must pay in cash.", "You mustn't take your suitcase."], answer: 0, note: "Bolalar yo‘ldan o‘tadi, haydovchilar ehtiyot bo‘lsin." },
-  { type: "notice", q: "A sign at an airport says: “Small bags only – no suitcases on board.” What does it mean?", options: ["You must pay in cash.", "You can't take a big suitcase on the plane.", "You must use the stairs."], answer: 1, note: "Samolyotga faqat kichik sumka olish mumkin." },
-  { type: "notice", q: "A sign in a shop says: “Cash only – no cards.” What does it mean?", options: ["You must use the stairs.", "You should drive carefully.", "You must pay with money, not a card."], answer: 2, note: "cash – naqd pul: karta qabul qilinmaydi." },
-  { type: "notice", q: "A sign says: “Today the art lesson is in room 31!” What does it mean?", options: ["The art class is in a different room today.", "There is no art class today.", "The art lesson was yesterday."], answer: 0, note: "Bugun rasm darsi 31-xonada bo‘ladi." },
-  { type: "notice", q: "A sign says: “Garden shop – all flowers half price this month!” What does it mean?", options: ["Flowers are more expensive than usual now.", "Flowers are cheaper than usual now.", "The flowers come from another country."], answer: 1, note: "half price – yarim narx: hozir arzonroq." },
-  { type: "notice", q: "A sign says: “The town library is closed on Mondays.” What does it mean?", options: ["The library is open every day.", "You can't visit the library at the weekend.", "You can't go to the library on Monday."], answer: 2, note: "Kutubxona dushanba kunlari yopiq." },
-  { type: "notice", q: "A sign says: “Photos printed in 10 minutes!” What does it mean?", options: ["You won't wait long for your photos.", "You have to wait a long time.", "Only adults can print photos."], answer: 0, note: "Rasmlar tez tayyor bo‘ladi." },
-  { type: "notice", q: "A sign says: “Fresh paint! Use the back door.” What does it mean?", options: ["Someone has fixed a new door.", "The door has just been painted.", "The door is broken."], answer: 1, note: "fresh paint – yangi bo‘yalgan." },
-  { type: "notice", q: "A sign in a park says: “Please take your rubbish home after your picnic!” What does it mean?", options: ["You must bring food to the park.", "You can come for a picnic at any time.", "Don't leave anything behind."], answer: 2, note: "Axlatingizni olib keting, hech narsa qoldirmang." },
-  { type: "notice", q: "A sign at a station says: “Do not leave bags in front of the doors!” What does it mean?", options: ["Keep the doorway free of bags.", "You can put your bags by the doors.", "You can travel anywhere from here."], answer: 0, note: "Eshik oldiga sumka qo‘ymang." },
-  { type: "notice", q: "A sign says: “Computer club – send emails and use the internet, 5,000 so‘m an hour.” What does it mean?", options: ["You can play video games here.", "You can send messages to people from here.", "You can repair your computer here."], answer: 1, note: "Bu yerda xat (email) yuborish mumkin." },
-  { type: "notice", q: "A sign in a café says: “Please eat only food bought in this café.” What does it mean?", options: ["You must bring food from home.", "You must bring your computer here.", "You can't eat your own sandwiches here."], answer: 2, note: "Faqat shu kafeda sotib olingan ovqatni yeyish mumkin." },
-  { type: "notice", q: "A sign in a museum says: “Sorry, no photos!” What does it mean?", options: ["You can't take pictures here.", "You must take photos here.", "You must paint pictures here."], answer: 0, note: "no photos – suratga olish mumkin emas." },
-  { type: "notice", q: "A sign says: “Buy two cinema tickets, get the third one half price! This week only.” What does it mean?", options: ["All tickets are 30% cheaper.", "You can save money this week.", "You can buy tickets only this week."], answer: 1, note: "Shu hafta pul tejash mumkin." },
-  { type: "notice", q: "A note says: “Pupils can go on the trip only if their parents agree. Please bring the signed form.” What does it mean?", options: ["Parents can come on the trip.", "Pupils must fill in the form themselves.", "Pupils can go if their parents say yes."], answer: 2, note: "Ota-ona rozi bo‘lsa, o‘quvchi sayohatga boradi." },
-  { type: "notice", q: "The school website says: “All pupils use the sports hall for PE and indoor games. There is also a field outside for football.” What is it doing?", options: ["It tells you where you can do sports at school.", "It describes one sports lesson.", "It says the pupils are good at sports."], answer: 0, note: "Maktabda qayerda sport bilan shug‘ullanish mumkinligi aytilgan." },
-  { type: "notice", q: "A text message says: “Hi Kamron, can your dad drive me home after school? I've lost my bus money! – Sardor.” What does Sardor want?", options: ["to borrow some money", "to go home in Kamron's car", "to invite Kamron to his house"], answer: 1, note: "Sardor Kamronning mashinasida uyga ketmoqchi." },
-  { type: "notice", q: "A notice says: “Join the school drama club! You don't need to be a good actor. Every pupil and teacher is welcome. Fridays at 3 p.m.” Who can join?", options: ["only good actors", "only teachers", "everyone at the school"], answer: 2, note: "Har bir o‘quvchi va o‘qituvchi qo‘shila oladi." },
-  { type: "notice", q: "A notice says: “If you are ill and miss a lesson, ask a friend what you need to do.” Who is this for?", options: ["pupils who missed a lesson", "pupils who want to help friends", "pupils who never miss lessons"], answer: 0, note: "miss a lesson – darsga kelmay qolmoq." },
-  { type: "notice", q: "A notice says: “Football practice starts at 4:00. Please come by 3:50 at the latest.” What does it mean?", options: ["Practice starts at 3:50.", "Arrive a little early for practice.", "There is no practice this week."], answer: 1, note: "Mashg‘ulot 4:00 da, lekin 3:50 gacha kelish kerak." },
-  { type: "notice", q: "A sign in a bookshop says: “You can bring back books you haven't opened and get your money back.” You can return a book if ___", options: ["you have read it.", "it is torn.", "you haven't opened it."], answer: 2, note: "Ochilmagan kitobni qaytarib pulni olish mumkin." },
-  { type: "notice", q: "A notice says: “Do you like playing chess? Come to the chess club! Talk to Ms Saidova to join.” Speak to Ms Saidova if ___", options: ["you want to join the club.", "you want to buy a chess set.", "you have already played with her."], answer: 0, note: "join – a’zo bo‘lmoq." },
-  { type: "notice", q: "A text message says: “Hi Mum! It's Dilnoza's birthday. Can you give me some money for a present? Thanks! Bobur.” What does Bobur want?", options: ["to go shopping with Dilnoza", "to get some money from his mum", "to ask what present to buy"], answer: 1, note: "Bobur onasidan sovg‘a uchun pul so‘rayapti." },
-  { type: "notice", q: "A sign says: “Sorry! Our cook is ill today, so the restaurant is closed. We open again tomorrow at 10 a.m.” What does it mean?", options: ["The restaurant needs new workers.", "Tomorrow it opens at a new time.", "The restaurant is not open today."], answer: 2, note: "Bugun restoran yopiq." }
+  { type: "notice", sign: {"k": "road", "t": "CAREFUL!", "x": "THE ROAD IS ICY", "i": "❄️"}, q: "What does this sign mean?", options: ["You must drive carefully here.", "You can eat cheaply here.", "You can stay on holiday here."], answer: 0, note: "Yo‘l muzlagan, ehtiyot bo‘lib haydash kerak." },
+  { type: "notice", sign: {"k": "board", "t": "Ali's Café", "x": "the cheapest food in town!", "i": "☕"}, q: "What does this sign mean?", options: ["You can find a job here.", "You can eat here for little money.", "You must go in this way."], answer: 1, note: "cheapest – eng arzon: bu yerda arzon ovqatlanish mumkin." },
+  { type: "notice", sign: {"k": "board", "t": "WORK CENTRE", "x": "We will help you find a job!", "i": "💼"}, q: "What does this sign mean?", options: ["You must go in this way.", "You must drive carefully here.", "You can find work here."], answer: 2, note: "job – ish: bu yerda ish topish mumkin." },
+  { type: "notice", sign: {"k": "board", "t": "Campsite", "x": "open every month of the year!", "i": "⛺"}, q: "What does this sign mean?", options: ["You can stay here on holiday at any time.", "You can find work here.", "You must not go in this way."], answer: 0, note: "Lager yil bo‘yi ochiq: istalgan paytda dam olish mumkin." },
+  { type: "notice", sign: {"k": "door", "t": "NO ENTRY", "x": "Please use the other door", "i": "🚪"}, q: "What does this sign on a door mean?", options: ["You must drive carefully here.", "You must not go in through this door.", "You can eat cheaply here."], answer: 1, note: "Bu eshikdan kirish mumkin emas, boshqa eshikdan foydalaning." },
+  { type: "notice", sign: {"k": "dark", "t": "CITY TAXI", "x": "open day and night", "i": "🚕"}, q: "What does this sign mean?", options: ["You pay the same price but get more.", "There are two prices for tickets.", "You can get a taxi at any time."], answer: 2, note: "day and night – kechayu kunduz: taksi istalgan vaqtda bor." },
+  { type: "notice", sign: {"k": "label", "t": "APPLE JUICE", "x": "20% more for the same price!", "i": "🍎"}, q: "What does this label on a bottle mean?", options: ["You get more juice for the same money.", "Children may not come in.", "There are two prices for tickets."], answer: 0, note: "Narx o‘sha, lekin sharbat ko‘proq." },
+  { type: "notice", sign: {"k": "board", "t": "Swimming Pool", "x": "8 p.m. – 10 p.m.\nadults only", "i": "🏊"}, q: "What does this sign mean?", options: ["You can buy food here on Sunday.", "Children cannot swim here in the evening.", "You pay the same price but get more."], answer: 1, note: "adults only – faqat kattalar uchun: kechqurun bolalar kira olmaydi." },
+  { type: "notice", sign: {"k": "board", "t": "Zoo tickets", "x": "Adults ........ $8\nChildren and pensioners ........ $4", "i": "🎟️"}, q: "What does this sign mean?", options: ["You can buy food here on Sunday.", "You can get a car at any time.", "There are two different ticket prices."], answer: 2, note: "Chiptaning ikki xil narxi bor." },
+  { type: "notice", sign: {"k": "board", "t": "Bella's Burgers", "x": "open from 11 a.m.\nevery day of the week", "i": "🍔"}, q: "What does this sign mean?", options: ["You can buy food here on Sunday.", "Children may not come in.", "You pay the same price but get more."], answer: 0, note: "every day of the week – haftaning har kuni, demak yakshanba ham." },
+  { type: "notice", sign: {"k": "dark", "t": "LIFT BROKEN", "x": "", "i": "🛗"}, q: "What does this sign mean?", options: ["You can't go to class.", "You have to use the stairs.", "You should drive carefully."], answer: 1, note: "Lift buzilgan, zinadan chiqish kerak." },
+  { type: "notice", sign: {"k": "paper", "t": "Sorry!", "x": "Today's lesson is cancelled.", "i": "📚"}, q: "What does this notice mean?", options: ["You must pay in cash.", "You mustn't take your suitcase.", "There is no class today."], answer: 2, note: "cancelled – bekor qilingan: bugun dars yo‘q." },
+  { type: "notice", sign: {"k": "road", "t": "SCHOOL", "x": "CHILDREN CROSSING", "i": "🚸"}, q: "What does this sign mean?", options: ["Drivers should go slowly and carefully.", "You must pay in cash.", "You mustn't take your suitcase."], answer: 0, note: "Bolalar yo‘ldan o‘tadi, haydovchilar ehtiyot bo‘lsin." },
+  { type: "notice", sign: {"k": "board", "t": "Airport", "x": "Small bags only –\nno suitcases on board", "i": "✈️"}, q: "What does this sign mean?", options: ["You must pay in cash.", "You can't take a big suitcase on the plane.", "You must use the stairs."], answer: 1, note: "Samolyotga faqat kichik sumka olish mumkin." },
+  { type: "notice", sign: {"k": "door", "t": "CASH ONLY", "x": "no cards", "i": "💵"}, q: "What does this sign in a shop mean?", options: ["You must use the stairs.", "You should drive carefully.", "You must pay with money, not a card."], answer: 2, note: "cash – naqd pul: karta qabul qilinmaydi." },
+  { type: "notice", sign: {"k": "paper", "t": "Art class", "x": "Today the art lesson is in room 31!", "i": "🎨"}, q: "What does this notice mean?", options: ["The art class is in a different room today.", "There is no art class today.", "The art lesson was yesterday."], answer: 0, note: "Bugun rasm darsi 31-xonada bo‘ladi." },
+  { type: "notice", sign: {"k": "board", "t": "Garden shop", "x": "all flowers half price this month!", "i": "🌷"}, q: "What does this sign mean?", options: ["Flowers are more expensive than usual now.", "Flowers are cheaper than usual now.", "The flowers come from another country."], answer: 1, note: "half price – yarim narx: hozir arzonroq." },
+  { type: "notice", sign: {"k": "paper", "t": "Town library", "x": "The library is closed on Mondays.", "i": "📖"}, q: "What does this notice mean?", options: ["The library is open every day.", "You can't visit the library at the weekend.", "You can't go to the library on Monday."], answer: 2, note: "Kutubxona dushanba kunlari yopiq." },
+  { type: "notice", sign: {"k": "board", "t": "Photo shop", "x": "Photos printed in 10 minutes!", "i": "📷"}, q: "What does this sign mean?", options: ["You won't wait long for your photos.", "You have to wait a long time.", "Only adults can print photos."], answer: 0, note: "Rasmlar tez tayyor bo‘ladi." },
+  { type: "notice", sign: {"k": "door", "t": "FRESH PAINT!", "x": "Use the back door", "i": "🖌️"}, q: "What does this sign mean?", options: ["Someone has fixed a new door.", "The door has just been painted.", "The door is broken."], answer: 1, note: "fresh paint – yangi bo‘yalgan." },
+  { type: "notice", sign: {"k": "board", "t": "City Park", "x": "Please take your rubbish home after your picnic!", "i": "🌳"}, q: "What does this sign mean?", options: ["You must bring food to the park.", "You can come for a picnic at any time.", "Don't leave anything behind."], answer: 2, note: "Axlatingizni olib keting, hech narsa qoldirmang." },
+  { type: "notice", sign: {"k": "dark", "t": "STATION", "x": "Do not leave bags in front of the doors!", "i": "🧳"}, q: "What does this sign mean?", options: ["Keep the doorway free of bags.", "You can put your bags by the doors.", "You can travel anywhere from here."], answer: 0, note: "Eshik oldiga sumka qo‘ymang." },
+  { type: "notice", sign: {"k": "board", "t": "Computer club", "x": "Send emails and use the internet\n5,000 so‘m an hour", "i": "💻"}, q: "What does this sign mean?", options: ["You can play video games here.", "You can send messages to people from here.", "You can repair your computer here."], answer: 1, note: "Bu yerda xat (email) yuborish mumkin." },
+  { type: "notice", sign: {"k": "paper", "t": "Café rule", "x": "Please eat only food bought in this café.", "i": "🥪"}, q: "What does this notice mean?", options: ["You must bring food from home.", "You must bring your computer here.", "You can't eat your own sandwiches here."], answer: 2, note: "Faqat shu kafeda sotib olingan ovqatni yeyish mumkin." },
+  { type: "notice", sign: {"k": "door", "t": "MUSEUM", "x": "Sorry, no photos!", "i": "📵"}, q: "What does this sign mean?", options: ["You can't take pictures here.", "You must take photos here.", "You must paint pictures here."], answer: 0, note: "no photos – suratga olish mumkin emas." },
+  { type: "notice", sign: {"k": "paper", "t": "CINEMA", "x": "Buy two tickets, get the third one half price!\nThis week only.", "i": "🎬"}, q: "What does this notice mean?", options: ["All tickets are 30% cheaper.", "You can save money this week.", "You can buy tickets only this week."], answer: 1, note: "Shu hafta pul tejash mumkin." },
+  { type: "notice", sign: {"k": "paper", "t": "School trip", "x": "Pupils can go on the trip only if their parents agree.\nPlease bring the signed form.", "i": "🚌"}, q: "What does this note mean?", options: ["Parents can come on the trip.", "Pupils must fill in the form themselves.", "Pupils can go if their parents say yes."], answer: 2, note: "Ota-ona rozi bo‘lsa, o‘quvchi sayohatga boradi." },
+  { type: "notice", sign: {"k": "web", "t": "school-sports", "x": "All pupils use the sports hall for PE and indoor games. There is also a field outside for football.", "i": "⚽"}, q: "What is this text on the school website doing?", options: ["It tells you where you can do sports at school.", "It describes one sports lesson.", "It says the pupils are good at sports."], answer: 0, note: "Maktabda qayerda sport bilan shug‘ullanish mumkinligi aytilgan." },
+  { type: "notice", sign: {"k": "phone", "t": "Sardor", "x": "Hi Kamron, can your dad drive me home after school? I've lost my bus money!", "i": ""}, q: "What does Sardor want?", options: ["to borrow some money", "to go home in Kamron's car", "to invite Kamron to his house"], answer: 1, note: "Sardor Kamronning mashinasida uyga ketmoqchi." },
+  { type: "notice", sign: {"k": "paper", "t": "Drama club", "x": "Join the school drama club! You don't need to be a good actor. Every pupil and teacher is welcome.\nFridays at 3 p.m.", "i": "🎭"}, q: "Who can join?", options: ["only good actors", "only teachers", "everyone at the school"], answer: 2, note: "Har bir o‘quvchi va o‘qituvchi qo‘shila oladi." },
+  { type: "notice", sign: {"k": "paper", "t": "Missed a lesson?", "x": "If you are ill and miss a lesson, ask a friend what you need to do.", "i": "🤒"}, q: "Who is this notice for?", options: ["pupils who missed a lesson", "pupils who want to help friends", "pupils who never miss lessons"], answer: 0, note: "miss a lesson – darsga kelmay qolmoq." },
+  { type: "notice", sign: {"k": "paper", "t": "Football practice", "x": "Practice starts at 4:00.\nPlease come by 3:50 at the latest.", "i": "⚽"}, q: "What does this notice mean?", options: ["Practice starts at 3:50.", "Arrive a little early for practice.", "There is no practice this week."], answer: 1, note: "Mashg‘ulot 4:00 da, lekin 3:50 gacha kelish kerak." },
+  { type: "notice", sign: {"k": "board", "t": "Bookshop", "x": "You can bring back books you haven't opened and get your money back.", "i": "📚"}, q: "You can return a book if ___", options: ["you have read it.", "it is torn.", "you haven't opened it."], answer: 2, note: "Ochilmagan kitobni qaytarib pulni olish mumkin." },
+  { type: "notice", sign: {"k": "paper", "t": "Chess club", "x": "Do you like playing chess? Come to the chess club! Talk to Ms Saidova to join.", "i": "♟️"}, q: "Speak to Ms Saidova if ___", options: ["you want to join the club.", "you want to buy a chess set.", "you have already played with her."], answer: 0, note: "join – a’zo bo‘lmoq." },
+  { type: "notice", sign: {"k": "phone", "t": "Bobur", "x": "Hi Mum! It's Dilnoza's birthday. Can you give me some money for a present? Thanks!", "i": ""}, q: "What does Bobur want?", options: ["to go shopping with Dilnoza", "to get some money from his mum", "to ask what present to buy"], answer: 1, note: "Bobur onasidan sovg‘a uchun pul so‘rayapti." },
+  { type: "notice", sign: {"k": "paper", "t": "Restaurant", "x": "Sorry! Our cook is ill today, so the restaurant is closed. We open again tomorrow at 10 a.m.", "i": "🍽️"}, q: "What does this notice mean?", options: ["The restaurant needs new workers.", "Tomorrow it opens at a new time.", "The restaurant is not open today."], answer: 2, note: "Bugun restoran yopiq." }
 ];
 
 const TESTS = [
@@ -1520,6 +1552,17 @@ function testView() {
   </div>`;
 }
 
+const signHtml = (s, mini) => {
+  if (!s) return '';
+  const label = 'E’lon: ' + [s.t, s.x].filter(Boolean).join('. ');
+  const ic = s.i ? `<span class="sg-i" aria-hidden="true">${s.i}</span>` : '';
+  let inner;
+  if (s.k === 'phone') inner = `<div class="sg-phone"><div class="sg-scr"><div class="sg-from">💬 ${esc(s.t)}</div><div class="sg-bub">${esc(s.x)}</div></div></div>`;
+  else if (s.k === 'web') inner = `<div class="sg-web"><div class="sg-bar"><i></i><i></i><i></i><span>www.${esc(s.t)}.uz</span></div><div class="sg-body">${ic}<p>${esc(s.x)}</p></div></div>`;
+  else inner = `<div class="sg-${esc(s.k)}">${ic}${s.t ? `<b>${esc(s.t)}</b>` : ''}${s.x ? `<p>${esc(s.x)}</p>` : ''}</div>`;
+  return `<figure class="sign${mini ? ' mini' : ''}" role="img" aria-label="${esc(label)}">${inner}</figure>`;
+};
+
 function qBlock(anim) {
   const t = testById(S.id), n = S.qs.length, q = t.questions[S.qs[S.cur]];
   const p = q.passage && t.passages && t.passages[q.passage];
@@ -1527,6 +1570,7 @@ function qBlock(anim) {
   return `<div class="qcard"${anim ? '' : ' style="animation:none"'}>
     <div class="qhead"><span class="qnum">Savol <b>${S.cur + 1}</b> / ${n}</span><span class="type">${esc(TYPES[q.type] || q.type)}</span></div>
     ${p ? `<div class="passage"><h3>📖 ${esc(p.title)}</h3><p>${esc(p.text)}</p></div>` : ''}
+    ${signHtml(q.sign)}
     <p class="q">${esc(q.q)}</p>
     <div class="opts" role="radiogroup" aria-label="Javoblar">
       ${q.options.map((o, i) => `<button class="opt${S.ans[S.cur] === i ? ' sel' : ''}" role="radio" aria-checked="${S.ans[S.cur] === i}" data-pick="${i}" id="opt-${i}"><span class="l">${LET[i]}</span><span>${esc(o)}</span></button>`).join('')}
@@ -1627,6 +1671,7 @@ function resultView() {
       return `<div class="item ${good ? 'ok' : 'no'}">
         <div class="top"><span>${i + 1}-savol</span><span class="type">${esc(TYPES[q.type] || q.type)}</span><span class="mark">${good ? '✓ To‘g‘ri' : a === null ? 'Javob berilmagan' : '✗ Noto‘g‘ri'}</span></div>
         ${p ? `<div class="pt">Matn: ${esc(p.title)}</div>` : ''}
+        ${signHtml(q.sign, true)}
         <div class="qt">${esc(q.q)}</div>
         <div class="ans">${q.options.map((o, j) => `<div class="${j === q.answer ? 'r' : j === a ? 'w' : ''}"><b>${LET[j]}</b><span>${esc(o)}</span>${j === q.answer ? '<small>To‘g‘ri javob</small>' : j === a ? '<small>Sizning javobingiz</small>' : ''}</div>`).join('')}</div>
         ${q.note ? `<div class="note">💡 ${esc(q.note)}</div>` : ''}
