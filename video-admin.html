@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Edunity · Video tahlillarni boshqarish</title>
+<style>
+:root{--bg:#fffaf2;--card:#fff;--ink:#1d2340;--mute:#5d6688;--line:#ebe3d4;--panel:#f6f1e7;--brand:#5b3df0;--ok:#138a5b;--okbg:#e3f7ee;--bad:#d1374a;--badbg:#fde8eb}
+*{box-sizing:border-box}
+body{margin:0;font-family:Nunito,system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.45}
+.wrap{max-width:820px;margin:0 auto;padding:20px 16px 60px}
+h1{font-size:26px;margin:6px 0 4px}
+h2{font-size:20px;margin:0 0 12px}
+p{margin:0 0 10px}
+a{color:var(--brand)}
+.box{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:18px;margin-top:16px}
+.mute{color:var(--mute)}
+.ok{color:var(--ok);font-weight:800}
+.bad{color:var(--bad);font-weight:800}
+label{display:grid;gap:6px;font-weight:800;font-size:15px;margin-top:12px}
+input,select{font:inherit;font-weight:700;color:var(--ink);border:2px solid var(--line);border-radius:12px;min-height:46px;padding:0 12px;background:#fff;width:100%}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media (max-width:560px){.row{grid-template-columns:1fr}}
+button{font:inherit;font-weight:800;cursor:pointer;border:0;border-radius:12px;min-height:44px;padding:0 16px;background:var(--panel);color:var(--ink)}
+button.main{background:var(--brand);color:#fff;margin-top:16px;width:100%;min-height:50px}
+button.sm{min-height:36px;padding:0 10px;font-size:14px}
+button.del{background:var(--badbg);color:var(--bad)}
+.item{display:flex;gap:10px;align-items:center;flex-wrap:wrap;border:2px solid var(--line);border-radius:14px;padding:10px 12px;margin-top:10px}
+.item .t{flex:1 1 220px;min-width:0}
+.item .t b{display:block}
+.item .t small{color:var(--mute);font-weight:700}
+.btns{display:flex;gap:6px;flex-wrap:wrap}
+.steps li{margin-bottom:6px}
+.vframe{position:relative;width:100%;aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:#000;margin-top:12px}
+.vframe iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#1d2340;color:#fff;font-weight:800;border-radius:14px;padding:12px 18px;max-width:calc(100% - 32px)}
+code{background:var(--panel);border-radius:6px;padding:1px 6px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a href="/">← Bosh sahifa</a>
+  <h1>🎬 Video tahlillar</h1>
+  <p class="mute">Bu sahifa faqat boshqaruvchilar uchun. Videolar Bunny Stream'ga yuklanadi, bu yerda esa qaysi maktab va mavzuga tegishli ekanini tanlaysiz.</p>
+  <div id="app"><div class="box">Yuklanmoqda…</div></div>
+</div>
+<script>
+{
+const SCHOOLS = { '': 'Uchala maktab', prezident: 'Prezident maktabi', xorazmiy: 'Al-Xorazmiy maktabi', ixtisos: 'Ixtisoslashgan maktab' };
+const TOPICS = { '': 'Umumiy (mavzusiz)', ot: 'Otlar (is/are)', artikl: 'Artikllar', zamon: 'Zamonlar', fel: 'Fe’l shakllari', olmosh: 'Olmoshlar', sifat: 'Sifatlar', modal: 'Modal fe’llar', predlog: 'Predloglar', boglovchi: 'Bog‘lovchilar', grammar: 'Grammatika', vocab: 'Lug‘at', tarif: 'Lug‘at (ta’rif)', reading: 'O‘qish', notice: 'E’lonlar', dialog: 'Muloqot', gap: 'Bo‘sh joy', tartib: 'So‘z tartibi', tarjima: 'Tarjima' };
+const BUNNY_STATUS = { 0: 'yaratildi', 1: 'yuklandi', 2: 'qayta ishlanmoqda', 3: 'tayyorlanmoqda', 4: 'tayyor', 5: 'xato', 6: 'yuklash xatosi' };
+const app = document.getElementById('app');
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const opts = (o, sel) => Object.keys(o).map(k => `<option value="${esc(k)}"${k === sel ? ' selected' : ''}>${esc(o[k])}</option>`).join('');
+const mins = s => s ? `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}` : '';
+let D = null;
+
+async function api(path, body) {
+  const o = { credentials: 'same-origin', headers: { Accept: 'application/json' } };
+  if (body) { o.method = 'POST'; o.headers['Content-Type'] = 'application/json'; o.body = JSON.stringify(body); }
+  const r = await fetch(path, o);
+  let d = null; try { d = await r.json(); } catch {}
+  if (!r.ok) { const e = new Error((d && d.error) || 'http_' + r.status); e.status = r.status; e.data = d; throw e; }
+  return d || {};
+}
+function toast(t) {
+  document.querySelectorAll('.toast').forEach(x => x.remove());
+  const el = document.createElement('div'); el.className = 'toast'; el.textContent = t; document.body.appendChild(el);
+  setTimeout(() => el.remove(), 3200);
+}
+
+async function load() {
+  try {
+    D = await api('/api/videos?admin=1');
+    render();
+  } catch (e) {
+    if (e.status === 401) app.innerHTML = `<div class="box"><p>Avval saytga Telegram orqali kiring, keyin shu sahifani qayta oching.</p><p><a href="/">Bosh sahifaga o‘tish</a></p></div>`;
+    else if (e.status === 403) app.innerHTML = `<div class="box"><p class="bad">Bu hisobga videolarni boshqarish ruxsati berilmagan.</p>
+      ${e.data && e.data.myId ? `<p>Sizning Telegram ID raqamingiz: <code>${esc(e.data.myId)}</code></p><p class="mute">Vercel → edunity → Settings → Environment Variables bo‘limida <code>EDUNITY_ADMIN_TG_IDS</code> nomli o‘zgaruvchiga shu raqamni yozing, saytni qayta joylang (Redeploy) va sahifani yangilang.</p>` : ''}</div>`;
+    else app.innerHTML = `<div class="box"><p class="bad">Sahifani yuklab bo‘lmadi.</p><p class="mute">Birozdan keyin yangilab ko‘ring.</p></div>`;
+  }
+}
+
+function setupBox() {
+  const c = D.config;
+  const line = (ok, name, what) => `<li>${ok ? '<span class="ok">✓</span>' : '<span class="bad">✗</span>'} <code>${name}</code> — ${what}</li>`;
+  return `<div class="box"><h2>Sozlamalar</h2><ul class="steps">
+    ${line(c.library, 'BUNNY_STREAM_LIBRARY_ID', 'kutubxona raqami')}
+    ${line(c.tokenKey, 'BUNNY_STREAM_TOKEN_KEY', 'Security bo‘limidagi token kaliti')}
+    ${line(c.apiKey, 'BUNNY_STREAM_API_KEY', 'ixtiyoriy: Bunny’dagi videolar shu yerda ro‘yxat bo‘lib chiqadi')}
+  </ul>${D.enabled ? '<p class="ok">Videolar saytda ko‘rinadi.</p>' : '<p class="bad">Birinchi ikki kalit kiritilmaguncha video bo‘limi saytda chiqmaydi.</p>'}</div>`;
+}
+
+function addBox() {
+  const b = D.bunny;
+  const used = new Set(D.videos.map(v => v.bunnyId));
+  let pick;
+  if (b && b.items && b.items.length) {
+    const fresh = b.items.filter(v => !used.has(v.guid));
+    pick = `<label>Bunny’dagi video
+      <select id="a-pick"><option value="">Tanlang…</option>${fresh.map(v => `<option value="${esc(v.guid)}" data-title="${esc(v.title)}">${esc(v.title)}${v.seconds ? ' · ' + mins(v.seconds) : ''}${v.status !== 4 ? ' · ' + esc(BUNNY_STATUS[v.status] || '') : ''}</option>`).join('')}</select></label>
+      ${fresh.length ? '' : '<p class="mute" style="margin-top:8px">Bunny’dagi hamma videolar allaqachon qo‘shilgan.</p>'}`;
+  } else {
+    pick = `${b && b.error ? '<p class="bad" style="margin-top:8px">Bunny’dagi ro‘yxatni olib bo‘lmadi, API kalitni tekshiring. Video ID ni qo‘lda yozishingiz mumkin.</p>' : ''}
+      <label>Video ID (Bunny’da videoni oching, “Video ID” ni nusxalang)<input id="a-pick" placeholder="masalan: 32d140e2-e4f4-4eec-9d53-20371e9be607" autocomplete="off"></label>`;
+  }
+  return `<div class="box"><h2>Yangi video qo‘shish</h2>${pick}
+    <label>Sarlavha (o‘quvchiga shunday ko‘rinadi)<input id="a-title" maxlength="140" placeholder="masalan: Artikllar: a, an, the"></label>
+    <div class="row"><label>Maktab<select id="a-school">${opts(SCHOOLS, '')}</select></label>
+    <label>Mavzu<select id="a-topic">${opts(TOPICS, '')}</select></label></div>
+    <button class="main" id="a-add">Qo‘shish</button>
+    <p class="mute" style="margin-top:10px">Mavzu tanlansa, bola shu mavzuda xato qilganda video natija sahifasida eng tepada chiqadi.</p></div>`;
+}
+
+function listBox() {
+  if (!D.videos.length) return `<div class="box"><h2>Saytdagi videolar</h2><p class="mute">Hali video qo‘shilmagan.</p></div>`;
+  return `<div class="box"><h2>Saytdagi videolar (${D.videos.length})</h2>
+    ${D.videos.map((v, i) => `<div class="item" data-id="${v.id}">
+      <div class="t"><b>${esc(v.title)}</b><small>${esc(SCHOOLS[v.school] || '')} · ${esc(TOPICS[v.topic] || v.topic)}${v.seconds ? ' · ' + mins(v.seconds) : ''}</small></div>
+      <div class="btns">
+        <button class="sm" data-a="play">▶ Ko‘rish</button>
+        <button class="sm" data-a="up"${i === 0 ? ' disabled' : ''} aria-label="Yuqoriga">↑</button>
+        <button class="sm" data-a="down"${i === D.videos.length - 1 ? ' disabled' : ''} aria-label="Pastga">↓</button>
+        <button class="sm" data-a="edit">Tahrirlash</button>
+        <button class="sm del" data-a="del">O‘chirish</button>
+      </div>
+    </div>`).join('')}<div id="player"></div></div>`;
+}
+
+function render() {
+  app.innerHTML = setupBox() + addBox() + listBox();
+  const pick = document.getElementById('a-pick'), title = document.getElementById('a-title');
+  if (pick && pick.tagName === 'SELECT') pick.addEventListener('change', () => {
+    const o = pick.selectedOptions[0];
+    if (o && o.dataset.title && !title.value.trim()) title.value = o.dataset.title;
+  });
+  document.getElementById('a-add').addEventListener('click', add);
+}
+
+async function add() {
+  const bunnyId = document.getElementById('a-pick').value.trim();
+  const title = document.getElementById('a-title').value.trim();
+  if (!bunnyId) return toast('Videoni tanlang yoki Video ID ni yozing');
+  if (!title) return toast('Sarlavhani yozing');
+  try {
+    await api('/api/videos', { action: 'add', bunnyId, title, school: document.getElementById('a-school').value, topic: document.getElementById('a-topic').value });
+    toast('Qo‘shildi'); load();
+  } catch (e) { toast(e.message === 'bunny_id' ? 'Video ID noto‘g‘ri ko‘rinadi' : 'Qo‘shib bo‘lmadi'); }
+}
+
+function editForm(item, v) {
+  item.innerHTML = `<div style="width:100%">
+    <label>Sarlavha<input class="e-title" maxlength="140" value="${esc(v.title)}"></label>
+    <div class="row"><label>Maktab<select class="e-school">${opts(SCHOOLS, v.school)}</select></label>
+    <label>Mavzu<select class="e-topic">${opts(TOPICS, v.topic)}</select></label></div>
+    <div class="btns" style="margin-top:12px"><button class="sm" data-a="save" style="background:var(--brand);color:#fff">Saqlash</button><button class="sm" data-a="cancel">Bekor qilish</button></div></div>`;
+}
+
+app.addEventListener('click', async e => {
+  const b = e.target.closest('button[data-a]'); if (!b) return;
+  const item = b.closest('.item'); const id = item && Number(item.dataset.id);
+  const v = D.videos.find(x => x.id === id);
+  const a = b.dataset.a;
+  try {
+    if (a === 'play') {
+      const r = await api('/api/videos?play=' + id);
+      document.getElementById('player').innerHTML = `<div class="vframe"><iframe src="${esc(r.url)}" allow="accelerometer;gyroscope;autoplay;encrypted-media;picture-in-picture" allowfullscreen referrerpolicy="origin"></iframe></div>`;
+      document.getElementById('player').scrollIntoView({ behavior: 'smooth' });
+    } else if (a === 'up' || a === 'down') { await api('/api/videos', { action: 'move', id, dir: a }); load(); }
+    else if (a === 'edit') editForm(item, v);
+    else if (a === 'cancel') render();
+    else if (a === 'save') {
+      await api('/api/videos', { action: 'update', id, title: item.querySelector('.e-title').value, school: item.querySelector('.e-school').value, topic: item.querySelector('.e-topic').value });
+      toast('Saqlandi'); load();
+    } else if (a === 'del') {
+      if (!confirm(`“${v.title}” saytdan olib tashlansinmi? Video Bunny’da qoladi.`)) return;
+      await api('/api/videos', { action: 'delete', id }); toast('Olib tashlandi'); load();
+    }
+  } catch (err) { toast(err.status === 503 ? 'Bunny kalitlari hali kiritilmagan' : 'Bajarib bo‘lmadi'); }
+});
+
+load();
+}
+</script>
+</body>
+</html>

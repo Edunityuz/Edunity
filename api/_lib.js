@@ -96,6 +96,18 @@ create table if not exists edunity.subscriptions (
   paid_until timestamptz not null,
   updated_at timestamptz not null default now()
 );
+create table if not exists edunity.videos (
+  id bigserial primary key,
+  school text not null default '',
+  topic text not null default '',
+  title text not null,
+  bunny_id text not null,
+  seconds int,
+  sort int not null default 0,
+  created_at timestamptz not null default now()
+);
+create index if not exists videos_school_idx on edunity.videos(school, sort, id);
+alter table edunity.videos enable row level security;
 alter table edunity.payments enable row level security;
 alter table edunity.subscriptions enable row level security;
 alter table edunity.users enable row level security;

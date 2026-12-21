@@ -1,6 +1,16 @@
 {
   "routes": [
-    { "src": "/", "dest": "/index.html" },
-    { "src": "/lugat/?", "dest": "/lugat.html" }
+    {
+      "src": "/",
+      "dest": "/index.html"
+    },
+    {
+      "src": "/lugat/?",
+      "dest": "/lugat.html"
+    },
+    {
+      "src": "/video-admin/?",
+      "dest": "/video-admin.html"
+    }
   ]
 }

@@ -31,3 +31,17 @@ Edunity — ingliz tili test platformasi: Prezident maktabi, Al-Xorazmiy maktabi
 - Telegram Mini App ichida to'lov tugmalari ko'rsatilmaydi (Telegram qoidasi: raqamli xizmat uchun faqat Stars).
 
 Avvalgi landing sahifa va quiz MVP git tarixida saqlangan (`main` dagi `961d204` va `demo` tarmog'i).
+
+## Video tahlillar (Bunny Stream)
+- Videolar Bunny Stream'da saqlanadi. Sayt har safar 4 soatlik imzoli havola beradi, shuning uchun havolani boshqaga yuborish foyda bermaydi.
+- Kim ko'radi: saytga kirgan foydalanuvchi bepul davrda (17-yanvargacha) yoki obunasi faol bo'lsa. Qolganlarga ro'yxat qulf bilan ko'rinadi.
+- Kalitlar kiritilmaguncha yoki birorta video qo'shilmaguncha video bo'limi saytda chiqmaydi.
+- Vercel -> Settings -> Environment Variables:
+  - `BUNNY_STREAM_LIBRARY_ID` — Bunny Stream kutubxona raqami.
+  - `BUNNY_STREAM_TOKEN_KEY` — kutubxona -> Security -> Embed view token authentication yoqiladi, shu yerdagi kalit.
+  - `BUNNY_STREAM_API_KEY` — ixtiyoriy, kutubxona API kaliti: boshqaruv sahifasida Bunny'dagi videolar ro'yxat bo'lib chiqadi.
+  - `EDUNITY_ADMIN_TG_IDS` — videolarni qo'sha oladigan Telegram ID(lar), vergul bilan. O'z ID raqamingizni `/video-admin` sahifasi ko'rsatadi.
+  - `FREE_UNTIL` — ixtiyoriy, bepul davr tugash vaqti (bo'lmasa 2027-01-18 00:00, Toshkent).
+- Boshqaruv: `/video-admin`. Videoni Bunny'ga yuklang, keyin shu sahifada maktab va mavzuni tanlab qo'shing.
+  Mavzu tanlansa, bola shu mavzuda xato qilganda video natija sahifasida eng tepada chiqadi.
+- Jadval: `videos` (maktab, mavzu, sarlavha, Bunny video ID, tartib).
