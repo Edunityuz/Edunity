@@ -1846,10 +1846,10 @@ const STEP_ICONS = [
 ];
 
 /* ---------- bosh sahifa ---------- */
-/* 2027-yil 1-yanvargacha (Toshkent vaqti) bepul; undan keyin eski yozuv qaytadi */
-const FREE_UNTIL = Date.parse('2027-01-01T00:00:00+05:00');
+/* 2027-yil 17-yanvar oxirigacha (Toshkent vaqti) bepul; undan keyin eski yozuv qaytadi */
+const FREE_UNTIL = Date.parse('2027-01-18T00:00:00+05:00');
 const isFree = () => Date.now() < FREE_UNTIL;
-const offerBadge = () => isFree() ? '<span class="soon free">🎁 1-yanvargacha bepul</span>' : '<span class="soon">⏳ To‘lov tez orada</span>';
+const offerBadge = () => isFree() ? '<span class="soon free">🎁 17-yanvargacha bepul</span>' : '<span class="soon">⏳ To‘lov tez orada</span>';
 
 function home() {
   return `<header class="hero">
@@ -2241,8 +2241,8 @@ function subSheet(justJoined) {
     <ul class="ben"><li>Uchala maktab bo‘limi</li><li>Cheksiz testlar</li><li>Har bir savol tahlili</li><li>Natijalar tarixi</li></ul>`;
   let tail;
   if (A.waitlist) tail = `<p class="soon">${justJoined ? '✓ Navbatga yozildingiz!' : '✓ Siz navbatdasiz'}</p><p class="fine">To‘lov ochilganda shu yerda «To‘lash» tugmasi chiqadi. Hozircha barcha testlar ochiq.</p>`;
-  else if (A.user) tail = `${isFree() ? '<p class="soon free">🎁 1-yanvargacha bepul</p>' : '<p class="soon">⏳ To‘lov tez orada ochiladi</p>'}<div class="stack" style="margin-top:14px"><button class="btn c" style="--c:#7b3ff2" data-act="join">Navbatga yozilish</button></div><p class="fine">Navbatga yozilsangiz, to‘lov ochilishi bilan birinchilardan bo‘lib obuna bo‘lasiz. Hozir hech narsa to‘lanmaydi.</p>`;
-  else tail = `${isFree() ? '<p class="soon free">🎁 1-yanvargacha bepul</p>' : '<p class="soon">⏳ To‘lov tez orada ochiladi</p>'}<div class="stack" style="margin-top:14px"><button class="btn c" style="--c:#7b3ff2" data-act="login-sub">Kirib, navbatga yozilish</button></div><p class="fine">Hozircha barcha testlar ochiq va bepul.</p>`;
+  else if (A.user) tail = `${isFree() ? '<p class="soon free">🎁 17-yanvargacha bepul</p>' : '<p class="soon">⏳ To‘lov tez orada ochiladi</p>'}<div class="stack" style="margin-top:14px"><button class="btn c" style="--c:#7b3ff2" data-act="join">Navbatga yozilish</button></div><p class="fine">Navbatga yozilsangiz, to‘lov ochilishi bilan birinchilardan bo‘lib obuna bo‘lasiz. Hozir hech narsa to‘lanmaydi.</p>`;
+  else tail = `${isFree() ? '<p class="soon free">🎁 17-yanvargacha bepul</p>' : '<p class="soon">⏳ To‘lov tez orada ochiladi</p>'}<div class="stack" style="margin-top:14px"><button class="btn c" style="--c:#7b3ff2" data-act="login-sub">Kirib, navbatga yozilish</button></div><p class="fine">Hozircha barcha testlar ochiq va bepul.</p>`;
   sheet(head + tail);
 }
 
