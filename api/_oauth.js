@@ -50,7 +50,9 @@ function decodeJwt(t) {
 }
 
 function back(res, origin, query) {
-  L.redirect(res, `${origin}/?${new URLSearchParams(query).toString()}`);
+  // statistika sahifasidan kirilgan bo'lsa, o'sha sahifaga qaytamiz
+  const path = query.keyin === 'stat' ? '/stat' : '/';
+  L.redirect(res, `${origin}${path}?${new URLSearchParams(query).toString()}`);
 }
 
 function make(name) {
@@ -109,7 +111,7 @@ function make(name) {
       const prof = P.profile(c);
       if (prof.providerId === undefined || prof.providerId === null || prof.providerId === '') return back(res, origin, { kirish: 'xato' });
 
-      const u = await L.upsertUser({ provider: name, ...prof });
+      const u = await L.upsertUser({ provider: name, ...prof, ref: L.refFrom(req) });
       await L.startSession(req, res, u.id);
       const q = { kirish: 'ok' };
       if (u.created) q.yangi = '1';

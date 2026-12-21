@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Edunity – statistika</title>
+<meta name="theme-color" content="#3b4cf0">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#fffaf2;--card:#fff;--ink:#1d2340;--mute:#5d6688;--line:#ebe3d4;--panel:#f6f1e7;--brand:#3b4cf0;--brand2:#7b3ff2;--sun:#ffc531;--ok:#0f8a5f;--okbg:#e2f7ee;--r:20px;--shadow2:0 4px 0 rgb(29 35 64 / .08)}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 Nunito,system-ui,-apple-system,"Segoe UI",sans-serif}
+h1,h2{font-family:"Baloo 2",Nunito,system-ui,sans-serif;line-height:1.1;margin:0;font-weight:800}
+a{color:inherit}
+button{font:inherit;cursor:pointer}
+.top{background:linear-gradient(140deg,#2f45e8 0%,#5b3df0 48%,#9b3ef0 100%);color:#fff;padding:22px 0 60px;border-radius:0 0 32px 32px}
+.wrap{max-width:980px;margin:0 auto;padding-inline:max(16px,4vw)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.top h1{font-size:clamp(26px,5vw,36px)}
+.top small{display:block;opacity:.85;font-weight:600}
+main{margin-top:-40px;padding-bottom:40px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 18px;border-radius:14px;font-weight:800;border:0;text-decoration:none}
+.btn.sun{background:var(--sun);color:#1d2340;box-shadow:0 4px 0 #d99a00}
+.btn.ghost{background:rgb(255 255 255 / .16);color:#fff;border:2px solid rgb(255 255 255 / .45)}
+.btn.line{background:var(--card);border:2px solid var(--line);color:var(--ink)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px;box-shadow:var(--shadow2)}
+.kpi b{display:block;font-family:"Baloo 2",sans-serif;font-size:40px;line-height:1;margin:6px 0 4px}
+.kpi span{color:var(--mute);font-weight:700;font-size:14px}
+.kpi p{margin:6px 0 0;color:var(--mute);font-size:14px}
+.kpi p em{font-style:normal;color:var(--ok);font-weight:800}
+section.card{margin-top:16px}
+section h2{font-size:22px;margin-bottom:4px}
+section .hint{color:var(--mute);font-size:14px;margin:0 0 12px}
+.tbl{width:100%;overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{padding:9px 8px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+th{color:var(--mute);font-size:13px;font-weight:800}
+tr:last-child td{border-bottom:0}
+.bar{display:inline-block;height:10px;border-radius:6px;background:var(--brand2);vertical-align:middle;margin-right:6px;min-width:2px}
+.muted{color:var(--mute)}
+.mk{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.mk input{flex:1 1 180px;min-height:46px;border:2px solid var(--line);border-radius:14px;padding:0 14px;font:inherit}
+.link{margin-top:10px;font-weight:800;word-break:break-all;background:var(--panel);border-radius:12px;padding:10px 12px}
+.center{text-align:center;padding:40px 18px}
+.center h2{font-size:26px;margin-bottom:8px}
+.center p{color:var(--mute);margin:0 0 16px}
+.id{font-family:ui-monospace,Menlo,monospace;font-size:22px;font-weight:800;background:var(--panel);border-radius:12px;padding:8px 14px;display:inline-block;margin-bottom:14px}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <div><h1>Edunity statistikasi</h1><small id="upd">Yuklanmoqda…</small></div>
+  <button class="btn ghost" id="refresh" hidden>Yangilash</button>
+</div></header>
+<main class="wrap" id="app"><div class="card center">Yuklanmoqda…</div></main>
+<script>
+(() => {
+const app = document.getElementById('app');
+const upd = document.getElementById('upd');
+const refreshBtn = document.getElementById('refresh');
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const num = n => Number(n || 0).toLocaleString('ru-RU').replace(/\u00a0/g, ' ');
+const MONTHS = ['yan', 'fev', 'mar', 'apr', 'may', 'iyun', 'iyul', 'avg', 'sen', 'okt', 'noy', 'dek'];
+const dayLabel = s => { const [y, m, d] = String(s).split('-').map(Number); return `${d}-${MONTHS[m - 1] || ''}`; };
+
+// kirishdan qaytganda manzildagi belgilarni tozalaymiz
+if (location.search) history.replaceState(null, '', location.pathname);
+
+async function call(path, body) {
+  const opt = { credentials: 'same-origin', headers: { Accept: 'application/json' } };
+  if (body !== undefined) { opt.method = 'POST'; opt.headers['Content-Type'] = 'application/json'; opt.body = JSON.stringify(body); }
+  const r = await fetch(path, opt);
+  let data = {};
+  try { data = await r.json(); } catch {}
+  return { status: r.status, data };
+}
+
+// Telegram bot ichida ochilgan bo'lsa, Telegram bergan ma'lumot bilan kiramiz
+function tgInit() {
+  try { return new URLSearchParams(location.hash.slice(1)).get('tgWebAppData') || sessionStorage.getItem('ed_tg_init') || ''; } catch { return ''; }
+}
+
+function kpi(label, value, sub) {
+  return `<div class="card kpi"><span>${label}</span><b>${num(value)}</b>${sub ? `<p>${sub}</p>` : ''}</div>`;
+}
+
+function view(d) {
+  const t = d.tests || [];
+  const testsTotal = t.reduce((a, x) => a + x.total, 0), testsToday = t.reduce((a, x) => a + x.today, 0), testsWeek = t.reduce((a, x) => a + x.week, 0);
+  const maxV = Math.max(1, ...d.days.map(x => x.visits));
+  const since = d.visits.since ? `${dayLabel(d.visits.since)}dan beri` : 'hali tashrif yo‘q';
+  const srcRows = d.sources.map(s => `<tr><td><b>${esc(s.source)}</b></td><td>${num(s.visits_week)}</td><td>${num(s.visits)}</td><td>${num(s.signups)}</td><td>${num(s.solvers)}</td></tr>`).join('');
+  return `
+  <div class="kpis">
+    ${kpi('Ro‘yxatdan o‘tganlar', d.users.total, `Bugun <em>+${num(d.users.today)}</em>, 7 kunda <em>+${num(d.users.week)}</em>`)}
+    ${kpi('Saytga kirganlar (bugun)', d.visits.today, `7 kunda ${num(d.visits.week)}, jami ${num(d.visits.total)}`)}
+    ${kpi('Faol foydalanuvchilar (bugun)', d.active.today, `7 kunda ${num(d.active.week)}`)}
+    ${kpi('Yechilgan testlar', testsTotal, `Bugun <em>+${num(testsToday)}</em>, 7 kunda <em>+${num(testsWeek)}</em>`)}
+    ${kpi('Obuna navbatida', d.waitlist, 'To‘lov ochilishini kutayotganlar')}
+  </div>
+
+  <section class="card">
+    <h2>Maktablar bo‘yicha testlar</h2>
+    <p class="hint">Faqat ro‘yxatdan o‘tganlar natijasi saqlanadi. Kirmasdan yechilgan testlar bu yerga tushmaydi.</p>
+    <div class="tbl"><table>
+      <tr><th>Maktab</th><th>Bugun</th><th>7 kun</th><th>Jami</th><th>Necha kishi</th><th>O‘rtacha</th></tr>
+      ${t.length ? t.map(x => `<tr><td>${esc(x.name)}</td><td>${num(x.today)}</td><td>${num(x.week)}</td><td>${num(x.total)}</td><td>${num(x.people)}</td><td>${x.avg}%</td></tr>`).join('') : '<tr><td colspan="6" class="muted">Hali test yechilmagan</td></tr>'}
+    </table></div>
+  </section>
+
+  <section class="card">
+    <h2>Reklama manbalari</h2>
+    <p class="hint">Havola bilan kelganlar (${since}). Kishi birinchi qaysi havola bilan kelgan bo‘lsa, ro‘yxatdan o‘tishi o‘sha manbaga yoziladi.</p>
+    <div class="tbl"><table>
+      <tr><th>Manba</th><th>Tashrif, 7 kun</th><th>Tashrif, jami</th><th>Ro‘yxatdan o‘tdi</th><th>Test yechdi</th></tr>
+      ${srcRows || '<tr><td colspan="5" class="muted">Hali havola bilan hech kim kelmagan</td></tr>'}
+      <tr><td class="muted">Havolasiz (to‘g‘ridan-to‘g‘ri)</td><td class="muted">–</td><td class="muted">${num(d.visits.direct)}</td><td class="muted">${num(d.directSignups)}</td><td class="muted">–</td></tr>
+    </table></div>
+  </section>
+
+  <section class="card">
+    <h2>Reklama havolasi yasash</h2>
+    <p class="hint">Har bir kanal yoki guruh uchun alohida nom yozing: faqat lotin harflari, raqam, - yoki _. Masalan: tgkanal1, insta_bio.</p>
+    <div class="mk"><input id="mkname" placeholder="masalan: tgkanal1" maxlength="32" autocomplete="off"><button class="btn line" id="mkcopy">Nusxa olish</button></div>
+    <div class="link" id="mklink">https://edunity.uz/?r=…</div>
+  </section>
+
+  <section class="card">
+    <h2>So‘nggi 14 kun</h2>
+    <p class="hint">Tashrif: har bir brauzer kuniga bir marta sanaladi.</p>
+    <div class="tbl"><table>
+      <tr><th>Kun</th><th>Tashrif</th><th>Ro‘yxatdan o‘tdi</th><th>Test</th></tr>
+      ${d.days.slice().reverse().map(x => `<tr><td>${dayLabel(x.day)}</td><td><span class="bar" style="width:${Math.round(x.visits / maxV * 80)}px"></span>${num(x.visits)}</td><td>${num(x.signups)}</td><td>${num(x.tests)}</td></tr>`).join('')}
+    </table></div>
+  </section>`;
+}
+
+function bindMaker() {
+  const inp = document.getElementById('mkname'), out = document.getElementById('mklink'), btn = document.getElementById('mkcopy');
+  if (!inp) return;
+  const make = () => {
+    const v = inp.value.trim().toLowerCase().replace(/[^a-z0-9_-]/g, '').slice(0, 32);
+    if (v !== inp.value) inp.value = v;
+    out.textContent = `https://edunity.uz/?r=${v || '…'}`;
+    return v;
+  };
+  inp.addEventListener('input', make);
+  btn.addEventListener('click', async () => {
+    if (!make()) { inp.focus(); return; }
+    try { await navigator.clipboard.writeText(out.textContent); btn.textContent = 'Nusxa olindi'; }
+    catch { const r = document.createRange(); r.selectNodeContents(out); const s = getSelection(); s.removeAllRanges(); s.addRange(r); btn.textContent = 'Belgilandi'; }
+    setTimeout(() => { btn.textContent = 'Nusxa olish'; }, 1800);
+  });
+}
+
+function loginView() {
+  return `<div class="card center"><h2>Kirish kerak</h2><p>Bu sahifani ko‘rish uchun Telegram orqali kiring.</p>
+    <a class="btn sun" href="/api/auth/telegram?keyin=stat">Telegram orqali kirish</a></div>`;
+}
+
+function notFoundView(yourId) {
+  if (yourId) {
+    return `<div class="card center"><h2>Sahifa hali sozlanmagan</h2>
+      <p>Sizning Telegram raqamingiz:</p><div class="id">${esc(yourId)}</div>
+      <p>Shu raqamni Vercel'da <b>ADMIN_TELEGRAM_IDS</b> nomli sozlamaga yozing. Shundan keyin bu sahifani faqat siz ko‘rasiz.</p></div>`;
+  }
+  return `<div class="card center"><h2>Sahifa topilmadi</h2><p><a href="/">Bosh sahifaga qaytish</a></p></div>`;
+}
+
+let triedTg = false;
+async function load() {
+  refreshBtn.disabled = true;
+  try {
+    const { status, data } = await call('/api/stat');
+    if (status === 401) {
+      const init = tgInit();
+      if (init && !triedTg) {
+        triedTg = true;
+        const r = await call('/api/auth/telegram-app', { initData: init });
+        if (r.status === 200) return load();
+      }
+      upd.textContent = '';
+      app.innerHTML = loginView();
+      return;
+    }
+    if (status === 404) { upd.textContent = ''; app.innerHTML = notFoundView(data.yourId); return; }
+    if (status !== 200) throw new Error('http_' + status);
+    app.innerHTML = view(data);
+    bindMaker();
+    refreshBtn.hidden = false;
+    upd.textContent = 'Yangilandi: ' + new Date(data.at).toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit', timeZone: 'Asia/Tashkent' }) + ' (Toshkent vaqti)';
+  } catch (e) {
+    app.innerHTML = `<div class="card center"><h2>Yuklab bo‘lmadi</h2><p>Internetni tekshirib, qayta urinib ko‘ring.</p><button class="btn line" onclick="location.reload()">Qayta urinish</button></div>`;
+  } finally {
+    refreshBtn.disabled = false;
+  }
+}
+refreshBtn.addEventListener('click', load);
+load();
+})();
+</script>
+</body>
+</html>

@@ -41,7 +41,8 @@ const handler = L.handler(async (req, res) => {
     name: [tu.first_name, tu.last_name].filter(Boolean).join(' ') || null,
     username: tu.username || null,
     email: null,
-    photo: typeof tu.photo_url === 'string' && /^https:\/\//.test(tu.photo_url) ? tu.photo_url : null
+    photo: typeof tu.photo_url === 'string' && /^https:\/\//.test(tu.photo_url) ? tu.photo_url : null,
+    ref: L.refFrom(req, b.ref)
   });
   await L.startSession(req, res, u.id);
   return L.json(res, 200, { ok: true, created: !!u.created });

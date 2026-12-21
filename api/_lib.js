@@ -77,10 +77,18 @@ create table if not exists edunity.subscription_requests (
   plan text not null default 'oylik',
   created_at timestamptz not null default now()
 );
+alter table edunity.users add column if not exists ref text;
+create table if not exists edunity.visits (
+  day date not null,
+  source text not null default '',
+  n int not null default 0,
+  primary key (day, source)
+);
 alter table edunity.users enable row level security;
 alter table edunity.sessions enable row level security;
 alter table edunity.results enable row level security;
 alter table edunity.subscription_requests enable row level security;
+alter table edunity.visits enable row level security;
 `;
 
 async function db() {
@@ -202,10 +210,19 @@ async function endSession(req, res) {
   addCookie(res, cookie(req, SESSION_COOKIE, '', 0));
 }
 
+// Reklama havolasi belgisi (?r=tgkanal1): faqat harf, raqam, - va _
+const cleanRef = v => {
+  const s = String(v || '').trim().toLowerCase();
+  return /^[a-z0-9_-]{1,32}$/.test(s) ? s : null;
+};
+// Foydalanuvchi saytga birinchi marta qaysi havola orqali kelgani (brauzer ed_ref cookie'sida saqlanadi)
+const refFrom = (req, extra) => cleanRef(extra) || cleanRef(parseCookies(req).ed_ref);
+
 async function upsertUser(p) {
+  // ref faqat yangi foydalanuvchi yaratilganda yoziladi, keyin o'zgarmaydi
   const r = await q(
-    `insert into edunity.users (provider, provider_id, name, username, email, photo)
-     values ($1, $2, $3, $4, $5, $6)
+    `insert into edunity.users (provider, provider_id, name, username, email, photo, ref)
+     values ($1, $2, $3, $4, $5, $6, $7)
      on conflict (provider, provider_id) do update set
        name = coalesce(excluded.name, edunity.users.name),
        username = coalesce(excluded.username, edunity.users.username),
@@ -213,7 +230,7 @@ async function upsertUser(p) {
        photo = coalesce(excluded.photo, edunity.users.photo),
        last_login = now()
      returning id, (xmax = 0) as created`,
-    [p.provider, String(p.providerId), clip(p.name, 120), clip(p.username, 64), clip(p.email, 200), clip(p.photo, 500)]);
+    [p.provider, String(p.providerId), clip(p.name, 120), clip(p.username, 64), clip(p.email, 200), clip(p.photo, 500), cleanRef(p.ref)]);
   return r.rows[0];
 }
 
@@ -254,6 +271,6 @@ function handler(fn) {
 
 module.exports = {
   q, db, httpError, sha256, randomToken, parseCookies, cookie, addCookie, siteOrigin, json, redirect,
-  readBody, sameOrigin, currentUser, startSession, endSession, upsertUser, publicUser, providers, handler,
+  readBody, sameOrigin, cleanRef, refFrom, currentUser, startSession, endSession, upsertUser, publicUser, providers, handler,
   dbConfigured: () => !!dbUrl(), _resetForTests: () => { pool = null; ready = null; }
 };
