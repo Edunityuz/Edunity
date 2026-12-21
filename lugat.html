@@ -253,6 +253,7 @@ a{color:inherit}
 @media (prefers-reduced-motion:reduce){
  *,*::before,*::after{animation:none!important;transition:none!important}
 }
+.copy{margin:0;padding:14px 16px calc(18px + env(safe-area-inset-bottom));text-align:center;color:var(--mute);font-size:13px;line-height:1.5}
 </style>
 </head>
 <body>
@@ -782,5 +783,7 @@ document.addEventListener('keydown', e => {
 mapView();
 }
 </script>
+<p class="copy">© <span id="cy">2026</span> Edunity. Barcha huquqlar himoyalangan.</p>
+<script>document.getElementById('cy').textContent=new Date().getFullYear();</script>
 </body>
 </html>

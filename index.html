@@ -393,6 +393,7 @@ footer p{margin:0;color:var(--mute);font-size:14px;max-width:40em}
  *,*::before,*::after{animation:none!important;transition:none!important}
  html{scroll-behavior:auto}
 }
+.copy{margin:0;padding:14px 16px calc(18px + env(safe-area-inset-bottom));text-align:center;color:var(--mute);font-size:13px;line-height:1.5}
 </style>
 </head>
 <body>
@@ -2484,5 +2485,7 @@ window.__test = { get S() { return S; }, get A() { return A; }, start, pick, go,
 }
 </script>
 <script defer src="/_vercel/insights/script.js"></script>
+<p class="copy">© <span id="cy">2026</span> Edunity. Barcha huquqlar himoyalangan.</p>
+<script>document.getElementById('cy').textContent=new Date().getFullYear();</script>
 </body>
 </html>
