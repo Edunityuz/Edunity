@@ -2,6 +2,7 @@
 // POST /api/me {action:"logout"}                       -> chiqish
 // POST /api/me {action:"profile", childName, targetSchool} -> farzand ismi va maqsad maktab
 const L = require('./_lib');
+const P = require('./_pay');
 
 const SCHOOLS = ['', 'prezident', 'xorazmiy', 'ixtisos'];
 
@@ -10,9 +11,12 @@ module.exports = L.handler(async (req, res) => {
   if (req.method === 'GET') {
     if (!L.dbConfigured()) return L.json(res, 200, { user: null, providers, ready: false });
     const u = await L.currentUser(req);
-    let sub = false;
-    if (u) sub = (await L.q(`select 1 from edunity.subscription_requests where user_id = $1`, [u.id])).rowCount > 0;
-    return L.json(res, 200, { user: L.publicUser(u), waitlist: sub, providers, ready: true });
+    let sub = false, subscription = null;
+    if (u) {
+      sub = (await L.q(`select 1 from edunity.subscription_requests where user_id = $1`, [u.id])).rowCount > 0;
+      subscription = await P.subscription(u.id);
+    }
+    return L.json(res, 200, { user: L.publicUser(u), waitlist: sub, providers, ready: true, pay: P.enabled(), price: P.price(), subscription });
   }
   if (req.method !== 'POST') return L.json(res, 405, { error: 'method' });
   if (!L.sameOrigin(req)) return L.json(res, 403, { error: 'origin' });

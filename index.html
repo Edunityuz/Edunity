@@ -2120,7 +2120,7 @@ function resultView() {
 
 /* ---------- hisob: kirish, natijalar, obuna ---------- */
 // A.ready = server (/api) ishlayapti; A.loaded = /api/me javobi keldi
-const A = { loaded: false, ready: false, user: null, providers: { telegram: false, google: false }, waitlist: false, results: null, resErr: false };
+const A = { loaded: false, ready: false, user: null, providers: { telegram: false, google: false }, waitlist: false, results: null, resErr: false, pay: { click: false, uzum: false }, sub: null };
 const PENDING = 'ed_pending_results';
 // Sayt @Edunity_bot ichida (Telegram Mini App) ochilganmi? Telegram foydalanuvchi ma'lumotini manzilning # qismida beradi.
 const TG = (() => {
@@ -2172,6 +2172,7 @@ function signupLine() {
   return `<p class="signup">Ro‘yxatdan o‘tish bepul, natijalaringiz saqlanib boradi. <button data-act="register">Ro‘yxatdan o‘tish</button></p>`;
 }
 function priceSide() {
+  if (subActive()) return `<span class="done-pill">✓ Obuna faol</span>`;
   if (A.waitlist) return `<span class="done-pill">✓ Siz navbatdasiz</span>${offerBadge()}`;
   return `<button class="btn c" style="--c:#7b3ff2" data-act="sub">Obuna bo‘lish</button>${offerBadge()}`;
 }
@@ -2235,12 +2236,34 @@ function profileForm(title, em, text, withLogout) {
 const welcomeSheet = () => profileForm(`Xush kelibsiz, ${firstName(A.user)}!`, '🎉', 'Hisobingiz ochildi. Farzandingiz haqida yozib qo‘ysangiz, natijalar sahifasida ko‘rinadi (ixtiyoriy).', false);
 const accountSheet = () => profileForm(A.user ? A.user.name : 'Hisobim', '🦉', A.user && A.user.provider === 'google' ? 'Google orqali kirgansiz.' : 'Telegram orqali kirgansiz.', true);
 
+// To'lov tugmalari faqat saytda chiqadi: Telegram ichida (Mini App) raqamli xizmat uchun kartali to'lov olinmaydi.
+const subActive = () => !!(A.sub && A.sub.active);
+const canPay = () => !TG && !!A.user && !!(A.pay && (A.pay.click || A.pay.uzum));
+const untilText = d => { try { return new Date(d).toLocaleDateString('uz-UZ', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Asia/Tashkent' }); } catch { return ''; } };
+function payButtons(again) {
+  const b = [];
+  if (A.pay.click) b.push(`<button class="btn c" style="--c:#0aa3e8" data-act="pay" data-p="click">${again ? 'Click orqali uzaytirish' : 'Click orqali to‘lash'}</button>`);
+  if (A.pay.uzum) b.push(`<button class="btn c" style="--c:#7b3ff2" data-act="pay" data-p="uzum">${again ? 'Uzum orqali uzaytirish' : 'Uzum orqali to‘lash'}</button>`);
+  return `<div class="stack" style="margin-top:14px">${b.join('')}</div><p class="fine">To‘lov Click yoki Uzum sahifasida bo‘ladi, karta ma’lumotlari bizga berilmaydi. 1 oylik obuna to‘lov qilingan kundan boshlanadi.</p>`;
+}
+async function payStart(provider) {
+  try {
+    const r = await api('/api/pay', { provider });
+    if (r.url) location.href = r.url;
+  } catch (e) {
+    if (e.status === 401) { A.user = null; refreshAcc(); return loginSheet('login', 'sub'); }
+    toast('To‘lov sahifasini ochib bo‘lmadi. Birozdan keyin qayta urinib ko‘ring.');
+  }
+}
+
 function subSheet(justJoined) {
   const head = `<div class="em" aria-hidden="true">⭐</div><h3 id="dlg-t">Oylik obuna</h3>
     <div class="sumbox"><b>59 000 so‘m</b><small>oyiga</small></div>
     <ul class="ben"><li>Uchala maktab bo‘limi</li><li>Cheksiz testlar</li><li>Har bir savol tahlili</li><li>Natijalar tarixi</li></ul>`;
   let tail;
-  if (A.waitlist) tail = `<p class="soon">${justJoined ? '✓ Navbatga yozildingiz!' : '✓ Siz navbatdasiz'}</p><p class="fine">To‘lov ochilganda shu yerda «To‘lash» tugmasi chiqadi. Hozircha barcha testlar ochiq.</p>`;
+  if (subActive()) tail = `<p class="soon free">✓ Obunangiz faol: ${esc(untilText(A.sub.until))}gacha</p>${canPay() ? payButtons(true) : ''}`;
+  else if (canPay()) tail = payButtons(false);
+  else if (A.waitlist) tail = `<p class="soon">${justJoined ? '✓ Navbatga yozildingiz!' : '✓ Siz navbatdasiz'}</p><p class="fine">To‘lov ochilganda shu yerda «To‘lash» tugmasi chiqadi. Hozircha barcha testlar ochiq.</p>`;
   else if (A.user) tail = `${isFree() ? '<p class="soon free">🎁 17-yanvargacha bepul</p>' : '<p class="soon">⏳ To‘lov tez orada ochiladi</p>'}<div class="stack" style="margin-top:14px"><button class="btn c" style="--c:#7b3ff2" data-act="join">Navbatga yozilish</button></div><p class="fine">Navbatga yozilsangiz, to‘lov ochilishi bilan birinchilardan bo‘lib obuna bo‘lasiz. Hozir hech narsa to‘lanmaydi.</p>`;
   else tail = `${isFree() ? '<p class="soon free">🎁 17-yanvargacha bepul</p>' : '<p class="soon">⏳ To‘lov tez orada ochiladi</p>'}<div class="stack" style="margin-top:14px"><button class="btn c" style="--c:#7b3ff2" data-act="login-sub">Kirib, navbatga yozilish</button></div><p class="fine">Hozircha barcha testlar ochiq va bepul.</p>`;
   sheet(head + tail);
@@ -2374,6 +2397,7 @@ document.addEventListener('click', e => {
     case 'results': closeSheet(); if (S.screen === 'results' || A.resErr) A.results = null; A.resErr = false; return openResults();
     case 'sub': return subSheet(false);
     case 'join': return joinWaitlist(false);
+    case 'pay': return payStart(b.dataset.p);
     case 'retry-save': return saveResult();
     case 'home': closeSheet(); S = { screen: 'home' }; render(); window.scrollTo(0, 0); return;
     case 'home-tests': S = { screen: 'home' }; render(); { const c = document.getElementById('testlar'); if (c) c.scrollIntoView(); } return;
@@ -2382,7 +2406,7 @@ document.addEventListener('click', e => {
 
 async function afterLogin(isNew, next) {
   const n = await flushPending();
-  if (next === 'sub') { if (!A.waitlist) await joinWaitlist(isNew); else if (!isNew) subSheet(false); }
+  if (next === 'sub') { if (canPay() || subActive()) subSheet(false); else if (!A.waitlist) await joinWaitlist(isNew); else if (!isNew) subSheet(false); }
   else if (next === 'natija' || next === 'natijalar') { await openResults(); if (n) toast(n === 1 ? 'Natijangiz saqlandi' : `${n} ta natija saqlandi`); }
   else toast(`Xush kelibsiz, ${firstName(A.user)}!`);
   if (isNew) welcomeSheet();
@@ -2395,7 +2419,7 @@ async function tgLogin(next, loud) {
     const r = await api('/api/auth/telegram-app', { initData: TG.init });
     try { sessionStorage.removeItem('ed_tg_noauto'); } catch {}
     const d = await api('/api/me');
-    A.user = d.user || null; A.waitlist = !!d.waitlist;
+    A.user = d.user || null; A.waitlist = !!d.waitlist; A.pay = d.pay || A.pay; A.sub = d.subscription || null;
     refreshAcc();
     if (S.screen === 'result') saveResult();
     if (A.user) await afterLogin(!!r.created, next);
@@ -2408,10 +2432,13 @@ async function loadMe() {
   // kirishdan qaytganda manzil satridagi belgi: ?kirish=ok|bekor|xato|sozlanmagan
   const sp = new URLSearchParams(location.search);
   const back = sp.get('kirish'), isNew = sp.get('yangi') === '1', next = sp.get('keyin') || '';
-  if (back) history.replaceState(null, '', location.pathname + location.hash);
+  // to'lovdan qaytganda: ?tolov=ok|kutilmoqda|xato|click
+  const paid = sp.get('tolov');
+  if (back || paid) history.replaceState(null, '', location.pathname + location.hash);
   try {
     const d = await api('/api/me');
     A.ready = !!d.ready; A.user = d.user || null; A.providers = d.providers || A.providers; A.waitlist = !!d.waitlist;
+    A.pay = d.pay || A.pay; A.sub = d.subscription || null;
   } catch { A.ready = false; }
   A.loaded = true;
   refreshAcc();
@@ -2421,6 +2448,11 @@ async function loadMe() {
   else if (back === 'bekor') toast('Kirish bekor qilindi');
   else if (back === 'sozlanmagan') toast('Bu kirish usuli hali sozlanmagan');
   else if (back === 'xato' || back === 'ok') toast('Kirishda xatolik bo‘ldi. Qayta urinib ko‘ring.');
+  if (paid) {
+    if (subActive()) toast('✓ To‘lov qabul qilindi. Obunangiz faol!');
+    else if (paid === 'xato') toast('To‘lov amalga oshmadi. Qayta urinib ko‘rishingiz mumkin.');
+    else toast('To‘lov tekshirilmoqda. Bir daqiqadan keyin sahifani yangilang.');
+  }
 }
 
 function render() {
