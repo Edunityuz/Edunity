@@ -139,7 +139,41 @@ function view(d) {
       <tr><th>Kun</th><th>Tashrif</th><th>Ro‘yxatdan o‘tdi</th><th>Test</th></tr>
       ${d.days.slice().reverse().map(x => `<tr><td>${dayLabel(x.day)}</td><td><span class="bar" style="width:${Math.round(x.visits / maxV * 80)}px"></span>${num(x.visits)}</td><td>${num(x.signups)}</td><td>${num(x.tests)}</td></tr>`).join('')}
     </table></div>
+  </section>
+
+  <section class="card" id="botcard">
+    <h2>Telegram bot</h2>
+    <p class="hint">Bot ulansa, @Edunity_bot da /start bosgan odamga pastdagi ko‘k tugmani ko‘rsatadigan salom xabari boradi.</p>
+    <div id="botbody" class="muted">Tekshirilmoqda…</div>
   </section>`;
+}
+
+function botView(b) {
+  if (!b || b.hasToken === false) return `<p class="muted">Vercel'da TELEGRAM_BOT_TOKEN sozlanmagan.</p>`;
+  const menu = b.menuText ? `Pastdagi ko‘k tugma nomi: <b>${esc(b.menuText)}</b>` : 'Pastdagi ko‘k tugma (Mini App) topilmadi, xabarda tugma nomi aytilmaydi.';
+  if (b.connected) {
+    const err = b.lastError ? `<p class="muted">Oxirgi xato: ${esc(b.lastError)}</p>` : '';
+    return `<p><em style="font-style:normal;color:var(--ok);font-weight:800">Ulangan.</em> Salom xabari ishlayapti.</p><p class="muted">${menu}</p>${err}`;
+  }
+  const other = b.otherHost ? `<p><b>Diqqat:</b> bot hozir boshqa manzilga ulangan (${esc(b.otherHost)}). Ulasangiz, o‘sha joy botdan xabar olmay qoladi.</p>` : '';
+  return `<p>Hali ulanmagan.</p>${other}<p class="muted">${menu}</p>
+    <button class="btn sun" id="botconnect">Botni ulash</button>`;
+}
+
+async function loadBot() {
+  const el = document.getElementById('botbody');
+  if (!el) return;
+  const show = (status, data) => {
+    if (status !== 200) { el.innerHTML = '<p class="muted">Bot holatini olib bo‘lmadi.</p>'; return; }
+    el.innerHTML = botView(data);
+    const btn = document.getElementById('botconnect');
+    if (btn) btn.addEventListener('click', async () => {
+      btn.disabled = true; btn.textContent = 'Ulanmoqda…';
+      try { const r = await call('/api/tg', { action: 'connect' }); show(r.status, r.data); }
+      catch { show(0); }
+    });
+  };
+  try { const r = await call('/api/tg'); show(r.status, r.data); } catch { show(0); }
 }
 
 function bindMaker() {
@@ -194,6 +228,7 @@ async function load() {
     if (status !== 200) throw new Error('http_' + status);
     app.innerHTML = view(data);
     bindMaker();
+    loadBot();
     refreshBtn.hidden = false;
     upd.textContent = 'Yangilandi: ' + new Date(data.at).toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit', timeZone: 'Asia/Tashkent' }) + ' (Toshkent vaqti)';
   } catch (e) {
