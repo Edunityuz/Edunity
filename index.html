@@ -140,6 +140,27 @@ a{color:inherit}
 .price ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
 .price li{display:flex;gap:10px;align-items:center;font-weight:700}
 .price li::before{content:"✓";flex:none;display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--okbg);color:var(--ok);font-size:14px;font-weight:800}
+/* ko'p so'raladigan savollar */
+.faq{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.4fr);gap:clamp(22px,4vw,48px);align-items:start}
+.faq .side h2{font-size:clamp(30px,4vw,44px);margin-top:12px}
+.faq .side p{color:var(--mute);margin:12px 0 0}
+.faq .side a{color:var(--brand);font-weight:800}
+.faq .fowl{width:clamp(110px,14vw,150px);margin-top:18px}
+.faq .fowl svg{width:100%;height:auto;display:block}
+.qlist{display:grid;gap:12px}
+.qa{--k:var(--brand2);background:var(--card);border:2px solid var(--line);border-radius:18px;box-shadow:var(--shadow2);overflow:hidden;transition:border-color .2s}
+.qa[open]{border-color:color-mix(in srgb,var(--k) 55%,var(--line))}
+.qa summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:12px;padding:16px 18px;font-weight:800;font-size:17px;line-height:1.3}
+.qa summary::-webkit-details-marker{display:none}
+.qa summary::before{content:"";flex:none;width:10px;height:10px;border-radius:50%;background:var(--k)}
+.qa summary::after{content:"+";flex:none;margin-left:auto;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:color-mix(in srgb,var(--k) 12%,transparent);color:var(--k);font-size:22px;font-weight:800;transition:transform .2s}
+.qa[open] summary::after{transform:rotate(45deg)}
+.qa summary:focus-visible{outline:3px solid var(--k);outline-offset:-3px;border-radius:16px}
+.qa .ans{padding:0 18px 18px 40px;color:var(--mute)}
+.qa .ans p{margin:0}
+.qa .ans p+p{margin-top:8px}
+.qa .ans a{color:var(--brand);font-weight:800}
+@media(max-width:800px){.faq{grid-template-columns:minmax(0,1fr)}.faq .fowl{display:none}.qa summary{font-size:16px;padding:14px 14px}.qa .ans{padding:0 14px 16px 36px}}
 .soon{display:inline-flex;align-items:center;gap:8px;background:#fff4d1;color:#7a5200;font-weight:800;border-radius:999px;padding:10px 18px;font-size:15px;border:2px dashed #f0c14b;white-space:nowrap}
 .soon.free{background:var(--okbg);color:var(--ok);border-color:#7fd3ad}
 
@@ -1849,6 +1870,50 @@ const STEP_ICONS = [
 /* 2027-yil 17-yanvar oxirigacha (Toshkent vaqti) bepul; undan keyin eski yozuv qaytadi */
 const FREE_UNTIL = Date.parse('2027-01-18T00:00:00+05:00');
 const isFree = () => Date.now() < FREE_UNTIL;
+/* ko'p so'raladigan savollar: narx javobi FREE_UNTIL ga qarab o'zi almashadi */
+const ADMIN_TG = 'Edunity_admin';
+const ADMIN_PHONE = '+998 91 211 10 13';
+function faqItems() {
+  const tg = `<a href="https://t.me/${ADMIN_TG}" target="_blank" rel="noopener">@${ADMIN_TG}</a>`;
+  return [
+    ['Edunity nima va qaysi maktablarga tayyorlaydi?',
+      '<p>Edunity 4-sinf o‘quvchilarini 5-sinfga kirish imtihonining ingliz tili qismiga tayyorlaydigan onlayn platforma. Uchta bo‘lim bor: Prezident maktabi, Al-Xorazmiy maktabi va ixtisoslashgan maktablar. Har bir bo‘limda 1000 dan ortiq savol bor.</p>'],
+    ['Test qanday o‘tadi?',
+      '<p>Prezident maktabi bo‘limida har safar 40 ta savol va 40 daqiqa vaqt beriladi, savollar imtihondagidek tartibda keladi. Al-Xorazmiy va ixtisoslashgan maktablar bo‘limida 15 ta savol va 35 daqiqa.</p><p>Savollarga istalgan tartibda javob berish va orqaga qaytish mumkin. Vaqt tugasa, test o‘zi yakunlanadi. Testni xohlagancha qayta yechsa bo‘ladi.</p>'],
+    ['Natijani qanday ko‘ramiz?',
+      '<p>Test tugashi bilan umumiy ball, bo‘limlar bo‘yicha natija va har bir savolning to‘g‘ri javobi chiqadi. Farzandingiz bergan javob va to‘g‘ri javob yonma-yon ko‘rsatiladi.</p><p>Tizimga kirgan bo‘lsangiz, barcha urinishlar «Mening natijalarim» sahifasida saqlanib boradi va o‘sishni kuzatish mumkin.</p>'],
+    ['Narxi qancha?',
+      isFree()
+        ? '<p>Hozir 17-yanvargacha barcha testlar bepul. Undan keyin oylik obuna 59 000 so‘m bo‘ladi.</p>'
+        : '<p>Oylik obuna 59 000 so‘m. Obunaga uchala maktab bo‘limi, cheksiz testlar va har bir savol tahlili kiradi.</p>'],
+    ['To‘lov qanday qilinadi?',
+      '<p>To‘lov saytning o‘zida Click yoki Uzum orqali qilinadi va tez orada ochiladi. Hozir «Obuna bo‘lish» tugmasi orqali navbatga yozilib qo‘yishingiz mumkin, buning uchun hech narsa to‘lanmaydi.</p>'],
+    ['Qanday ro‘yxatdan o‘tiladi?',
+      '<p>Faqat Telegram orqali: saytdagi «Ro‘yxatdan o‘tish» tugmasini bosing yoki Telegram’da <a href="https://t.me/Edunity_bot" target="_blank" rel="noopener">@Edunity_bot</a> ni oching. Parol o‘ylab topish shart emas.</p><p>Testlarni ro‘yxatdan o‘tmasdan ham yechish mumkin, lekin natijalar saqlanishi uchun kirish kerak.</p>'],
+    ['Telefonda ishlaydimi?',
+      '<p>Ha. Sayt telefon brauzerida ham, Telegram’da @Edunity_bot ichida ham ochiladi. Kompyuter yoki alohida ilova yuklab olish shart emas.</p>'],
+    ['Lug‘at bo‘limida nima bor?',
+      '<p>Ikki bo‘lim bor: oddiy so‘zlar va maktab testlarida uchraydigan qiyinroq so‘zlar, jami 2000 dan ortiq so‘z. Avval rasm va tarjimali kartochkalar, keyin so‘zlarni mustahkamlaydigan o‘yinlar. Bo‘lim ovozsiz ishlaydi.</p>'],
+    ['Bu maktablarning o‘z testlarimi?',
+      '<p>Yo‘q. Savollar imtihon mavzulariga mos qilib mashq uchun tuzilgan. Edunity maktablar bilan bog‘liq emas va qabulni kafolatlamaydi, lekin muntazam mashq imtihonga tayyor borishga yordam beradi.</p>'],
+    ['Savolim bo‘lsa, kimga yozaman?',
+      `<p>Telegram’da ${tg} ga yozing yoki <a href="tel:${ADMIN_PHONE.replace(/ /g, '')}">${ADMIN_PHONE}</a> raqamiga qo‘ng‘iroq qiling.</p>`]
+  ];
+}
+function faqSection() {
+  const colors = ['#5b3df0', '#0c8f8f', '#e8573b', '#d99a00', '#1d5bd8'];
+  return `<section class="sec faq" id="savollar">
+      <div class="side">
+        <span class="kicker">Savollar</span>
+        <h2>Ko‘p so‘raladigan savollar</h2>
+        <p>Javobini topa olmagan savolingizni <a href="https://t.me/${ADMIN_TG}" target="_blank" rel="noopener">@${ADMIN_TG}</a> ga yozing.</p>
+        <div class="fowl" aria-hidden="true">${owl}</div>
+      </div>
+      <div class="qlist">
+        ${faqItems().map(([q, a], i) => `<details class="qa" style="--k:${colors[i % colors.length]}"><summary>${q}</summary><div class="ans">${a}</div></details>`).join('')}
+      </div>
+    </section>`;
+}
 const offerBadge = () => isFree() ? '<span class="soon free">🎁 17-yanvargacha bepul</span>' : '<span class="soon">⏳ To‘lov tez orada</span>';
 
 function home() {
@@ -1857,7 +1922,7 @@ function home() {
     <span class="deco" style="font-size:120px;right:6%;top:-10px">?</span>
     <nav class="top"><div class="wrap">
       <a class="logo" href="#" aria-label="Edunity bosh sahifa">${logoSvg}Edunity</a>
-      <div class="links"><a href="#testlar">Testlar</a><a href="/lugat">Lug‘at</a><a href="#qanday">Qanday ishlaydi</a><a href="#narx">Narx</a></div>
+      <div class="links"><a href="#testlar">Testlar</a><a href="/lugat">Lug‘at</a><a href="#qanday">Qanday ishlaydi</a><a href="#narx">Narx</a><a href="#savollar">Savollar</a></div>
       <div class="acc" id="acc">${accBar()}</div>
     </div></nav>
     <div class="wrap main">
@@ -1926,6 +1991,8 @@ function home() {
         <div class="side" id="pside">${priceSide()}</div>
       </div>
     </section>
+
+    ${faqSection()}
   </main>
   <footer><div class="wrap">
     <a class="logo" href="#">${logoSvg}Edunity</a>
