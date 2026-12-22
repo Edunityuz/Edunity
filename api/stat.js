@@ -1,3 +1,4 @@
+// GET  /api/stat?royxat=1&offset=0 -> ro'yxatdan o'tganlar ro'yxati, eng yangisi birinchi (faqat admin)
 // GET  /api/stat      -> maxfiy statistika (faqat ADMIN_TELEGRAM_IDS dagi Telegram akkauntlar uchun)
 // POST /api/stat {r}  -> brauzerning kunlik tashrifi (r = reklama havolasi belgisi yoki bo'sh)
 // Tashriflar faqat son sifatida saqlanadi: IP, ism yoki boshqa shaxsiy ma'lumot yozilmaydi.
@@ -94,6 +95,32 @@ async function stats() {
   };
 }
 
+const LIST_PAGE = 50;
+const SCHOOL_NAMES = { prezident: 'Prezident', xorazmiy: 'Al-Xorazmiy', ixtisos: 'Ixtisoslashgan' };
+
+async function userList(offset) {
+  const [rows, total] = await Promise.all([
+    L.q(`select u.id, u.name, u.username, u.child_name, u.target_school, u.ref, u.created_at, u.last_login,
+                count(r.id)::int as tests, round(avg(r.percent))::int as avg, max(r.percent)::int as best,
+                max(r.created_at) as last_test,
+                exists (select 1 from edunity.subscription_requests s where s.user_id = u.id) as waitlist
+           from edunity.users u left join edunity.results r on r.user_id = u.id
+          group by u.id order by u.created_at desc, u.id desc limit $1 offset $2`, [LIST_PAGE, offset]),
+    L.q(`select count(*)::int as n from edunity.users`)
+  ]);
+  return {
+    total: total.rows[0].n,
+    offset,
+    pageSize: LIST_PAGE,
+    users: rows.rows.map(u => ({
+      name: u.name || '', username: u.username || '', child: u.child_name || '',
+      school: SCHOOL_NAMES[u.target_school] || '', ref: u.ref || '',
+      since: u.created_at, lastLogin: u.last_login, tests: u.tests, avg: u.avg, best: u.best,
+      lastTest: u.last_test, waitlist: u.waitlist
+    }))
+  };
+}
+
 module.exports = L.handler(async (req, res) => {
   if (req.method === 'POST') return visit(req, res);
   if (req.method !== 'GET') return L.json(res, 405, { error: 'method' });
@@ -109,6 +136,11 @@ module.exports = L.handler(async (req, res) => {
     const body = { error: 'not_found' };
     if (!ids.length && key && key.provider === 'telegram') body.yourId = String(key.provider_id);
     return L.json(res, 404, body);
+  }
+  const sp = new URL(req.url, 'http://x').searchParams;
+  if (sp.has('royxat')) {
+    const offset = Math.min(1e6, Math.max(0, Math.floor(Number(sp.get('offset')) || 0)));
+    return L.json(res, 200, await userList(offset));
   }
   return L.json(res, 200, await stats());
 });
