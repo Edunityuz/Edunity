@@ -91,10 +91,25 @@ alter table edunity.subscription_requests enable row level security;
 alter table edunity.visits enable row level security;
 `;
 
+// Jadval tuzilishi versiyasi. SCHEMA o'zgarsa, shu raqamni oshiring: yangi versiyada buyruqlar bir marta qayta ishlaydi.
+const SCHEMA_VERSION = 'edunity-schema-2';
+
+// Har yangi server nusxasi avval bitta yengil o'qish bilan versiyani tekshiradi.
+// Jadvallar tayyor bo'lsa, ALTER TABLE kabi buyruqlar yuborilmaydi: ular jadvallarni qisqa vaqt qulflaydi va
+// reklama paytida ko'p nusxa bir vaqtda ochilganda boshqa so'rovlarni navbatda ushlab qolishi mumkin.
+async function ensureSchema(p) {
+  const r = await p.query(
+    `select obj_description(oid, 'pg_namespace') as v from pg_namespace where nspname = 'edunity'`);
+  if (r.rows[0] && r.rows[0].v === SCHEMA_VERSION) return;
+  await p.query(SCHEMA);
+  // Belgi qo'yilmasa ham sayt ishlayveradi, faqat keyingi nusxalar buyruqlarni qayta yuboradi
+  await p.query(`comment on schema edunity is '${SCHEMA_VERSION}'`).catch(e => console.error('[edunity api] schema belgisi', e.message));
+}
+
 async function db() {
   const p = getPool();
   if (!ready) {
-    ready = p.query(SCHEMA).catch(e => { ready = null; throw e; });
+    ready = ensureSchema(p).catch(e => { ready = null; throw e; });
   }
   await ready;
   return p;
