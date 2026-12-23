@@ -1609,16 +1609,181 @@ const BANK_P = [
   { type: "reading", passage: "pb_moon", q: "Why are the astronauts’ footprints probably still on the Moon?", options: ["The astronauts covered them.", "It rains there every day.", "There is no wind there."], answer: 2, note: "3-xatboshi: shamol yo‘qligi uchun izlar saqlangan." }
 ];
 
+// Kitobdagi ta’rif mavzulari (hayvonlar, hammom, kiyim, oila, ovqat, kasblar, ob-havo), o‘z so‘zlarimiz bilan (2026-12-23)
+const TARIF_YANGI = [
+  {"type": "tarif", "q": "A male cow is called a ___.", "options": ["calf", "bull", "goat"], "answer": 1, "note": "bull – buqa (erkak sigir)."},
+  {"type": "tarif", "q": "This huge grey animal has big ears and a long nose called a trunk.", "options": ["hippo", "elephant", "camel"], "answer": 1, "note": "elephant – fil; trunk – xartum."},
+  {"type": "tarif", "q": "This animal is the only mammal that can really fly. It sleeps upside down during the day.", "options": ["bat", "owl", "eagle"], "answer": 0, "note": "bat – ko‘rshapalak. Boyo‘g‘li va burgut qush, sutemizuvchi emas."},
+  {"type": "tarif", "q": "Many people call this animal our best friend. It guards the house and loves to play.", "options": ["shark", "dog", "snake"], "answer": 1, "note": "dog – it."},
+  {"type": "tarif", "q": "A baby horse is called a ___.", "options": ["foal", "puppy", "lamb"], "answer": 0, "note": "foal – toy (ot bolasi)."},
+  {"type": "tarif", "q": "This animal has long ears and loves carrots. It lives in a hole in the ground.", "options": ["mouse", "rabbit", "squirrel"], "answer": 1, "note": "rabbit – quyon."},
+  {"type": "tarif", "q": "A baby cow is called a ___.", "options": ["kitten", "foal", "calf"], "answer": 2, "note": "calf – buzoq."},
+  {"type": "tarif", "q": "A baby sheep is called a ___.", "options": ["lamb", "calf", "puppy"], "answer": 0, "note": "lamb – qo‘zichoq."},
+  {"type": "tarif", "q": "Our dog has had babies. Each baby dog is called a ___.", "options": ["kitten", "puppy", "lamb"], "answer": 1, "note": "puppy – kuchukcha."},
+  {"type": "tarif", "q": "Our cat has three babies. Each baby cat is called a ___.", "options": ["puppy", "kitten", "foal"], "answer": 1, "note": "kitten – mushukcha."},
+  {"type": "tarif", "q": "A baby kangaroo lives in a pocket of skin on its mother’s stomach. This pocket is called a ___.", "options": ["pouch", "nest", "bag"], "answer": 0, "note": "pouch – kenguru qornidagi xalta."},
+  {"type": "tarif", "q": "A camel keeps fat in the ___ on its back.", "options": ["hump", "trunk", "tail"], "answer": 0, "note": "hump – tuya o‘rkachi."},
+  {"type": "tarif", "q": "This big white bear lives in very cold places near the North Pole.", "options": ["panda", "brown bear", "polar bear"], "answer": 2, "note": "polar bear – oq ayiq."},
+  {"type": "tarif", "q": "This small piece of cloth is used for washing your face and body.", "options": ["toilet paper", "flannel", "mirror"], "answer": 1, "note": "flannel – yuz-badan yuvish uchun kichik latta (ingliz tilida)."},
+  {"type": "tarif", "q": "You stand on these to find out how heavy you are.", "options": ["ruler", "scales", "razor"], "answer": 1, "note": "scales – tarozi. Ruler – chizg‘ich (uzunlik o‘lchaydi)."},
+  {"type": "tarif", "q": "You use this with water to wash your hands. It makes bubbles.", "options": ["towel", "comb", "soap"], "answer": 2, "note": "soap – sovun."},
+  {"type": "tarif", "q": "You put toothpaste on this small brush every morning and evening.", "options": ["hairbrush", "toothbrush", "paintbrush"], "answer": 1, "note": "toothbrush – tish cho‘tkasi."},
+  {"type": "tarif", "q": "Men use this sharp tool to shave the hair off their face.", "options": ["comb", "hairdryer", "razor"], "answer": 2, "note": "razor – ustara, soqol olish asbobi."},
+  {"type": "tarif", "q": "This liquid soap is for washing your hair.", "options": ["toothpaste", "cream", "shampoo"], "answer": 2, "note": "shampoo – shampun."},
+  {"type": "tarif", "q": "You hang your wet towel on this metal bar in the bathroom.", "options": ["towel rail", "laundry basket", "sink"], "answer": 0, "note": "towel rail – sochiq ilgich."},
+  {"type": "tarif", "q": "You fill this long, large container with water and lie in it to wash.", "options": ["sink", "laundry basket", "bathtub"], "answer": 2, "note": "bathtub – vanna."},
+  {"type": "tarif", "q": "In this room of the house, you can have a shower or a bath.", "options": ["kitchen", "bedroom", "bathroom"], "answer": 2, "note": "bathroom – hammom xonasi."},
+  {"type": "tarif", "q": "You wash your hands and face in this. You can find it in a bathroom or a kitchen.", "options": ["fridge", "sink", "oven"], "answer": 1, "note": "sink – rakovina, qo‘l yuvgich."},
+  {"type": "tarif", "q": "The walls and floor of a bathroom are often covered with small, hard, square pieces called ___.", "options": ["carpets", "tiles", "curtains"], "answer": 1, "note": "tiles – kafel."},
+  {"type": "tarif", "q": "You clean your fingernails with this small brush.", "options": ["nail brush", "hairbrush", "toothbrush"], "answer": 0, "note": "nail brush – tirnoq cho‘tkasi."},
+  {"type": "tarif", "q": "This soft hat has a hard part at the front that keeps the sun out of your eyes.", "options": ["cap", "scarf", "umbrella"], "answer": 0, "note": "cap – kepka."},
+  {"type": "tarif", "q": "This cotton top has short sleeves and no collar.", "options": ["T-shirt", "blazer", "coat"], "answer": 0, "note": "T-shirt – futbolka."},
+  {"type": "tarif", "q": "Men and boys often wear this long, narrow piece of cloth around their neck with a shirt.", "options": ["tie", "belt", "sleeve"], "answer": 0, "note": "tie – galstuk."},
+  {"type": "tarif", "q": "Girls and women wear this. It hangs down from the waist like the bottom half of a dress.", "options": ["blouse", "jacket", "skirt"], "answer": 2, "note": "skirt – yubka."},
+  {"type": "tarif", "q": "This is a kind of shirt for women and girls.", "options": ["blouse", "skirt", "tie"], "answer": 0, "note": "blouse – ayollar ko‘ylagi (bluzka)."},
+  {"type": "tarif", "q": "You wear these soft things on your feet inside your shoes.", "options": ["boots", "sleeves", "socks"], "answer": 2, "note": "socks – paypoq."},
+  {"type": "tarif", "q": "You sleep in these: a light shirt and light trousers.", "options": ["swimsuit", "uniform", "pyjamas"], "answer": 2, "note": "pyjamas – pijama (AQShda pajamas)."},
+  {"type": "tarif", "q": "This is the part of a shirt or jacket that covers your arm.", "options": ["sleeve", "collar", "pocket"], "answer": 0, "note": "sleeve – yeng."},
+  {"type": "tarif", "q": "You wear these on the bottom half of your body. They have a separate part for each leg.", "options": ["trousers", "skirt", "blouse"], "answer": 0, "note": "trousers – shim."},
+  {"type": "vocab", "q": "My mum’s sister is my ___.", "options": ["niece", "cousin", "aunt"], "answer": 2, "note": "aunt – xola (yoki amma)."},
+  {"type": "vocab", "q": "Your female parent is your ___.", "options": ["daughter", "sister", "mother"], "answer": 2, "note": "mother – ona."},
+  {"type": "vocab", "q": "My wife’s mother is my ___.", "options": ["mother-in-law", "grandmother", "aunt"], "answer": 0, "note": "mother-in-law – qaynona."},
+  {"type": "vocab", "q": "The son or daughter of your aunt or uncle is your ___.", "options": ["nephew", "niece", "cousin"], "answer": 2, "note": "cousin – amakivachcha, xolavachcha."},
+  {"type": "vocab", "q": "My sister’s husband is my ___.", "options": ["cousin", "brother-in-law", "nephew"], "answer": 1, "note": "brother-in-law – pochcha (opa-singilning eri)."},
+  {"type": "vocab", "q": "A married man calls the woman he is married to his ___.", "options": ["wife", "husband", "daughter"], "answer": 0, "note": "wife – xotin, rafiqa."},
+  {"type": "vocab", "q": "My wife’s sister is my ___.", "options": ["niece", "sister-in-law", "cousin"], "answer": 1, "note": "sister-in-law – qaynsingil yoki qaynopa."},
+  {"type": "vocab", "q": "My brother’s daughter is my ___.", "options": ["nephew", "cousin", "niece"], "answer": 2, "note": "niece – jiyan (qiz)."},
+  {"type": "vocab", "q": "My son’s son is my ___.", "options": ["grandson", "nephew", "son-in-law"], "answer": 0, "note": "grandson – nevara (o‘g‘il)."},
+  {"type": "vocab", "q": "My sister’s son is my ___.", "options": ["nephew", "niece", "cousin"], "answer": 0, "note": "nephew – jiyan (o‘g‘il)."},
+  {"type": "vocab", "q": "My wife’s father is my ___.", "options": ["grandfather", "uncle", "father-in-law"], "answer": 2, "note": "father-in-law – qaynota."},
+  {"type": "vocab", "q": "My husband’s brother is my ___.", "options": ["nephew", "brother-in-law", "cousin"], "answer": 1, "note": "brother-in-law – qaynog‘a yoki qayni (erning akasi/ukasi)."},
+  {"type": "tarif", "q": "This soft round fruit has a large stone inside and a yellow and red skin.", "options": ["peach", "melon", "banana"], "answer": 0, "note": "peach – shaftoli."},
+  {"type": "tarif", "q": "This sweet, juicy fruit is round at the bottom and gets thinner at the top.", "options": ["peach", "pear", "cherry"], "answer": 1, "note": "pear – nok."},
+  {"type": "tarif", "q": "This hard round fruit can be red or green, and it is white inside.", "options": ["cherry", "grape", "apple"], "answer": 2, "note": "apple – olma."},
+  {"type": "tarif", "q": "This small, round, red fruit has a stone in the middle and grows on trees.", "options": ["watermelon", "banana", "cherry"], "answer": 2, "note": "cherry – olcha, gilos."},
+  {"type": "tarif", "q": "This long, curved fruit is yellow.", "options": ["banana", "pear", "lemon"], "answer": 0, "note": "banana – banan."},
+  {"type": "tarif", "q": "This big round fruit has a hard green or yellow skin and lots of flat seeds inside.", "options": ["cucumber", "melon", "apple"], "answer": 1, "note": "melon – qovun."},
+  {"type": "tarif", "q": "This vegetable grows under the ground. It is round and has a brown or light yellow skin. We make chips from it.", "options": ["tomato", "cabbage", "potato"], "answer": 2, "note": "potato – kartoshka."},
+  {"type": "tarif", "q": "This is a long orange vegetable. Rabbits love it.", "options": ["cucumber", "carrot", "onion"], "answer": 1, "note": "carrot – sabzi."},
+  {"type": "tarif", "q": "This round vegetable has a brown skin and a strong smell and taste. It can make you cry when you cut it.", "options": ["onion", "cabbage", "pumpkin"], "answer": 0, "note": "onion – piyoz."},
+  {"type": "tarif", "q": "This long, thin vegetable has a dark green skin. People usually eat it raw in salads.", "options": ["carrot", "potato", "cucumber"], "answer": 2, "note": "cucumber – bodring; raw – xom."},
+  {"type": "tarif", "q": "This large round green vegetable has thick leaves and is usually cooked.", "options": ["cucumber", "cabbage", "onion"], "answer": 1, "note": "cabbage – karam."},
+  {"type": "vocab", "q": "She squeezed some oranges and filled my glass with fresh orange ___.", "options": ["coffee", "tea", "juice"], "answer": 2, "note": "orange juice – apelsin sharbati."},
+  {"type": "tarif", "q": "This brown powder is made by crushing the beans of a tree. People mix it with hot water to make a drink.", "options": ["flour", "coffee", "salt"], "answer": 1, "note": "coffee – qahva."},
+  {"type": "tarif", "q": "People make this drink by pouring boiling water onto dried leaves.", "options": ["tea", "coffee", "juice"], "answer": 0, "note": "tea – choy."},
+  {"type": "tarif", "q": "A person who plays the piano is a ___.", "options": ["singer", "pianist", "painter"], "answer": 1, "note": "pianist – pianinochi."},
+  {"type": "tarif", "q": "This person’s job is to make bread and cakes.", "options": ["baker", "butcher", "barber"], "answer": 0, "note": "baker – novvoy."},
+  {"type": "tarif", "q": "This person works in a shop that sells meat.", "options": ["baker", "butcher", "grocer"], "answer": 1, "note": "butcher – qassob."},
+  {"type": "tarif", "q": "This person’s job is to cut men’s hair.", "options": ["pharmacist", "barber", "singer"], "answer": 1, "note": "barber – sartarosh (erkaklar)."},
+  {"type": "tarif", "q": "This person’s job is to put out fires.", "options": ["electrician", "firefighter", "repairman"], "answer": 1, "note": "firefighter – o‘t o‘chiruvchi."},
+  {"type": "tarif", "q": "This person’s job is to fix things that are broken.", "options": ["pianist", "butcher", "repairman"], "answer": 2, "note": "repairman – ta’mirlovchi usta."},
+  {"type": "tarif", "q": "This person’s job is to prepare medicines and sell them in a chemist’s.", "options": ["pharmacist", "dentist", "teacher"], "answer": 0, "note": "pharmacist – farmatsevt, dorixonachi."},
+  {"type": "vocab", "q": "We asked a ___ to paint our house blue.", "options": ["painter", "baker", "architect"], "answer": 0, "note": "painter – bo‘yoqchi usta (rassom ham)."},
+  {"type": "tarif", "q": "This person’s job is to design buildings.", "options": ["builder", "architect", "singer"], "answer": 1, "note": "architect – me’mor. Builder quradi, architect loyihalaydi."},
+  {"type": "vocab", "q": "Our maths ___ gave us a lot of homework today.", "options": ["doctor", "student", "teacher"], "answer": 2, "note": "teacher – o‘qituvchi."},
+  {"type": "vocab", "q": "People pay millions of dollars for pictures by famous ___.", "options": ["singers", "architects", "painters"], "answer": 2, "note": "painters – rassomlar."},
+  {"type": "tarif", "q": "This person sells food and things for the house in a small shop.", "options": ["barber", "grocer", "architect"], "answer": 1, "note": "grocer – baqqol."},
+  {"type": "tarif", "q": "A storm with thunder and lightning is called a ___.", "options": ["thunderstorm", "rainbow", "snowman"], "answer": 0, "note": "thunderstorm – momaqaldiroqli bo‘ron."},
+  {"type": "tarif", "q": "This big curve of colours appears in the sky when the sun shines through rain.", "options": ["lightning", "thunder", "rainbow"], "answer": 2, "note": "rainbow – kamalak."},
+  {"type": "vocab", "q": "The sun is shining strongly and everything is full of light. It’s very ___.", "options": ["dull", "cloudy", "bright"], "answer": 2, "note": "bright – yorug‘, charaqlagan."},
+  {"type": "vocab", "q": "December, January and February are the months of ___.", "options": ["summer", "autumn", "winter"], "answer": 2, "note": "winter – qish."},
+  {"type": "vocab", "q": "March, April and May are the months of ___.", "options": ["spring", "autumn", "winter"], "answer": 0, "note": "spring – bahor."},
+  {"type": "vocab", "q": "June, July and August are the months of ___.", "options": ["summer", "spring", "winter"], "answer": 0, "note": "summer – yoz."},
+  {"type": "vocab", "q": "September, October and November are the months of ___.", "options": ["autumn", "spring", "summer"], "answer": 0, "note": "autumn – kuz."},
+  {"type": "vocab", "q": "The sky is full of grey clouds and it looks dark. It’s a ___ day.", "options": ["sunny", "cloudy", "bright"], "answer": 1, "note": "cloudy – bulutli."},
+  {"type": "vocab", "q": "There is a thin cloud near the ground, so you can’t see very far. It’s ___.", "options": ["sunny", "stormy", "misty"], "answer": 2, "note": "misty – tumanli (yengil tuman)."},
+  {"type": "tarif", "q": "These soft white pieces of frozen water fall from the sky in cold weather.", "options": ["rain", "rainbow", "snow"], "answer": 2, "note": "snow – qor."},
+  {"type": "vocab", "q": "When the weather is ___, the sky is grey and nothing looks bright.", "options": ["sunny", "dull", "clear"], "answer": 1, "note": "dull – xira, quyoshsiz."},
+  {"type": "vocab", "q": "In ___, it snows a lot in the mountains.", "options": ["summer", "winter", "spring"], "answer": 1, "note": "winter – qish."}
+];
+// Yangi qisqa matnlar (2026-12-23). BANK2_P: Prezident uslubi (3 variant), BANK2_X: Al-Xorazmiy va Ixtisoslashgan (4 variant)
+const BANK2_P_PASSAGES = {"pn_snow": {"title": "The Snow Day", "text": "Last January, Jamshid woke up and looked out of the window. Everything was white! It had snowed all night, and the snow was very deep. His mother told him that his school was closed for the day.\nJamshid put on his warm coat, his boots and his gloves and ran outside with his little sister, Zarina. First, they made a big snowman. They gave it a carrot for a nose and their father’s old hat.\nThen Jamshid saw their neighbour, old Mrs Karimova. She was trying to clear the snow in front of her gate, but she was very tired. Jamshid and Zarina helped her. After that, Mrs Karimova invited them in for hot tea and sweet bread.\nIn the evening, Jamshid was cold and tired, but very happy. “That was the best day of the winter!” he said."}, "pn_zoo": {"title": "Our Class Trip to the Zoo", "text": "Last Friday, our class went to the zoo with our teacher, Mr Rahimov. We went there by bus, and the trip took forty minutes.\nFirst, we saw the elephants. The baby elephant was only one year old, but it was already bigger than a car! Then we watched the monkeys. One monkey took a boy’s cap and ran up a tree. Everybody laughed, and a zookeeper got the cap back.\nMy favourite animal was the giraffe. A zookeeper let us give it some leaves. Its tongue was very long and dark blue!\nAt lunchtime, we ate our sandwiches near the lake and watched the ducks. Before we went home, Mr Rahimov asked us to draw our favourite animal. I drew the giraffe, of course."}, "pn_fire": {"title": "My Uncle the Firefighter", "text": "My uncle Bekzod is a firefighter. He works at a fire station in the centre of our city. He works for twenty-four hours and then has two days off.\nFirefighters don’t only put out fires. Last month, my uncle helped a cat that was stuck at the top of a tall tree. He also helps people after car accidents.\nAt the fire station, the firefighters cook and eat together. They also exercise every day because their job is very hard. When the alarm rings, they must get dressed and be in the fire engine in less than one minute!\nLast week, my class visited the fire station. My uncle showed us the fire engine and told us what to do if there is a fire at home. Now I want to be a firefighter too."}, "pn_jobs": {"title": "When I grow up", "text": "Kamola: I love animals. We have two cats and a dog at home, and I always look after them when they are ill. When I grow up, I want to be a vet, so I’m going to study biology very hard.\n\nTimur: My dad is a pilot, and I sometimes go to the airport with him. I want to fly planes too, but my mum says I need to be very good at maths and English first. So I practise English every day.\n\nLucy: I like cooking more than anything else. On Sundays I make pancakes for my whole family. One day I want to open my own café near the sea and make the best cakes in town."}, "pn_glove": {"title": "The Lost Glove", "text": "On a cold winter morning, Malika walked to school with her friend Sevinch. Malika was wearing the new red gloves that her grandmother had made for her. On the way, she took off one glove to answer her phone and put it in her coat pocket.\nWhen she arrived at school, the glove wasn’t there! Malika was very sad, because her grandmother had worked on the gloves for two weeks.\nAfter lessons, the two girls walked back along the same street. They looked everywhere, but they couldn’t find it. Then Sevinch saw something red on a fence. Someone had found the glove and put it there, so that its owner could see it.\nMalika was very happy. At home, she told her grandmother the story. Her grandmother laughed and said, “Next time, I’ll make you gloves on a string!”"}, "pn_owls": {"title": "Owls", "text": "Owls are birds that usually hunt at night. They have very big eyes, so they can see well in the dark. But an owl cannot move its eyes like we can. To look around, it turns its head. Some owls can turn their heads very far, almost all the way round!\nOwls also have excellent ears. They can hear a mouse moving under leaves or even under snow. Their soft feathers help them fly without making any noise, so the mouse doesn’t hear them coming.\nThere are more than two hundred kinds of owls in the world. The smallest is about the size of a sparrow, but the biggest is as large as an eagle. In many countries, people think that owls are clever birds."}, "pn_rainy": {"title": "A Rainy Saturday", "text": "On Saturday it was raining all day, so Aziz and his brother couldn’t play football (1) ______ the park. At first they were bored. Then their mother (2) ______ them an old box of photos. They looked at pictures of their parents when they (3) ______ children. Their father had long hair and a funny hat! The boys laughed a lot. “This is (4) ______ than football!” said Aziz. In the evening the rain stopped, and they saw a beautiful rainbow (5) ______ the sky."}, "pn_dentist": {"title": "A Visit to the Dentist", "text": "Last week, Sardor had a toothache, so his mother took him (1) ______ the dentist. Sardor was a little afraid, (2) ______ the dentist was very kind. She looked at his teeth and found a small hole. “You eat too (3) ______ sweets,” she said. She fixed the tooth quickly, and it didn’t hurt at all. Now Sardor brushes his teeth (4) ______ a day, in the morning and before bed, and he eats (5) ______ chocolate than before."}};
+const BANK2_P = [
+  {"type": "reading", "passage": "pn_snow", "q": "Why didn’t Jamshid go to school?", "options": ["He was ill.", "He wanted to play with his sister.", "The school was closed because of the snow."], "answer": 2, "note": "1-xatboshi: qor ko‘p yog‘gani uchun maktab yopilgan."},
+  {"type": "reading", "passage": "pn_snow", "q": "What did the children use for the snowman’s nose?", "options": ["a carrot", "a stone", "a hat"], "answer": 0, "note": "2-xatboshi: burniga sabzi qo‘yishgan."},
+  {"type": "reading", "passage": "pn_snow", "q": "Who is Zarina?", "options": ["Jamshid’s sister", "Jamshid’s neighbour", "Jamshid’s mother"], "answer": 0, "note": "2-xatboshi: his little sister, Zarina."},
+  {"type": "reading", "passage": "pn_snow", "q": "How did the children help Mrs Karimova?", "options": ["They bought bread for her.", "They cleared the snow near her gate.", "They made a snowman for her."], "answer": 1, "note": "3-xatboshi: darvozasi oldidagi qorni tozalashga yordam berishgan."},
+  {"type": "reading", "passage": "pn_snow", "q": "How did Jamshid feel at the end of the day?", "options": ["happy", "bored", "angry"], "answer": 0, "note": "Oxirgi xatboshi: charchagan, lekin juda xursand edi."},
+  {"type": "reading", "passage": "pn_zoo", "q": "How did the class travel to the zoo?", "options": ["by car", "on foot", "by bus"], "answer": 2, "note": "1-xatboshi: We went there by bus."},
+  {"type": "reading", "passage": "pn_zoo", "q": "What was surprising about the baby elephant?", "options": ["It was very old.", "It was already very big.", "It could swim."], "answer": 1, "note": "2-xatboshi: bir yoshda bo‘lsa ham mashinadan katta edi."},
+  {"type": "reading", "passage": "pn_zoo", "q": "What did the monkey take?", "options": ["a sandwich", "the teacher’s bag", "a boy’s cap"], "answer": 2, "note": "2-xatboshi: maymun bir bolaning kepkasini olib qochgan."},
+  {"type": "reading", "passage": "pn_zoo", "q": "What colour was the giraffe’s tongue?", "options": ["pink", "dark blue", "black"], "answer": 1, "note": "3-xatboshi: tili juda uzun va to‘q ko‘k edi."},
+  {"type": "reading", "passage": "pn_zoo", "q": "What did the children do near the lake?", "options": ["They fed the giraffe.", "They had lunch.", "They swam with the ducks."], "answer": 1, "note": "4-xatboshi: ko‘l yonida sendvich yeyishgan."},
+  {"type": "reading", "passage": "pn_fire", "q": "How long does Bekzod work before he has two days off?", "options": ["twelve hours", "twenty-four hours", "two days"], "answer": 1, "note": "1-xatboshi: 24 soat ishlab, 2 kun dam oladi."},
+  {"type": "reading", "passage": "pn_fire", "q": "What did Bekzod do last month?", "options": ["He helped a cat in a tree.", "He bought a new fire engine.", "He visited the writer’s school."], "answer": 0, "note": "2-xatboshi: daraxt tepasida qolgan mushukni qutqargan."},
+  {"type": "reading", "passage": "pn_fire", "q": "Why do firefighters exercise every day?", "options": ["They have a lot of free time.", "They want to win a race.", "Their job is very hard."], "answer": 2, "note": "3-xatboshi: ishlari juda og‘ir bo‘lgani uchun."},
+  {"type": "reading", "passage": "pn_fire", "q": "What must firefighters do when the alarm rings?", "options": ["cook their dinner quickly", "call the police", "be in the fire engine in less than a minute"], "answer": 2, "note": "3-xatboshi: bir daqiqadan kamroq vaqtda mashinada bo‘lishlari kerak."},
+  {"type": "reading", "passage": "pn_fire", "q": "What does the writer want to be?", "options": ["a firefighter", "a teacher", "a cook"], "answer": 0, "note": "Oxirgi gap: Now I want to be a firefighter too."},
+  {"type": "reading", "passage": "pn_jobs", "q": "Who cooks for their family at the weekend?", "options": ["Kamola", "Timur", "Lucy"], "answer": 2, "note": "Lucy yakshanba kunlari oilasiga quymoq pishiradi."},
+  {"type": "reading", "passage": "pn_jobs", "q": "Who already takes care of animals?", "options": ["Kamola", "Timur", "Lucy"], "answer": 0, "note": "Kamola uyidagi mushuk va itlariga kasal bo‘lganda qaraydi."},
+  {"type": "reading", "passage": "pn_jobs", "q": "Who wants to do the same job as their parent?", "options": ["Kamola", "Timur", "Lucy"], "answer": 1, "note": "Timurning dadasi uchuvchi, o‘zi ham uchuvchi bo‘lmoqchi."},
+  {"type": "reading", "passage": "pn_jobs", "q": "Who wants to work near the sea?", "options": ["Kamola", "Timur", "Lucy"], "answer": 2, "note": "Lucy dengiz bo‘yida kafe ochmoqchi."},
+  {"type": "reading", "passage": "pn_jobs", "q": "Who is going to study a science subject?", "options": ["Kamola", "Timur", "Lucy"], "answer": 0, "note": "Kamola biologiyani o‘qimoqchi (biology – fan)."},
+  {"type": "reading", "passage": "pn_glove", "q": "Who made Malika’s gloves?", "options": ["her grandmother", "her mother", "Sevinch"], "answer": 0, "note": "1-xatboshi: buvisi to‘qib bergan."},
+  {"type": "reading", "passage": "pn_glove", "q": "Why did Malika take off one glove?", "options": ["Her hand was hot.", "She wanted to write something.", "She wanted to answer her phone."], "answer": 2, "note": "1-xatboshi: telefonga javob berish uchun."},
+  {"type": "reading", "passage": "pn_glove", "q": "Where did Malika put the glove?", "options": ["in her bag", "in her coat pocket", "on a fence"], "answer": 1, "note": "1-xatboshi: put it in her coat pocket."},
+  {"type": "reading", "passage": "pn_glove", "q": "Where did the girls find the glove?", "options": ["in the classroom", "on a fence", "in the school yard"], "answer": 1, "note": "3-xatboshi: kimdir uni panjara (fence) ustiga qo‘ygan."},
+  {"type": "reading", "passage": "pn_glove", "q": "What does Grandmother want to do next time?", "options": ["make gloves on a string", "buy gloves in a shop", "give Malika a scarf"], "answer": 0, "note": "Oxirgi gap: ipga bog‘langan qo‘lqop to‘qib beraman."},
+  {"type": "reading", "passage": "pn_owls", "q": "When do most owls hunt?", "options": ["in the morning", "at night", "at lunchtime"], "answer": 1, "note": "1-xatboshi: odatda tunda ov qiladi."},
+  {"type": "reading", "passage": "pn_owls", "q": "What does an owl do when it wants to look around?", "options": ["It moves its eyes.", "It flies up high.", "It turns its head."], "answer": 2, "note": "1-xatboshi: ko‘zini qimirlata olmaydi, boshini buradi."},
+  {"type": "reading", "passage": "pn_owls", "q": "Why can’t a mouse hear an owl coming?", "options": ["The owl flies without making any noise.", "The mouse is sleeping.", "The owl flies very high."], "answer": 0, "note": "2-xatboshi: yumshoq patlari tufayli ovozsiz uchadi."},
+  {"type": "reading", "passage": "pn_owls", "q": "How many kinds of owls are there?", "options": ["more than two hundred", "about twenty", "about two thousand"], "answer": 0, "note": "3-xatboshi: ikki yuzdan ortiq turi bor."},
+  {"type": "reading", "passage": "pn_owls", "q": "Which sentence is TRUE?", "options": ["Owls can hear very well.", "All owls are the same size.", "Owls cannot see in the dark."], "answer": 0, "note": "2-xatboshi: eshitish qobiliyati a’lo."},
+  {"type": "gap", "passage": "pn_rainy", "q": "Which word goes in gap (1)?", "options": ["under", "into", "in"], "answer": 2, "note": "play football in the park – bog‘da futbol o‘ynamoq."},
+  {"type": "gap", "passage": "pn_rainy", "q": "Which word goes in gap (2)?", "options": ["give", "gave", "giving"], "answer": 1, "note": "O‘tgan zamon hikoya: gave."},
+  {"type": "gap", "passage": "pn_rainy", "q": "Which word goes in gap (3)?", "options": ["was", "are", "were"], "answer": 2, "note": "they + o‘tgan zamon: were."},
+  {"type": "gap", "passage": "pn_rainy", "q": "Which word goes in gap (4)?", "options": ["good", "best", "better"], "answer": 2, "note": "than bilan qiyosiy daraja: better than."},
+  {"type": "gap", "passage": "pn_rainy", "q": "Which word goes in gap (5)?", "options": ["on", "in", "at"], "answer": 1, "note": "in the sky – osmonda."},
+  {"type": "gap", "passage": "pn_dentist", "q": "Which word goes in gap (1)?", "options": ["at", "to", "for"], "answer": 1, "note": "take someone to the dentist – tish shifokoriga olib bormoq."},
+  {"type": "gap", "passage": "pn_dentist", "q": "Which word goes in gap (2)?", "options": ["because", "but", "so"], "answer": 1, "note": "Qarama-qarshi fikr: qo‘rqdi, LEKIN shifokor mehribon edi."},
+  {"type": "gap", "passage": "pn_dentist", "q": "Which word goes in gap (3)?", "options": ["many", "much", "lot"], "answer": 0, "note": "Sanaladigan ko‘plik (sweets): too many."},
+  {"type": "gap", "passage": "pn_dentist", "q": "Which word goes in gap (4)?", "options": ["two", "second", "twice"], "answer": 2, "note": "twice a day – kuniga ikki marta."},
+  {"type": "gap", "passage": "pn_dentist", "q": "Which word goes in gap (5)?", "options": ["less", "little", "fewer"], "answer": 0, "note": "Sanalmaydigan ot (chocolate) + than: less chocolate."}
+];
+const BANK2_X_PASSAGES = {"xn_polar": {"title": "Polar Bears", "text": "Polar bears live in the Arctic, the very cold area around the North Pole. They are the largest bears in the world. An adult male can weigh more than five hundred kilograms.\nA polar bear’s fur looks white, but its skin is actually black. The black skin takes in heat from the sun, and the thick fur and a layer of fat keep the bear warm in freezing winds.\nPolar bears spend a lot of time on the sea ice. They are strong swimmers and can swim for many hours without stopping. Their favourite food is seals. The bears wait next to holes in the ice and catch the seals when they come up to breathe.\nToday, polar bears are in danger. Because the Earth is getting warmer, the sea ice melts earlier every year, and the bears have less time to hunt."}, "xn_bike": {"title": "Bobur’s Broken Bike", "text": "Bobur got a blue bicycle for his tenth birthday, and he rode it every day after school. One afternoon, he was riding down a hill near his house when the chain came off. Bobur fell off and hurt his knee. Luckily, he was wearing a helmet.\nHe pushed the bike home slowly. His knee was fine after his mother cleaned it, but the bike was a problem. The chain was broken, and the front wheel was bent.\nBobur’s father didn’t have time to fix it, so on Saturday they took it to a repair shop. The repairman, Mr Usmonov, said he needed three days. He also showed Bobur how to check the chain and the tyres before every ride.\nOn Tuesday, the bike was ready. Bobur paid for half of the repair with his own pocket money. “I’ll look after it better now,” he promised."}, "xn_navruz": {"title": "Navruz at Our House", "text": "Navruz is my favourite holiday. We celebrate it on the twenty-first of March, when spring begins. For us, it is the start of a new year.\nA few days before the holiday, my whole family cleans the house and the yard. My dad and my brother paint the gate, and I help my mother plant flowers.\nThe most important dish is sumalak. It is made from young wheat, and it cooks for almost a whole night. Our neighbours come to our yard, and everybody takes turns to stir the big pot. The adults sing songs and tell stories, and we children try to stay awake until morning. I usually fall asleep at about two o’clock!\nOn the day of Navruz, we visit our grandparents and older relatives and wish them a happy new year. My grandmother always says that you should start the new year with a clean house and a kind heart."}, "xn_library": {"title": "The Library Cat", "text": "There is a small library at the end of our street, and it has a very special member: a big orange cat called Pishak. Nobody knows where he came from. Five years ago, he walked in on a rainy day and never left.\nThe librarian, Mrs Aliyeva, gives him food and water every morning. Pishak sleeps on the warmest chair, next to the window. When children come to read, he often sits on the table and listens, as if he understands the story.\nAt first, some people didn’t like the idea of a cat in a library. They worried that he would damage the books. But Pishak has never scratched a single page. Now more children visit the library than before, because they want to see him.\nLast year, the children made a little sign for the door: “Please close the door quietly. Pishak is sleeping.”"}, "xn_mountain": {"title": "A Day in the Mountains", "text": "Last October, Dilnoza went to the mountains near Tashkent with her parents and her older brother, Sherzod. They left home at six o’clock in the morning because they wanted to walk to a waterfall before lunch.\nAt first, the weather was sunny and warm. The family walked along a narrow path next to a river. Sherzod took lots of photos of the yellow and red trees.\nBut after two hours, thick fog came down from the mountains. They could only see a few metres in front of them. Dilnoza’s father decided that it was not safe to go on, so they stopped and waited under a big tree. They drank hot tea from a flask and ate bread and cheese.\nAfter an hour, the fog disappeared, but it was too late to reach the waterfall. “Never mind,” said her mother. “The mountains will still be here next weekend.”"}, "xn_kangaroo": {"title": "Kangaroos", "text": "Kangaroos live only in Australia. They are famous for jumping. With their long, strong back legs, big kangaroos can jump up to eight metres and run at about fifty kilometres an hour. They use their thick tail to keep their balance.\nA baby kangaroo is called a joey. When it is born, it is no bigger than a bean. It climbs into a pocket of skin on its mother’s stomach, called a pouch. There, it drinks milk and grows for about five months before it looks out for the first time. Even when it is bigger, it jumps back into the pouch when it feels afraid.\nKangaroos eat grass and leaves. They usually rest in the shade during the hot day and look for food in the evening and at night, when it is cooler."}};
+const BANK2_X = [
+  {"type": "reading", "passage": "xn_polar", "q": "Where do polar bears live?", "options": ["in Antarctica", "in hot deserts", "in forests", "in the Arctic"], "answer": 3, "note": "1-xatboshi: Shimoliy qutb atrofidagi Arktikada."},
+  {"type": "reading", "passage": "xn_polar", "q": "What colour is a polar bear’s skin?", "options": ["white", "black", "pink", "brown"], "answer": 1, "note": "2-xatboshi: juni oq ko‘rinadi, terisi esa qora."},
+  {"type": "reading", "passage": "xn_polar", "q": "What keeps a polar bear warm?", "options": ["its long tail", "warm sea water", "its thick fur and a layer of fat", "its big ears"], "answer": 2, "note": "2-xatboshi: qalin jun va yog‘ qatlami issiq saqlaydi."},
+  {"type": "reading", "passage": "xn_polar", "q": "How do polar bears catch seals?", "options": ["They climb trees.", "They run after them on land.", "They wait next to holes in the ice.", "They hunt them in rivers."], "answer": 2, "note": "3-xatboshi: muzdagi teshik yonida kutib turadi."},
+  {"type": "reading", "passage": "xn_polar", "q": "Why are polar bears in danger?", "options": ["People hunt them for their fur.", "The sea ice melts earlier every year.", "They have too much food.", "The winters are getting longer."], "answer": 1, "note": "4-xatboshi: Yer isib, muz erta eriydi, ov vaqti qisqaradi."},
+  {"type": "reading", "passage": "xn_bike", "q": "When did Bobur get his bicycle?", "options": ["at New Year", "for his tenth birthday", "last summer", "when he started school"], "answer": 1, "note": "1-xatboshi: o‘ninchi tug‘ilgan kuniga."},
+  {"type": "reading", "passage": "xn_bike", "q": "What happened when Bobur was riding down the hill?", "options": ["A car hit him.", "He lost his helmet.", "The chain came off.", "The seat broke."], "answer": 2, "note": "1-xatboshi: zanjir chiqib ketgan."},
+  {"type": "reading", "passage": "xn_bike", "q": "Who fixed the bike?", "options": ["a repairman", "Bobur’s father", "Bobur", "Bobur’s mother"], "answer": 0, "note": "3-xatboshi: ta’mirlash ustaxonasidagi usta Usmonov."},
+  {"type": "reading", "passage": "xn_bike", "q": "Find the FALSE statement.", "options": ["Bobur was wearing a helmet.", "The front wheel was bent.", "Bobur’s father fixed the chain.", "The bike was ready on Tuesday."], "answer": 2, "note": "Dadasining vaqti bo‘lmagan, velosipedni usta tuzatgan."},
+  {"type": "reading", "passage": "xn_bike", "q": "How did Bobur help to pay for the repair?", "options": ["He sold his old toys.", "He used his own pocket money.", "He worked at the shop.", "He asked his grandmother for money."], "answer": 1, "note": "Oxirgi xatboshi: yarmini o‘z cho‘ntak pulidan to‘lagan."},
+  {"type": "reading", "passage": "xn_navruz", "q": "When do people celebrate Navruz?", "options": ["on the first of January", "at the end of spring", "on the twenty-first of March", "in September"], "answer": 2, "note": "1-xatboshi: 21-martda."},
+  {"type": "reading", "passage": "xn_navruz", "q": "What does the writer do before the holiday?", "options": ["plants flowers with Mum", "paints the gate", "cooks sumalak alone", "visits the teacher"], "answer": 0, "note": "2-xatboshi: darvozani dadasi va akasi bo‘yaydi, yozuvchi onasiga gul ekishda yordam beradi."},
+  {"type": "reading", "passage": "xn_navruz", "q": "What is sumalak made from?", "options": ["young wheat", "rice", "meat", "apples"], "answer": 0, "note": "3-xatboshi: yosh bug‘doydan."},
+  {"type": "reading", "passage": "xn_navruz", "q": "What do the neighbours do in the yard?", "options": ["They take turns to stir the big pot.", "They paint the gate.", "They plant trees.", "They go to bed early."], "answer": 0, "note": "3-xatboshi: navbatma-navbat qozonni kovlashadi."},
+  {"type": "reading", "passage": "xn_navruz", "q": "What does the writer’s grandmother say?", "options": ["Children must go to bed early.", "Sumalak is too sweet for children.", "Navruz is the best winter holiday.", "You should start the new year with a clean house and a kind heart."], "answer": 3, "note": "Oxirgi gap."},
+  {"type": "reading", "passage": "xn_library", "q": "How did Pishak come to the library?", "options": ["Mrs Aliyeva bought him.", "A child brought him in a box.", "He was born there.", "He walked in on a rainy day."], "answer": 3, "note": "1-xatboshi: yomg‘irli kunda o‘zi kirib kelgan."},
+  {"type": "reading", "passage": "xn_library", "q": "Where does Pishak sleep?", "options": ["under the table", "in a box of books", "on the warmest chair", "outside the door"], "answer": 2, "note": "2-xatboshi: deraza yonidagi eng issiq stulda."},
+  {"type": "reading", "passage": "xn_library", "q": "Why were some people unhappy at first?", "options": ["He was too noisy.", "They worried that he would damage the books.", "He ate the children’s lunch.", "He was too big."], "answer": 1, "note": "3-xatboshi: kitoblarni buzib qo‘yadi deb xavotir olishgan."},
+  {"type": "reading", "passage": "xn_library", "q": "Find the TRUE statement.", "options": ["Pishak has scratched many books.", "More children visit the library because of Pishak.", "Fewer children come to the library now.", "Pishak is a small black cat."], "answer": 1, "note": "3-xatboshi: endi ko‘proq bola kutubxonaga keladi."},
+  {"type": "reading", "passage": "xn_library", "q": "What does the children’s sign ask people to do?", "options": ["close the door quietly", "give the cat some food", "take the cat home", "read in silence"], "answer": 0, "note": "Oxirgi gap: eshikni sekin yoping."},
+  {"type": "reading", "passage": "xn_mountain", "q": "Why did the family leave home so early?", "options": ["The roads were busy later.", "Sherzod had school in the afternoon.", "It was going to rain.", "They wanted to reach a waterfall before lunch."], "answer": 3, "note": "1-xatboshi: tushlikkacha sharsharaga yetmoqchi edilar."},
+  {"type": "reading", "passage": "xn_mountain", "q": "What did Sherzod do on the walk?", "options": ["He swam in the river.", "He made tea.", "He climbed a tree.", "He took photos of the trees."], "answer": 3, "note": "2-xatboshi: sariq va qizil daraxtlarni suratga olgan."},
+  {"type": "reading", "passage": "xn_mountain", "q": "Why did the family stop?", "options": ["Dilnoza was tired.", "Fog made it unsafe to go on.", "It started to snow.", "Their car broke down."], "answer": 1, "note": "3-xatboshi: qalin tuman tushgani uchun davom etish xavfli edi."},
+  {"type": "reading", "passage": "xn_mountain", "q": "What did they eat while they were waiting?", "options": ["plov", "apples", "sandwiches and cake", "bread and cheese"], "answer": 3, "note": "3-xatboshi: non va pishloq yeyishgan."},
+  {"type": "reading", "passage": "xn_mountain", "q": "Find the FALSE statement.", "options": ["The trip was in October.", "The fog lasted about an hour.", "The family reached the waterfall.", "The weather was sunny in the morning."], "answer": 2, "note": "Oxirgi xatboshi: sharsharaga yetishga kech bo‘lib qolgan."},
+  {"type": "reading", "passage": "xn_kangaroo", "q": "Where do kangaroos live in the wild?", "options": ["only in Australia", "in Africa and Asia", "all over the world", "in South America"], "answer": 0, "note": "1-xatboshi: faqat Avstraliyada."},
+  {"type": "reading", "passage": "xn_kangaroo", "q": "What does a kangaroo use its tail for?", "options": ["to carry its baby", "to keep its balance", "to catch food", "to dig holes"], "answer": 1, "note": "1-xatboshi: muvozanat saqlash uchun."},
+  {"type": "reading", "passage": "xn_kangaroo", "q": "What is a baby kangaroo called?", "options": ["a joey", "a calf", "a cub", "a puppy"], "answer": 0, "note": "2-xatboshi: kenguru bolasi – joey."},
+  {"type": "reading", "passage": "xn_kangaroo", "q": "What does a joey do when it feels afraid?", "options": ["It climbs a tree.", "It hides in the long grass.", "It runs to the river.", "It jumps back into the pouch."], "answer": 3, "note": "2-xatboshi: qo‘rqsa, xaltaga qaytib sakraydi."},
+  {"type": "reading", "passage": "xn_kangaroo", "q": "When do kangaroos usually look for food?", "options": ["in the evening and at night", "in the middle of the day", "only in the morning", "only in winter"], "answer": 0, "note": "3-xatboshi: kechqurun va tunda, havo salqinroq bo‘lganda."}
+];
 const TESTS = [
 {
   id: "prezident",
   name: "Prezident maktabi",
   short: "P",
   color: "#1d5bd8",
-  about: "Grammatika va lug‘at: otlar, artikllar, olmoshlar, sifatlar, zamonlar, fe’l shakllari, modal fe’llar, predloglar, bog‘lovchilar, ta’riflar va e’lonlar. 1000+ savoldan har safar 40 tasi, xuddi imtihondagidek.",
+  about: "Grammatika va lug‘at: otlar, artikllar, olmoshlar, sifatlar, zamonlar, fe’l shakllari, modal fe’llar, predloglar, bog‘lovchilar, ta’riflar, e’lonlar va o‘qish matnlari. 1000+ savoldan har safar 40 tasi, xuddi imtihondagidek.",
   count: 40,
   minutes: 40,
   noticeFirst: 5, // haqiqiy imtihondagidek: 1-5 savollar e'lonlar, keyin ta'riflar, lug'at va grammatika
+  blocks: { gap: 1, reading: 2, size: 5 }, // har testda oxirida: 1 ta bo'sh joyli matn + 2 ta o'qish matni, har biri 5 savoldan
   passages: {"p1_busy": {"title": "Busy bees", "text": "Bees are small insects, but they are very important (1) ______ people. They fly from flower to flower and help plants to grow fruit and vegetables. A bee lives (2) ______ a big group called a colony. There can be (3) ______ than fifty thousand bees in one colony! Bees make honey (4) ______ summer and keep it for the cold months. If you see a bee, don't be afraid. Stay calm, and it will usually fly (5) ______ ."}, "p1_star": {"title": "The Star Club", "text": "Jasur is eleven and lives in a village near the mountains. Last year his teacher, Mr Karimov, started a Star Club at school. Every Friday evening the children meet in the school yard and look at the stars and planets through a big telescope. They always meet late, because you can only see the stars well when the sky is dark.\nAt first, Jasur didn't want to join because he thought it would be boring. But his best friend Otabek asked him to come once, and he loved it. On his first evening, he saw the rings of Saturn! He couldn't believe how clear they were.\nIn winter it is very cold, so the children wear warm coats and drink hot tea from a flask. When it is cloudy, they can't see anything, so Mr Karimov shows them videos about space in the classroom instead.\nNow Jasur reads books about space every week, and he has made a map of the stars for his bedroom wall. He wants to work at a space centre one day."}, "p1_after": {"title": "After school", "text": "Sevara: I have piano lessons on Mondays and Wednesdays. I'm not very good yet, but my teacher is very patient. On other days, I go to the library, because it's quiet and I can do my homework there. My little brother is too noisy at home!\n\nDoniyor: After school, I usually play chess with my grandfather. He taught me when I was six, and now I sometimes win! I also look after our two rabbits. I clean their cage every Thursday.\n\nEmma: I'm in the school swimming team, so I train three times a week. It's hard work, but I want to swim in a big race next spring. When I get home, I'm always hungry and tired, so I go to bed early."}, "p1_ulugh": {"title": "Ulugh Beg", "text": "Ulugh Beg was born in 1394. He was the grandson of Amir Temur, the famous ruler. When he was still a young man, he became the ruler of Samarkand. But Ulugh Beg was not like many other kings. He was more interested in books, maths and the stars than in fighting wars.\nIn Samarkand, he built a large school, called a madrasah, on Registan Square. Students came from many countries to study there, and Ulugh Beg sometimes taught lessons himself.\nLater, he built an observatory on a hill near the city. It had a huge instrument for measuring the positions of the Sun, the Moon and the stars. With his team of scientists, Ulugh Beg made a list of more than a thousand stars. It was one of the most exact star lists in the world at that time.\nAfter Ulugh Beg died in 1449, the observatory was destroyed, and for many years people forgot where it was. In 1908, an archaeologist found what was left of it. Today, visitors can see part of the giant instrument and a museum about this great scientist."}},
   questions: [
     { type: "ot", q: "My glasses ___ on the table.", options: ["is", "are"], answer: 1, note: "“Glasses” (ko‘zoynak) doim ko‘plikda: “are”." },
@@ -1725,7 +1890,9 @@ const TESTS = [
     ...NOTICE_SAVOLLAR,
     ...YANGI_NOTICE,
     ...PREZIDENT_TEST1,
-    ...BANK_P
+    ...BANK_P,
+    ...TARIF_YANGI,
+    ...BANK2_P
   ]
 },
 {
@@ -1736,8 +1903,9 @@ const TESTS = [
   about: "Grammatika va lug‘at: olmoshlar, sifatlar, ta’riflar, zamonlar, modal fe’llar, predloglar, bog‘lovchilar, o‘qish matnlari va e’lonlar. 1000+ savoldan har safar 15 tasi.",
   count: 15,
   minutes: 35,
+  blocks: { reading: 1, size: 3 }, // har testda oxirida: 1 ta o'qish matni va unga 3 savol
   passages: {"x1_water": {"title": "Saving Water", "text": "Water is one of the most important things on our planet. People, animals and plants cannot live without it. But clean, fresh water does not last forever. In many countries, summers are getting hotter and drier, and some rivers and lakes are becoming smaller every year.\nAt home, we often waste water without noticing it. A dripping tap can waste a lot of water every day, and a long shower uses much more water than a short one. Some people leave the water running while they brush their teeth or wash the dishes.\nThere are many easy ways to save water. You can turn off the tap while you brush your teeth, take shorter showers and fix broken taps quickly. Gardeners can water their plants early in the morning or in the evening, when the sun is not so hot. If every family makes these small changes, together we can save millions of litres."}, "x1_camp": {"title": "My First Camping Trip", "text": "Last summer, my uncle took me and my cousin camping in the mountains for the first time. We carried our tents, sleeping bags and food in big backpacks and walked for three hours to reach a quiet place next to a small lake.\nPutting up the tent was harder than I expected. The wind kept blowing it away, and we laughed a lot before we finally did it. In the evening, my uncle made a fire, and we cooked potatoes and drank hot tea. Above us, the sky was full of bright stars. I had never seen so many in the city.\nAt night, I heard strange noises outside and felt a little scared, but my uncle said they were only owls. In the morning, we swam in the cold lake and then walked back down.\nThe trip showed me that you don’t need a phone or a TV to have a great time. Now I want to go camping every summer."}, "x1_kite": {"title": "The Runaway Kite", "text": "On Saturday morning, Timur and his little sister Lola went to the park with a new kite. It was a present from their grandfather, and it was red and yellow with a long tail.\nThe wind was strong that day, so the kite flew very high. Timur held the string tightly, and Lola clapped her hands. But suddenly the string broke! The kite flew over the river and got stuck at the top of a huge tree.\nTimur was very sad. “Grandfather will be upset,” he said. The children crossed the river near the bridge, but the tree was too tall to climb.\nJust then, an old gardener, Mr Rashid, walked past. He listened to the children and smiled. Then he went to his shed and came back with a long ladder. He climbed up slowly and brought the kite down.\n“Thank you so much!” said Timur and Lola, and they gave him two apples from their bag.\nIn the afternoon, they tied the kite to a new, stronger string and flew it again, but this time more carefully. When they got home, they told their grandfather the whole story, and he laughed."}},
-  questions: [...OLMOSH_SIFAT, ...KITOB_SAVOLLAR, ...LUGAT_SAVOLLAR, ...XORAZMIY_TEST1, ...BANK_X, ...NOTICE_SAVOLLAR, ...YANGI_NOTICE]
+  questions: [...OLMOSH_SIFAT, ...KITOB_SAVOLLAR, ...LUGAT_SAVOLLAR, ...XORAZMIY_TEST1, ...BANK_X, ...NOTICE_SAVOLLAR, ...YANGI_NOTICE, ...TARIF_YANGI, ...BANK2_X]
 },
 {
   id: "ixtisos",
@@ -1747,6 +1915,7 @@ const TESTS = [
   about: "Grammatika, lug‘at va o‘qish: otlar, artikllar, olmoshlar, sifatlar, zamonlar, fe’l shakllari, modal fe’llar, predloglar, bog‘lovchilar, ta’riflar va o‘qish matnlari. 1000+ savoldan har safar 15 tasi.",
   count: 15,
   minutes: 35,
+  blocks: { reading: 1, size: 3 }, // har testda oxirida: 1 ta o'qish matni va unga 3 savol
   passages: {
     "i1_garden": {"title": "My Grandmother’s Garden", "text": "My name is Malika. Every weekend, I visit my grandmother in her village. She has a big garden behind her house. There are apple and cherry trees, and she grows tomatoes, cucumbers and potatoes too. My favourite place is under the old walnut tree, where we sit and drink tea in the afternoon.\nIn spring, I help her to plant seeds. In summer, I water the plants every evening, because the days are very hot. My grandmother says that food from your own garden always tastes better than food from a shop. I think she is right: her tomatoes are the sweetest in the world!"}, "i1_outside": {"title": "Playing Outside", "text": "Today, many children spend hours every day in front of screens. They watch videos, play computer games and chat with friends on their phones. Screens can be useful for learning, but too much time with them is not good for our eyes, our sleep or our bodies.\nPlaying outside is one of the best things children can do. When you run, jump, ride a bike or play football with friends, your heart and muscles get stronger. Fresh air and sunlight also help you feel happier and sleep better at night. Children who play outside together often learn to share, take turns and solve problems.\nDoctors say that children should be active for at least one hour every day. So next time you want to pick up your phone, why not go to the park instead? Your body and your friends will thank you!"}, "i1_letter": {"title": "A Letter from Jasmine", "text": "Dear Nodira,\nThank you for your letter and the photos of Samarkand. The buildings look amazing! I live in a small town near the sea in England. My house is next to a bakery, so in the morning our street smells of fresh bread.\nI have a brother, Tom. He is eight and very noisy! We have a dog called Biscuit. Every evening, Tom and I take him for a walk on the beach.\nAt school, my favourite subject is art. Next week, our class is going to a museum in London by train. I’m very excited!\nPlease write soon and tell me about your school.\nLove, Jasmine"}, "i1_bikes": {"title": "Bicycles", "text": "Bicycles were invented about two hundred years ago. The first ones were made of wood and had no pedals: people pushed them along with their feet! Later, inventors added pedals, rubber tyres and brakes, and bicycles became faster and safer.\nToday, there are more than a billion bicycles in the world. In some cities, such as Amsterdam in the Netherlands, there are more bikes than people. Many people there ride to work or school every day, because it is cheap, quick and good for their health. Bikes also don’t make the air dirty like cars do.\nIf you ride a bike, remember to be safe. Always wear a helmet, check your brakes and follow the road rules. Riding a bike is a great way to stay fit and see your town!"},
     aziz: { title: "Aziz's Saturday", text: "Aziz is ten years old. He lives in a small house near the river with his parents and his little sister, Malika. Every Saturday, Aziz gets up at seven o'clock. First, he helps his father feed the chickens. Then he has breakfast: bread, cheese and green tea. At ten o'clock he goes to the park with his friend Bobur. They play football until lunch. In the afternoon, Aziz reads a book about space. He wants to be an astronaut one day." }
@@ -1768,15 +1937,16 @@ const TESTS = [
     { type: "reading", passage: "aziz", q: "What does Aziz drink at breakfast?", options: ["milk", "juice", "coffee", "green tea"], answer: 3 },
     { type: "reading", passage: "aziz", q: "What does Aziz want to be one day?", options: ["a doctor", "an astronaut", "a teacher", "a footballer"], answer: 1 },
     ...IXTISOS_TEST1,
-    ...BANK_X
+    ...BANK_X,
+    ...BANK2_X
   ]
 }
 ];
 // Ixtisoslashgan bo'limga Prezident bo'limidagi savollar qo'shiladi, faqat E’lonlar (notice) savollaridan tashqari (namunaviy savollar ham qoladi)
 TESTS.find(t => t.id === "ixtisos").questions.push(...TESTS.find(t => t.id === "prezident").questions.filter(q => q.type !== "notice"));
-Object.assign(TESTS.find(t => t.id === "prezident").passages, BANK_P_PASSAGES);
-Object.assign(TESTS.find(t => t.id === "xorazmiy").passages, BANK_X_PASSAGES);
-Object.assign(TESTS.find(t => t.id === "ixtisos").passages, BANK_X_PASSAGES, TESTS.find(t => t.id === "prezident").passages);
+Object.assign(TESTS.find(t => t.id === "prezident").passages, BANK_P_PASSAGES, BANK2_P_PASSAGES);
+Object.assign(TESTS.find(t => t.id === "xorazmiy").passages, BANK_X_PASSAGES, BANK2_X_PASSAGES);
+Object.assign(TESTS.find(t => t.id === "ixtisos").passages, BANK_X_PASSAGES, BANK2_X_PASSAGES, TESTS.find(t => t.id === "prezident").passages);
 </script>
 <!-- ======================= SAVOLLAR TUGADI ======================= -->
 
@@ -2005,38 +2175,51 @@ function start(id) {
   const t = testById(id); if (!t) return;
   const all = t.questions.map((_, i) => i);
   const n = Math.min(t.count, all.length);
-  let qs = all;
-  if (n < all.length) {
-    // har bir bo'limdan (type) savollar soniga mos ulushda tasodifiy tanlanadi
-    const shuffle = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+  const shuffle = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+  // savollar ro'yxatidan har bir bo'limga (type) savollar soniga mos ulushda m ta tasodifiy tanlash
+  const pickShare = (pool, m) => {
+    if (m >= pool.length) return pool.slice();
     const groups = {};
-    all.forEach(i => (groups[t.questions[i].type] = groups[t.questions[i].type] || []).push(i));
-    const keys = Object.keys(groups);
-    const share = keys.map(k => ({ k, exact: n * groups[k].length / all.length }));
+    pool.forEach(i => (groups[t.questions[i].type] = groups[t.questions[i].type] || []).push(i));
+    const share = Object.keys(groups).map(k => ({ k, exact: m * groups[k].length / pool.length }));
     share.forEach(x => x.take = Math.floor(x.exact));
-    let left = n - share.reduce((s, x) => s + x.take, 0);
+    let left = m - share.reduce((s, x) => s + x.take, 0);
     // qolgan o'rinlar qoldiqqa mos ehtimollik bilan beriladi, shunda kichik bo'limlar ham ba'zan chiqadi
     while (left > 0) {
-      const pool = share.filter(x => x.exact - x.take > 0 && x.take < groups[x.k].length);
-      const sum = pool.reduce((s, x) => s + (x.exact - x.take), 0);
-      let r = Math.random() * sum, pickX = pool[pool.length - 1];
-      for (const x of pool) { r -= x.exact - x.take; if (r <= 0) { pickX = x; break; } }
+      const cand = share.filter(x => x.exact - x.take > 0 && x.take < groups[x.k].length);
+      const sum = cand.reduce((s, x) => s + (x.exact - x.take), 0);
+      let r = Math.random() * sum, pickX = cand[cand.length - 1];
+      for (const x of cand) { r -= x.exact - x.take; if (r <= 0) { pickX = x; break; } }
       pickX.take++; left--;
     }
-    qs = share.flatMap(x => shuffle(groups[x.k].slice()).slice(0, x.take)).sort((a, b) => a - b);
-  }
-  if (t.noticeFirst && n < all.length) {
-    // Prezident: imtihon tartibi — avval aniq noticeFirst ta e'lon, keyin ta'riflar, lug'at, so'ng grammatika
-    const shuf = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
-    const isN = i => t.questions[i].type === 'notice';
-    const notices = shuf(all.filter(isN)).slice(0, t.noticeFirst).sort((a, b) => a - b);
-    let rest = qs.filter(i => !isN(i));
-    const pool = shuf(all.filter(i => !isN(i) && !rest.includes(i)));
-    while (rest.length < n - notices.length && pool.length) rest.push(pool.pop());
-    rest = rest.slice(0, n - notices.length);
-    const rank = i => ({ tarif: 0, vocab: 1 })[t.questions[i].type] ?? 2;
-    rest.sort((a, b) => rank(a) - rank(b) || a - b);
-    qs = [...notices, ...rest];
+    return share.flatMap(x => shuffle(groups[x.k].slice()).slice(0, x.take));
+  };
+  let qs = all;
+  if (n < all.length) {
+    // O'qish matnlari butun blok bo'lib chiqadi: bitta matn va unga bir nechta savol (t.blocks)
+    const B = t.blocks || {}, size = B.size || 3;
+    const byP = {};
+    all.forEach(i => { const p = t.questions[i].passage; if (p) (byP[p] = byP[p] || []).push(i); });
+    const kindOf = p => t.questions[byP[p][0]].type === 'gap' ? 'gap' : 'reading';
+    const blockP = Object.keys(byP).filter(p => (B[kindOf(p)] || 0) > 0 && byP[p].length >= size);
+    const blockQ = new Set(blockP.flatMap(p => byP[p]));
+    const blocks = [];
+    for (const kind of ['gap', 'reading']) {
+      shuffle(blockP.filter(p => kindOf(p) === kind)).slice(0, B[kind] || 0)
+        .forEach(p => blocks.push(...shuffle(byP[p].slice()).slice(0, size).sort((a, b) => a - b)));
+    }
+    const singles = all.filter(i => !blockQ.has(i));
+    const m = n - blocks.length;
+    if (t.noticeFirst) {
+      // Prezident: imtihon tartibi — avval noticeFirst ta e'lon, keyin ta'riflar, lug'at, grammatika, oxirida matnlar
+      const isN = i => t.questions[i].type === 'notice';
+      const notices = shuffle(singles.filter(isN)).slice(0, Math.min(t.noticeFirst, m)).sort((a, b) => a - b);
+      const rank = i => ({ tarif: 0, vocab: 1 })[t.questions[i].type] ?? 2;
+      const rest = pickShare(singles.filter(i => !isN(i)), m - notices.length).sort((a, b) => rank(a) - rank(b) || a - b);
+      qs = [...notices, ...rest, ...blocks];
+    } else {
+      qs = [...pickShare(singles, m).sort((a, b) => a - b), ...blocks];
+    }
   }
   const now = Date.now();
   S = { screen: 'test', id, qs, ans: Array(n).fill(null), cur: 0, startAt: now, endAt: now + t.minutes * 60000 };
