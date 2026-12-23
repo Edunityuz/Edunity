@@ -1,7 +1,11 @@
 {
   "routes": [
+    { "src": "/(.*)", "has": [{ "type": "host", "value": "demo.edunity.uz" }], "headers": { "X-Robots-Tag": "noindex" }, "continue": true },
     { "src": "/", "dest": "/index.html" },
     { "src": "/lugat/?", "dest": "/lugat.html" },
-    { "src": "/stat/?", "dest": "/stat.html" }
+    { "src": "/stat/?", "dest": "/stat.html" },
+    { "src": "/prezident-maktabiga-tayyorlov/?", "dest": "/prezident-maktabiga-tayyorlov.html" },
+    { "src": "/al-xorazmiy-maktabiga-tayyorlov/?", "dest": "/al-xorazmiy-maktabiga-tayyorlov.html" },
+    { "src": "/ixtisoslashgan-maktabga-tayyorlov/?", "dest": "/ixtisoslashgan-maktabga-tayyorlov.html" }
   ]
 }

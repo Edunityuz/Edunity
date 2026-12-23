@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /api/
+Disallow: /stat
+
+Sitemap: https://edunity.uz/sitemap.xml
