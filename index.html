@@ -1912,7 +1912,12 @@ const TESTS = [
   about: "Grammatika va lug‘at: olmoshlar, sifatlar, ta’riflar, zamonlar, modal fe’llar, predloglar, bog‘lovchilar, o‘qish matnlari va e’lonlar. 1000+ savoldan har safar 15 tasi.",
   count: 15,
   minutes: 35,
-  blocks: { reading: 1, size: 3 }, // har testda oxirida: 1 ta o'qish matni va unga 3 savol
+  // Har testda: avval 8 ta aralash savol (ta'rif, grammatika, lug'at, muloqot), keyin 7 ta o'qish savoli (bitta matndan 5 ta, boshqasidan 2 ta)
+  layout: [
+    { n: 8, types: ["tarif", "vocab", "dialog", "ot", "artikl", "zamon", "fel", "olmosh", "sifat", "predlog", "grammar", "modal", "boglovchi", "tartib"] },
+    { passages: 1, size: 5, types: ["reading"] },
+    { passages: 1, size: 2, types: ["reading"] }
+  ],
   passages: {"x1_water": {"title": "Saving Water", "text": "Water is one of the most important things on our planet. People, animals and plants cannot live without it. But clean, fresh water does not last forever. In many countries, summers are getting hotter and drier, and some rivers and lakes are becoming smaller every year.\nAt home, we often waste water without noticing it. A dripping tap can waste a lot of water every day, and a long shower uses much more water than a short one. Some people leave the water running while they brush their teeth or wash the dishes.\nThere are many easy ways to save water. You can turn off the tap while you brush your teeth, take shorter showers and fix broken taps quickly. Gardeners can water their plants early in the morning or in the evening, when the sun is not so hot. If every family makes these small changes, together we can save millions of litres."}, "x1_camp": {"title": "My First Camping Trip", "text": "Last summer, my uncle took me and my cousin camping in the mountains for the first time. We carried our tents, sleeping bags and food in big backpacks and walked for three hours to reach a quiet place next to a small lake.\nPutting up the tent was harder than I expected. The wind kept blowing it away, and we laughed a lot before we finally did it. In the evening, my uncle made a fire, and we cooked potatoes and drank hot tea. Above us, the sky was full of bright stars. I had never seen so many in the city.\nAt night, I heard strange noises outside and felt a little scared, but my uncle said they were only owls. In the morning, we swam in the cold lake and then walked back down.\nThe trip showed me that you don’t need a phone or a TV to have a great time. Now I want to go camping every summer."}, "x1_kite": {"title": "The Runaway Kite", "text": "On Saturday morning, Timur and his little sister Lola went to the park with a new kite. It was a present from their grandfather, and it was red and yellow with a long tail.\nThe wind was strong that day, so the kite flew very high. Timur held the string tightly, and Lola clapped her hands. But suddenly the string broke! The kite flew over the river and got stuck at the top of a huge tree.\nTimur was very sad. “Grandfather will be upset,” he said. The children crossed the river near the bridge, but the tree was too tall to climb.\nJust then, an old gardener, Mr Rashid, walked past. He listened to the children and smiled. Then he went to his shed and came back with a long ladder. He climbed up slowly and brought the kite down.\n“Thank you so much!” said Timur and Lola, and they gave him two apples from their bag.\nIn the afternoon, they tied the kite to a new, stronger string and flew it again, but this time more carefully. When they got home, they told their grandfather the whole story, and he laughed."}},
   questions: [...OLMOSH_SIFAT, ...KITOB_SAVOLLAR, ...LUGAT_SAVOLLAR, ...XORAZMIY_TEST1, ...BANK_X, ...NOTICE_SAVOLLAR, ...YANGI_NOTICE, ...TARIF_YANGI, ...BANK2_X]
 },
@@ -2210,14 +2215,14 @@ function start(id) {
   let qs = all;
   if (t.layout && n < all.length) {
     // Prezident: imtihondagi tartib (t.layout). Har bo'lim savollari har safar bankdan tasodifiy olinadi
-    const used = new Set();
+    const used = new Set(), usedP = new Set();
     qs = [];
     for (const sec of t.layout) {
       if (sec.passages) {
         const byP = {};
         all.forEach(i => { const q = t.questions[i]; if (q.passage && sec.types.includes(q.type)) (byP[q.passage] = byP[q.passage] || []).push(i); });
-        shuffle(Object.keys(byP).filter(p => byP[p].length >= sec.size)).slice(0, sec.passages)
-          .forEach(p => qs.push(...shuffle(byP[p].slice()).slice(0, sec.size).sort((a, b) => a - b)));
+        shuffle(Object.keys(byP).filter(p => !usedP.has(p) && byP[p].length >= sec.size)).slice(0, sec.passages)
+          .forEach(p => usedP.add(p) && qs.push(...shuffle(byP[p].slice()).slice(0, sec.size).sort((a, b) => a - b)));
       } else {
         const pool = all.filter(i => !used.has(i) && !t.questions[i].passage && sec.types.includes(t.questions[i].type));
         const got = shuffle(pickShare(pool, sec.n));
