@@ -3952,7 +3952,7 @@ function faqItems() {
     ['Test qanday o‘tadi?',
       '<p>Prezident maktabi bo‘limida har safar 40 ta savol va 40 daqiqa vaqt beriladi, savollar imtihondagidek tartibda keladi. Al-Xorazmiy va ixtisoslashgan maktablar bo‘limida 15 ta savol va 35 daqiqa.</p><p>Savollarga istalgan tartibda javob berish va orqaga qaytish mumkin. Vaqt tugasa, test o‘zi yakunlanadi. Testni xohlagancha qayta yechsa bo‘ladi.</p>'],
     ['Natijani qanday ko‘ramiz?',
-      '<p>Test tugashi bilan umumiy ball, bo‘limlar bo‘yicha natija va har bir savolning to‘g‘ri javobi chiqadi. Farzandingiz bergan javob va to‘g‘ri javob yonma-yon ko‘rsatiladi.</p><p>Tizimga kirgan bo‘lsangiz, barcha urinishlar «Mening natijalarim» sahifasida saqlanib boradi va o‘sishni kuzatish mumkin.</p>'],
+      '<p>Test tugashi bilan umumiy ball, bo‘limlar bo‘yicha natija va har bir savolning to‘g‘ri javobi chiqadi. Farzandingiz bergan javob va to‘g‘ri javob yonma-yon ko‘rsatiladi.</p><p>Barcha urinishlar «Mening natijalarim» sahifasida saqlanib boradi va o‘sishni kuzatish mumkin.</p>'],
     ['Narxi qancha?',
       isFree()
         ? '<p>Hozir 17-yanvargacha barcha testlar bepul. Undan keyin oylik obuna 59&nbsp;000&nbsp;so‘m bo‘ladi.</p>'
@@ -3960,7 +3960,7 @@ function faqItems() {
     ['To‘lov qanday qilinadi?',
       '<p>To‘lov saytning o‘zida Click yoki Uzum orqali qilinadi va tez orada ochiladi. Hozir «Obuna bo‘lish» tugmasi orqali navbatga yozilib qo‘yishingiz mumkin, buning uchun hech narsa to‘lanmaydi.</p>'],
     ['Qanday ro‘yxatdan o‘tiladi?',
-      '<p>Faqat Telegram orqali: saytdagi «Ro‘yxatdan o‘tish» tugmasini bosing yoki Telegram’da <a href="https://t.me/Edunity_bot" target="_blank" rel="noopener">@Edunity_bot</a> ni oching. Parol o‘ylab topish shart emas.</p><p>Testlarni ro‘yxatdan o‘tmasdan ham yechish mumkin, lekin natijalar saqlanishi uchun kirish kerak.</p>'],
+      '<p>Faqat Telegram orqali: saytdagi «Ro‘yxatdan o‘tish» tugmasini bosing yoki Telegram’da <a href="https://t.me/Edunity_bot" target="_blank" rel="noopener">@Edunity_bot</a> ni oching. Parol o‘ylab topish shart emas.</p><p>Test yechish uchun avval kirish kerak. Bu bepul va bir bosishda bo‘ladi, shundan keyin har bir natija saqlanib boradi.</p>'],
     ['Telefonda ishlaydimi?',
       '<p>Ha. Sayt telefon brauzerida ham, Telegram’da @Edunity_bot ichida ham ochiladi. Kompyuter yoki alohida ilova yuklab olish shart emas.</p>'],
     ['Lug‘at bo‘limida nima bor?',
@@ -4071,7 +4071,18 @@ function home() {
 }
 
 /* ---------- test ---------- */
-function start(id) {
+// Testni faqat kirgan foydalanuvchi boshlaydi. Kirish ishlamay turgan bo'lsa (server yoki kirish usuli sozlanmagan), test ochiq qoladi.
+let nextTest = '';
+async function start(id) {
+  if (!testById(id)) return;
+  if (!A.loaded && A.boot) { const b = document.getElementById('go-' + id); if (b) b.disabled = true; try { await A.boot; } catch {} if (b) b.disabled = false; }
+  const pv = A.providers || {};
+  if (!A.user && A.loaded && A.ready && (pv.telegram || pv.google || tgAppLogin())) { nextTest = id; return loginSheet('login', 'test' + id); }
+  begin(id);
+}
+// kirgandan keyin kutib turgan testni boshlash
+function runNextTest() { const id = nextTest; nextTest = ''; if (id && A.user && testById(id)) { closeSheet(); begin(id); } }
+function begin(id) {
   const t = testById(id); if (!t) return;
   const all = t.questions.map((_, i) => i);
   const n = Math.min(t.count, all.length);
@@ -4336,7 +4347,7 @@ function accBar() {
 }
 function signupLine() {
   if (A.user) return `<p class="signup">Salom, ${esc(firstName(A.user))}! Natijalaringiz saqlanib boradi. <button data-act="results">Mening natijalarim →</button></p>`;
-  return `<p class="signup">Ro‘yxatdan o‘tish bepul, natijalaringiz saqlanib boradi. <button data-act="register">Ro‘yxatdan o‘tish</button></p>`;
+  return `<p class="signup">Test yechish uchun Telegram orqali kiring. Bu bepul, natijalaringiz saqlanib boradi. <button data-act="register">Ro‘yxatdan o‘tish</button></p>`;
 }
 function priceSide() {
   if (A.waitlist) return `<span class="done-pill">✓ Siz navbatdasiz</span>${offerBadge()}`;
@@ -4383,12 +4394,12 @@ function loginSheet(mode = 'login', next = '') {
   // Faqat sozlangan kirish usullarini ko'rsatamiz; hech biri sozlanmagan bo'lsa, ikkalasi "tez orada" bo'lib turadi.
   const show = p => none || pv[p];
   const via = ['telegram', 'google'].filter(show).map(p => p === 'telegram' ? 'Telegram' : 'Google').join(' yoki ');
-  const why = next === 'sub' ? 'Obunaga yozilish uchun avval kiring.' : next === 'natija' ? 'Natijangizni saqlash uchun kiring.' : '';
+  const why = next === 'sub' ? 'Obunaga yozilish uchun avval kiring.' : next === 'natija' ? 'Natijangizni saqlash uchun kiring.' : /^test/.test(next) ? 'Testni boshlash uchun avval kiring, shunda har bir natija saqlanib boradi.' : '';
   sheet(`<div class="em" aria-hidden="true">${reg ? '🎒' : '👋'}</div>
     <h3 id="dlg-t">${reg ? 'Ro‘yxatdan o‘tish' : 'Kirish'}</h3>
     <p>${why ? esc(why) + ' ' : ''}${reg ? `Bepul. ${via} orqali bir bosishda hisob ochiladi va natijalar saqlanib boradi.` : `${via} hisobingiz bilan kiring. Birinchi marta kirsangiz, hisob o‘zi ochiladi.`}</p>
     <div class="stack">${show('telegram') ? btn('telegram', 'tg', tgSvg, 'Telegram orqali') : ''}${show('google') ? btn('google', 'gg', ggSvg, 'Google orqali') : ''}</div>
-    <p class="fine">${none ? 'Kirish hozir sozlanmoqda va tez orada ishga tushadi. Testlarni hozir ham kirmasdan yechish mumkin.' : 'Parol so‘ralmaydi. Saytga faqat ismingiz va profil rasmingiz o‘tadi.'}</p>`);
+    <p class="fine">${none ? 'Kirish hozir sozlanmoqda va tez orada ishga tushadi.' : 'Parol so‘ralmaydi. Saytga faqat ismingiz va profil rasmingiz o‘tadi.'}</p>`);
 }
 
 function profileForm(title, em, text, withLogout) {
@@ -4397,9 +4408,9 @@ function profileForm(title, em, text, withLogout) {
     <label class="fld">Farzandingiz ismi <input id="pf-child" maxlength="60" autocomplete="off" placeholder="Masalan, Aziz" value="${esc(u.childName || '')}"></label>
     <label class="fld">Qaysi maktabga tayyorlanmoqda?
       <select id="pf-school"><option value="">Hali tanlanmagan</option>${Object.keys(SCHOOL_NAMES).map(k => `<option value="${k}"${u.targetSchool === k ? ' selected' : ''}>${SCHOOL_NAMES[k]}</option>`).join('')}</select></label>
-    <div class="row mt"><button class="btn line" data-act="${withLogout ? 'logout' : 'close'}">${withLogout ? 'Chiqish' : 'Keyinroq'}</button><button class="btn c" style="--c:#3b4cf0" data-act="save-profile">Saqlash</button></div>`, { focus: '#pf-child' });
+    <div class="row mt"><button class="btn line" data-act="${withLogout ? 'logout' : nextTest ? 'next-test' : 'close'}">${withLogout ? 'Chiqish' : 'Keyinroq'}</button><button class="btn c" style="--c:#3b4cf0" data-act="save-profile">Saqlash</button></div>`, { focus: '#pf-child' });
 }
-const welcomeSheet = () => profileForm(`Xush kelibsiz, ${firstName(A.user)}!`, '🎉', 'Hisobingiz ochildi. Farzandingiz haqida yozib qo‘ysangiz, natijalar sahifasida ko‘rinadi (ixtiyoriy).', false);
+const welcomeSheet = () => profileForm(`Xush kelibsiz, ${firstName(A.user)}!`, '🎉', `Hisobingiz ochildi. Farzandingiz haqida yozib qo‘ysangiz, natijalar sahifasida ko‘rinadi (ixtiyoriy).${nextTest ? ' Keyin test boshlanadi.' : ''}`, false);
 const accountSheet = () => profileForm(A.user ? A.user.name : 'Hisobim', '🦉', A.user && A.user.provider === 'google' ? 'Google orqali kirgansiz.' : 'Telegram orqali kirgansiz.', true);
 
 function subSheet(justJoined) {
@@ -4512,7 +4523,7 @@ async function saveProfile() {
   try {
     await api('/api/me', { action: 'profile', childName: child, targetSchool: school });
     A.user.childName = child.trim(); A.user.targetSchool = school;
-    closeSheet(); refreshAcc(); toast('Saqlandi');
+    closeSheet(); refreshAcc(); toast('Saqlandi'); runNextTest();
   } catch (e) { toast('Saqlab bo‘lmadi. Qayta urinib ko‘ring.'); }
 }
 async function logout() {
@@ -4529,6 +4540,7 @@ document.addEventListener('click', e => {
   if (b.tagName === 'A' && act === 'home') e.preventDefault();
   switch (act) {
     case 'close': return closeSheet();
+    case 'next-test': return runNextTest();
     case 'login': return loginSheet('login');
     case 'register': return loginSheet('register');
     case 'login-sub': return loginSheet('login', 'sub');
@@ -4552,7 +4564,11 @@ async function afterLogin(isNew, next) {
   if (next === 'sub') { if (!A.waitlist) await joinWaitlist(isNew); else if (!isNew) subSheet(false); }
   else if (next === 'natija' || next === 'natijalar') { await openResults(); if (n) toast(n === 1 ? 'Natijangiz saqlandi' : `${n} ta natija saqlandi`); }
   else toast(`Xush kelibsiz, ${firstName(A.user)}!`);
+  // test boshlash uchun kirgan bo'lsa: yangi foydalanuvchiga avval tanishuv oynasi, keyin test; qolganlarga darhol test
+  const tid = /^test[a-z]+$/.test(next) ? next.slice(4) : '';
+  nextTest = tid && testById(tid) ? tid : '';
   if (isNew) welcomeSheet();
+  else runNextTest();
 }
 
 // Telegram ichida: Telegram bergan ma'lumot bilan bir bosishda (yoki o'zi) kirish
@@ -4565,7 +4581,7 @@ async function tgLogin(next, loud) {
     A.user = d.user || null; A.waitlist = !!d.waitlist;
     refreshAcc();
     if (S.screen === 'result') saveResult();
-    if (A.user) await afterLogin(!!r.created, next);
+    if (A.user) { closeSheet(); await afterLogin(!!r.created, next); }
   } catch (e) {
     if (loud) toast('Kirishda xatolik bo‘ldi. Qayta urinib ko‘ring.');
   }
@@ -4644,7 +4660,7 @@ document.addEventListener('keydown', e => {
 document.addEventListener('visibilitychange', updTimer);
 
 window.claude?.hot?.snapshot?.(() => S);
-const boot = d => { if (d && d.screen) S = d; render(); loadMe(); };
+const boot = d => { if (d && d.screen) S = d; render(); A.boot = loadMe(); };
 window.claude?.hot?.ready ? window.claude.hot.ready(boot) : boot(window.claude?.hot?.data ?? {});
 
 window.__test = { get S() { return S; }, get A() { return A; }, start, pick, go, finish, score, loadMe, openResults }; // sinov uchun
