@@ -168,7 +168,48 @@ function clickUrl(pay, origin) {
   return u.toString();
 }
 
+/* ---------- bepul cheklov ---------- */
+// Bepul davr tugagach (17-yanvar oxiri, Toshkent vaqti) obunasizlar har maktabdan haftasiga 1 ta test yechadi.
+// Cheklov faqat to'lov haqiqatan ishlayotganda (Click yoki Uzum kaliti kiritilgan) yoqiladi: to'lab bo'lmasa, hech kim to'silmaydi.
+// Hafta dushanba 00:00 dan (Toshkent vaqti) boshlanadi.
+const LIMIT_FROM = Date.parse(process.env.LIMIT_FROM || '2027-01-18T00:00:00+05:00');
+const FREE_PER_WEEK = 1;
+const limitOn = () => Date.now() >= LIMIT_FROM && anyMethod();
+const anyMethod = () => { const e = enabled(); return e.click || e.uzum; };
+const WEEK_START = `(date_trunc('week', now() at time zone 'Asia/Tashkent') at time zone 'Asia/Tashkent')`;
+
+// Kirgan foydalanuvchi uchun: cheklov bormi, shu hafta qaysi testdan nechta yechilgan, hafta qachon yangilanadi
+async function access(userId, sub) {
+  const s = sub || await subscription(userId);
+  const limited = limitOn() && !s.active;
+  const out = { limited, freePerWeek: FREE_PER_WEEK, used: {}, resetAt: null };
+  if (!limited) return out;
+  const r = await L.q(
+    `select test_id, count(*)::int as n, ${WEEK_START} + interval '7 days' as reset
+       from edunity.test_starts where user_id = $1 and started_at >= ${WEEK_START}
+      group by test_id`, [userId]);
+  r.rows.forEach(x => { out.used[x.test_id] = Number(x.n); out.resetAt = x.reset; });
+  if (!out.resetAt) out.resetAt = (await L.q(`select ${WEEK_START} + interval '7 days' as reset`)).rows[0].reset;
+  return out;
+}
+
+// Testni boshlash: ruxsat bo'lsa yozib qo'yadi. Ruxsat yo'q bo'lsa { ok: false, resetAt }.
+async function startTest(userId, testId) {
+  const s = await subscription(userId);
+  if (!limitOn() || s.active) return { ok: true };
+  // bir vaqtda ikki marta bosilsa ham bitta bepul test: tekshirish va yozish bitta so'rovda
+  const r = await L.q(
+    `insert into edunity.test_starts (user_id, test_id)
+     select $1, $2
+      where (select count(*) from edunity.test_starts where user_id = $1 and test_id = $2 and started_at >= ${WEEK_START}) < $3
+     returning id`, [userId, testId, FREE_PER_WEEK]);
+  if (r.rowCount) return { ok: true };
+  const a = await access(userId, s);
+  return { ok: false, resetAt: a.resetAt };
+}
+
 module.exports = {
+  access, startTest, limitOn, FREE_PER_WEEK,
   price, clickConf, uzumConf, enabled, createPayment, getPayment, markPaid, setStatus, subscription,
   uzumRegister, uzumSync, clickUrl
 };

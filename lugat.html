@@ -302,7 +302,11 @@ P.topics = P.topics || {}; P.xp = P.xp || 0; P.day = P.day || { last: '', n: 0 }
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(P)); } catch (e) {} };
 const tp = id => (P.topics[id] = P.topics[id] || { stars: 0, best: 0, plays: 0, seen: false });
 const starsOf = id => (P.topics[id] && P.topics[id].stars) || 0;
-const unlocked = t => P.unlockAll || !t.prev || starsOf(t.id) > 0 || starsOf(t.prev.id) > 0;
+// Bepul cheklov yoqilganda (17-yanvardan keyin, to'lov ishlayotgan bo'lsa) "Qiyinroq so'zlar" faqat obunachilarga ochiq.
+// Server javob bermasa, hech narsa yopilmaydi.
+let LOCKQ = false;
+const subLocked = t => LOCKQ && t.section === 'qiyin';
+const unlocked = t => !subLocked(t) && (P.unlockAll || !t.prev || starsOf(t.id) > 0 || starsOf(t.prev.id) > 0);
 const totalStars = () => TOPICS.reduce((s, t) => s + starsOf(t.id), 0);
 const dayKey = d => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
 const streakNow = () => { const t = dayKey(new Date()), y = dayKey(new Date(Date.now() - 864e5)); return (P.day.last === t || P.day.last === y) ? P.day.n : 0; };
@@ -709,6 +713,7 @@ app.addEventListener('click', e => {
     case 'unlockall': P.unlockAll = !P.unlockAll; save(); return mapView();
     case 'topic': {
       const t = topicById(b.dataset.id);
+      if (subLocked(t)) return toast('Qiyinroq so‘zlar obunachilar uchun. Obuna bo‘lish: bosh sahifadagi «Obuna bo‘lish» tugmasi.');
       if (!unlocked(t)) return toast(`Bu mavzu ochilishi uchun “${t.prev.name}” mavzusidan kamida 1 ta ⭐ oling.`);
       return topicView(t.id);
     }
@@ -723,7 +728,8 @@ app.addEventListener('click', e => {
     case 'cprev': return cardGo(-1);
     case 'cnext': return cardGo(1);
     case 'play': { const id = S.id; S = { screen: 'topic', id }; startGame('topic'); const q = curQ(); if (q.type === 'listen') setTimeout(() => say(q.w.en), 250); return; }
-    case 'mix': { startGame('mix'); const q = curQ(); if (q.type === 'listen') setTimeout(() => say(q.w.en), 250); return; }
+    case 'mix': {
+      if (LOCKQ && curSec() === 'qiyin') return toast('Qiyinroq so‘zlar obunachilar uchun.'); startGame('mix'); const q = curQ(); if (q.type === 'listen') setTimeout(() => say(q.w.en), 250); return; }
     case 'again': { const m = S.mode === 'retry' ? 'topic' : S.mode; const id = S.id; S = { screen: 'topic', id }; startGame(id ? m : 'mix'); const q = curQ(); if (q.type === 'listen') setTimeout(() => say(q.w.en), 250); return; }
     case 'retry': { const missed = S.missed.slice(), id = S.id; S = { screen: 'topic', id, missed }; startGame('retry'); const q = curQ(); if (q.type === 'listen') setTimeout(() => say(q.w.en), 250); return; }
     case 'quit': return S.id ? topicView(S.id) : go('map');
@@ -781,8 +787,15 @@ document.addEventListener('keydown', e => {
 });
 
 mapView();
+fetch('/api/me', { credentials: 'same-origin', headers: { Accept: 'application/json' } })
+  .then(r => r.ok ? r.json() : null)
+  .then(d => {
+    const lock = !!(d && d.access && d.access.limited && !(d.subscription && d.subscription.active));
+    if (lock !== LOCKQ) { LOCKQ = lock; if (S && S.screen === 'map') mapView(); }
+  }).catch(() => {});
 }
 </script>
+<script defer src="/ref.js"></script>
 <p class="copy">© <span id="cy">2026</span> Edunity. Barcha huquqlar himoyalangan.</p>
 <script>document.getElementById('cy').textContent=new Date().getFullYear();</script>
 </body>
