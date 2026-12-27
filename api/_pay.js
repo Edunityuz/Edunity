@@ -173,7 +173,7 @@ function clickUrl(pay, origin) {
 }
 
 /* ---------- bepul cheklov ---------- */
-// Obunasizlar har maktabdan haftasiga 1 ta test yechadi. Cheklov bitta kalit bilan yoqiladi:
+// Obunasizlar haftasiga jami 1 ta test yechadi (uchala maktab bo'yicha birga). Cheklov bitta kalit bilan yoqiladi:
 // Vercel -> Settings -> Environment Variables -> FREE_LIMIT = on. Kalit bo'lmasa (yoki boshqa qiymat) sayt to'liq bepul.
 // Obunachilarda (to'lagan yoki /stat sahifasidan qo'lda obuna berilgan) cheklov yo'q.
 // Hafta dushanba 00:00 dan (Toshkent vaqti) boshlanadi.
@@ -181,17 +181,17 @@ const FREE_PER_WEEK = 1;
 const limitOn = () => /^(1|on|yes|true|ha)$/i.test(String(process.env.FREE_LIMIT || '').trim());
 const WEEK_START = `(date_trunc('week', now() at time zone 'Asia/Tashkent') at time zone 'Asia/Tashkent')`;
 
-// Kirgan foydalanuvchi uchun: cheklov bormi, shu hafta qaysi testdan nechta yechilgan, hafta qachon yangilanadi
+// Kirgan foydalanuvchi uchun: cheklov bormi, shu hafta nechta test yechilgan (jami va har maktab bo'yicha), hafta qachon yangilanadi
 async function access(userId, sub) {
   const s = sub || await subscription(userId);
   const limited = limitOn() && !s.active;
-  const out = { limited, freePerWeek: FREE_PER_WEEK, used: {}, resetAt: null };
+  const out = { limited, freePerWeek: FREE_PER_WEEK, used: {}, usedTotal: 0, resetAt: null };
   if (!limited) return out;
   const r = await L.q(
     `select test_id, count(*)::int as n, ${WEEK_START} + interval '7 days' as reset
        from edunity.test_starts where user_id = $1 and started_at >= ${WEEK_START}
       group by test_id`, [userId]);
-  r.rows.forEach(x => { out.used[x.test_id] = Number(x.n); out.resetAt = x.reset; });
+  r.rows.forEach(x => { out.used[x.test_id] = Number(x.n); out.usedTotal += Number(x.n); out.resetAt = x.reset; });
   if (!out.resetAt) out.resetAt = (await L.q(`select ${WEEK_START} + interval '7 days' as reset`)).rows[0].reset;
   return out;
 }
@@ -200,11 +200,11 @@ async function access(userId, sub) {
 async function startTest(userId, testId) {
   const s = await subscription(userId);
   if (!limitOn() || s.active) return { ok: true };
-  // bir vaqtda ikki marta bosilsa ham bitta bepul test: tekshirish va yozish bitta so'rovda
+  // haftalik sanoq uchala maktab uchun umumiy; tekshirish va yozish bitta so'rovda
   const r = await L.q(
     `insert into edunity.test_starts (user_id, test_id)
      select $1, $2
-      where (select count(*) from edunity.test_starts where user_id = $1 and test_id = $2 and started_at >= ${WEEK_START}) < $3
+      where (select count(*) from edunity.test_starts where user_id = $1 and started_at >= ${WEEK_START}) < $3
      returning id`, [userId, testId, FREE_PER_WEEK]);
   if (r.rowCount) return { ok: true };
   const a = await access(userId, s);

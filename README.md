@@ -36,7 +36,7 @@ Edunity — ingliz tili test platformasi: Prezident maktabi, Al-Xorazmiy maktabi
 - Telegram Mini App ichida to'lov tugmalari ko'rsatilmaydi (Telegram qoidasi: raqamli xizmat uchun faqat Stars).
 
 ## Bepul cheklov (kalit bilan yoqiladi)
-- Obunasizlar har maktabdan haftasiga 1 ta test yechadi (hafta dushanba 00:00, Toshkent vaqti). Obunachilarda cheklov yo'q.
+- Obunasizlar haftasiga jami 1 ta test yechadi, uchala maktab bo'yicha birga (hafta dushanba 00:00, Toshkent vaqti). Obunachilarda cheklov yo'q.
 - Obunasizlar "Mening natijalarim"da oxirgi 3 ta urinishni ko'radi, lug'atdagi "Qiyinroq so'zlar" obunachilarga ochiq.
 - Cheklov faqat Vercel'da `FREE_LIMIT = on` qo'yilganda yoqiladi (keyin Redeploy). Kalit yo'q bo'lsa sayt to'liq bepul.
   Kalit yoqilib, Click/Uzum hali ulanmagan bo'lsa, saytda obuna uchun @Edunity_admin ga yozish tugmasi chiqadi.
