@@ -171,6 +171,8 @@ footer{margin-top:clamp(40px,6vw,72px);padding-block:28px 12px;border-top:2px so
 footer .wrap{display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-between;align-items:center}
 footer .logo{color:var(--ink);font-size:22px}
 footer .logo svg{width:36px;height:36px}
+footer .logo .lt{display:flex;flex-direction:column;line-height:1.1}
+footer .logo small{font-family:Nunito,system-ui,sans-serif;font-weight:700;font-size:13px;color:var(--mute);letter-spacing:0}
 footer p{margin:0;color:var(--mute);font-size:14px;max-width:40em}
 
 @keyframes up{from{opacity:0;transform:translateY(18px)}}
@@ -4066,7 +4068,7 @@ function home() {
     ${faqSection()}
   </main>
   <footer><div class="wrap">
-    <a class="logo" href="#">${logoSvg}Edunity</a>
+    <a class="logo" href="#">${logoSvg}<span class="lt">Edunity<small>by Ruzi Xurramov</small></span></a>
   </div></footer>`;
 }
 
