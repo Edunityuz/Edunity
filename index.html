@@ -171,8 +171,9 @@ footer{margin-top:clamp(40px,6vw,72px);padding-block:28px 12px;border-top:2px so
 footer .wrap{display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-between;align-items:center}
 footer .logo{color:var(--ink);font-size:22px}
 footer .logo svg{width:36px;height:36px}
-footer .logo .lt{display:flex;flex-direction:column;line-height:1.1}
-footer .logo small{font-family:Nunito,system-ui,sans-serif;font-weight:700;font-size:13px;color:var(--mute);letter-spacing:0}
+.logo .lt{display:flex;flex-direction:column;line-height:1.05}
+.logo .lt small{font-family:Nunito,system-ui,sans-serif;font-weight:700;font-size:12px;opacity:.85;letter-spacing:0}
+footer .logo .lt small{font-size:13px;color:var(--mute);opacity:1}
 footer p{margin:0;color:var(--mute);font-size:14px;max-width:40em}
 
 @keyframes up{from{opacity:0;transform:translateY(18px)}}
@@ -3994,7 +3995,7 @@ function home() {
     <span class="deco" style="font-size:180px;left:-30px;top:120px">A</span>
     <span class="deco" style="font-size:120px;right:6%;top:-10px">?</span>
     <nav class="top"><div class="wrap">
-      <a class="logo" href="#" aria-label="Edunity bosh sahifa">${logoSvg}Edunity</a>
+      <a class="logo" href="#" aria-label="Edunity bosh sahifa">${logoSvg}<span class="lt">Edunity<small>by Ruzi Xurramov</small></span></a>
       <div class="links"><a href="#testlar">Testlar</a><a href="/lugat">Lug‘at</a><a href="#qanday">Qanday ishlaydi</a><a href="#narx">Narx</a><a href="#savollar">Savollar</a></div>
       <div class="acc" id="acc">${accBar()}</div>
     </div></nav>
@@ -4513,7 +4514,7 @@ function resultsView() {
     body = `<section class="tsum">${sum}</section><section class="hist"><h2>Barcha urinishlar</h2>${list}</section>`;
   }
   return `<header class="rhead"><nav class="top"><div class="wrap">
-      <a class="logo" href="#" data-act="home" aria-label="Edunity bosh sahifa">${logoSvg}Edunity</a>
+      <a class="logo" href="#" data-act="home" aria-label="Edunity bosh sahifa">${logoSvg}<span class="lt">Edunity<small>by Ruzi Xurramov</small></span></a>
       <div class="acc" id="acc">${accBar()}</div></div></nav>
     <div class="wrap"><button class="back" data-act="home">← Bosh sahifa</button><h1>Mening natijalarim</h1><p>${who}</p></div></header>
     <main class="wrap" style="padding-bottom:48px">${body}</main>`;

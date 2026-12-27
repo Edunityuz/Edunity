@@ -42,6 +42,8 @@ a{color:inherit}
 .nav{position:relative;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:66px}
 .logo{display:flex;align-items:center;gap:9px;color:#fff;text-decoration:none;font-family:"Baloo 2",sans-serif;font-weight:800;font-size:24px}
 .logo svg{width:40px;height:40px;flex:none}
+.logo .lt{display:flex;flex-direction:column;line-height:1.05}
+.logo .lt small{font-family:Nunito,system-ui,sans-serif;font-weight:700;font-size:12px;opacity:.85;letter-spacing:0}
 .stats{display:flex;align-items:center;gap:6px}
 .stat{display:inline-flex;align-items:center;gap:5px;background:rgb(255 255 255 / .16);border:1px solid rgb(255 255 255 / .28);border-radius:999px;padding:5px 11px;font-weight:800;font-size:15px;white-space:nowrap}
 .snd{width:40px;height:40px;border-radius:50%;background:rgb(255 255 255 / .16);border:1px solid rgb(255 255 255 / .28);display:grid;place-items:center;font-size:18px}
@@ -395,7 +397,7 @@ function mapView() {
     </button>`).join('')}</div></section>`;
   }).join('');
   render(`<header class="vtop"><div class="wrap">
-    ${nav(`<a class="logo" href="/" aria-label="Edunity bosh sahifa">${logoSvg}<span>Edunity</span></a>`)}
+    ${nav(`<a class="logo" href="/" aria-label="Edunity bosh sahifa">${logoSvg}<span class="lt">Edunity<small>by Ruzi Xurramov</small></span></a>`)}
     <div class="vhero"><div>
       <span class="tag">✨ Yangi bo‘lim</span>
       <h1>Lug‘at</h1>
