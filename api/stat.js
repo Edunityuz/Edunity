@@ -94,6 +94,7 @@ async function stats() {
     waitlist: wait.rows[0].n,
     subs: subs.rows[0].active,
     limitOn: P.limitOn(),
+    limitFrom: P.limitFrom(),
     visits: visits.rows[0],
     tests: tests.rows.map(t => ({ id: t.test_id, name: TESTS[t.test_id] || t.test_id, total: t.total, today: t.today, week: t.week, people: t.people, avg: t.avg })),
     days: days.rows,

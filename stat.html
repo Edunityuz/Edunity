@@ -141,7 +141,7 @@ function view(d) {
     ${kpi('Saytga kirganlar (bugun)', d.visits.today, `7 kunda ${num(d.visits.week)}, jami ${num(d.visits.total)}`)}
     ${kpi('Faol foydalanuvchilar (bugun)', d.active.today, `7 kunda ${num(d.active.week)}`)}
     ${kpi('Yechilgan testlar', testsTotal, `Bugun <em>+${num(testsToday)}</em>, 7 kunda <em>+${num(testsWeek)}</em>`)}
-    ${kpi('Faol obunachilar', d.subs, d.limitOn ? 'Bepul cheklov yoqilgan: obunasizlarga haftasiga 1 test' : 'Bepul cheklov o‘chiq: hozir hamma testlar hammaga ochiq', 'kpisubs')}
+    ${kpi('Faol obunachilar', d.subs, d.limitOn ? 'Bepul cheklov yoqilgan: obunasizlarga haftasiga 1 test' : d.limitFrom ? `Hozir hamma testlar ochiq. Haftasiga 1 test cheklovi ${when(d.limitFrom)} dan o‘zi yoqiladi` : 'Bepul cheklov o‘chiq: hozir hamma testlar hammaga ochiq', 'kpisubs')}
     ${kpi('Obuna navbatida', d.waitlist, 'To‘lov ochilishini kutayotganlar')}
   </div>
 

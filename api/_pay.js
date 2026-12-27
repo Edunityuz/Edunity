@@ -173,12 +173,22 @@ function clickUrl(pay, origin) {
 }
 
 /* ---------- bepul cheklov ---------- */
-// Obunasizlar haftasiga jami 1 ta test yechadi (uchala maktab bo'yicha birga). Cheklov bitta kalit bilan yoqiladi:
-// Vercel -> Settings -> Environment Variables -> FREE_LIMIT = on. Kalit bo'lmasa (yoki boshqa qiymat) sayt to'liq bepul.
+// Obunasizlar haftasiga jami 1 ta test yechadi (uchala maktab bo'yicha birga).
+// Cheklov bepul davr tugashi bilan o'zi yoqiladi: FREE_UNTIL (standart 2027-01-18 00:00 Toshkent, ya'ni 17-yanvar oxiri).
+// Bu sana index.html dagi FREE_UNTIL bilan bir xil bo'lishi kerak: biri surilsa, ikkinchisini ham suring.
+// Vercel -> Settings -> Environment Variables -> FREE_LIMIT: "on" = hozirdan yoqish, "off" = butunlay o'chirish, bo'lmasa sana bo'yicha.
 // Obunachilarda (to'lagan yoki /stat sahifasidan qo'lda obuna berilgan) cheklov yo'q.
 // Hafta dushanba 00:00 dan (Toshkent vaqti) boshlanadi.
 const FREE_PER_WEEK = 1;
-const limitOn = () => /^(1|on|yes|true|ha)$/i.test(String(process.env.FREE_LIMIT || '').trim());
+const FREE_UNTIL = Date.parse(process.env.FREE_UNTIL || '2027-01-18T00:00:00+05:00');
+function limitOn() {
+  const f = String(process.env.FREE_LIMIT || '').trim().toLowerCase();
+  if (/^(1|on|yes|true|ha)$/.test(f)) return true;
+  if (/^(0|off|no|false|yoq|yo'q)$/.test(f)) return false;
+  return Number.isFinite(FREE_UNTIL) && Date.now() >= FREE_UNTIL;
+}
+// Cheklov qachon o'zi yoqiladi (admin sahifasi uchun); FREE_LIMIT bilan qo'lda boshqarilsa null
+const limitFrom = () => (String(process.env.FREE_LIMIT || '').trim() || !Number.isFinite(FREE_UNTIL)) ? null : new Date(FREE_UNTIL).toISOString();
 const WEEK_START = `(date_trunc('week', now() at time zone 'Asia/Tashkent') at time zone 'Asia/Tashkent')`;
 
 // Kirgan foydalanuvchi uchun: cheklov bormi, shu hafta nechta test yechilgan (jami va har maktab bo'yicha), hafta qachon yangilanadi
@@ -249,7 +259,7 @@ async function subLog(userId, limit = 20) {
 }
 
 module.exports = {
-  access, startTest, limitOn, FREE_PER_WEEK, grant, revoke, subLog, MAX_GRANT_DAYS,
+  access, startTest, limitOn, limitFrom, FREE_PER_WEEK, grant, revoke, subLog, MAX_GRANT_DAYS,
   price, clickConf, uzumConf, enabled, createPayment, getPayment, markPaid, setStatus, subscription,
   uzumRegister, uzumSync, clickUrl
 };

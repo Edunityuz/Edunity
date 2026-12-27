@@ -38,7 +38,8 @@ Edunity — ingliz tili test platformasi: Prezident maktabi, Al-Xorazmiy maktabi
 ## Bepul cheklov (kalit bilan yoqiladi)
 - Obunasizlar haftasiga jami 1 ta test yechadi, uchala maktab bo'yicha birga (hafta dushanba 00:00, Toshkent vaqti). Obunachilarda cheklov yo'q.
 - Obunasizlar "Mening natijalarim"da oxirgi 3 ta urinishni ko'radi, lug'atdagi "Qiyinroq so'zlar" obunachilarga ochiq.
-- Cheklov faqat Vercel'da `FREE_LIMIT = on` qo'yilganda yoqiladi (keyin Redeploy). Kalit yo'q bo'lsa sayt to'liq bepul.
+- Cheklov bepul davr tugashi bilan o'zi yoqiladi: 2027-01-18 00:00 Toshkent vaqti (17-yanvar oxiri). Sana `api/_pay.js` va `index.html` dagi `FREE_UNTIL` da, ikkalasi bir xil bo'lishi kerak.
+- Vercel'dagi `FREE_LIMIT`: `on` = hozirdan yoqish, `off` = butunlay o'chirish (keyin Redeploy). Bo'sh bo'lsa sana bo'yicha.
   Kalit yoqilib, Click/Uzum hali ulanmagan bo'lsa, saytda obuna uchun @Edunity_admin ga yozish tugmasi chiqadi.
 - Test boshlanishi `test_starts` jadvaliga yoziladi (`/api/test-start`).
 
