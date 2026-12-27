@@ -10,7 +10,7 @@ Edunity — ingliz tili test platformasi: Prezident maktabi, Al-Xorazmiy maktabi
 
 ## Kirish va ma'lumotlar bazasi
 - Baza: Postgres (Vercel -> Storage orqali ulangan Neon yoki Supabase). Kod `DATABASE_URL` yoki `POSTGRES_URL` ni o'qiydi.
-  Jadvallar `edunity` sxemasida birinchi so'rovda o'zi yaratiladi: `users`, `sessions`, `results`, `subscription_requests`.
+  Jadvallar `edunity` sxemasida birinchi so'rovda o'zi yaratiladi: `users`, `sessions`, `results`, `subscription_requests`, `visits`, `payments`, `subscriptions`.
   Jadval tuzilishini o'zgartirsangiz (`api/_lib.js` dagi `SCHEMA`), `SCHEMA_VERSION` ni ham oshiring: aks holda yangi buyruqlar mavjud bazada ishlamaydi.
 - Vercel -> Settings -> Environment Variables:
   - `TELEGRAM_CLIENT_ID`, `TELEGRAM_CLIENT_SECRET` — @BotFather -> bot -> Login Widget.
@@ -18,5 +18,24 @@ Edunity — ingliz tili test platformasi: Prezident maktabi, Al-Xorazmiy maktabi
   - `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET` — Google Cloud -> OAuth client (Web).
     Redirect URI: `https://edunity.uz/api/auth/google`.
 - Kirish usuli sozlanmagan bo'lsa, tugmasi "tez orada" deb turadi; testlar kirishsiz ham ishlaydi.
+
+## To'lov (Click va Uzum)
+- Kalitlar kiritilmaguncha to'lov tugmalari chiqmaydi, sayt avvalgidek ishlaydi.
+- Jadvallar: `payments` (har bir to'lov), `subscriptions` (obuna qachongacha to'langan). 1 to'lov = 1 oy.
+- Vercel -> Settings -> Environment Variables:
+  - Click: `CLICK_SERVICE_ID`, `CLICK_MERCHANT_ID`, `CLICK_SECRET_KEY` (ixtiyoriy: `CLICK_MERCHANT_USER_ID`).
+    Click kabinetida Prepare URL va Complete URL: `https://edunity.uz/api/pay/click`.
+  - Uzum: `UZUM_API_URL` (Uzum bergan manzil, sinov yoki asosiy), `UZUM_TERMINAL_ID`, `UZUM_API_KEY`.
+    Uzum xabarnoma (callback) manzili so'ralsa: `https://edunity.uz/api/pay/uzum`.
+  - Narx: `PRICE_SUM` (so'mda, bo'lmasa 59000).
+- Uzum so'rov maydonlari rasmiy hujjat bilan solishtirilib, sinov muhitida tekshirilishi kerak.
+- Telegram Mini App ichida to'lov tugmalari ko'rsatilmaydi (Telegram qoidasi: raqamli xizmat uchun faqat Stars).
+
+## Bepul cheklov (17-yanvardan keyin)
+- Obunasizlar har maktabdan haftasiga 1 ta test yechadi (hafta dushanba 00:00, Toshkent vaqti). Obunachilarda cheklov yo'q.
+- Obunasizlar "Mening natijalarim"da oxirgi 3 ta urinishni ko'radi, lug'atdagi "Qiyinroq so'zlar" obunachilarga ochiq.
+- Cheklov ikki shart bajarilganda o'zi yoqiladi: 2027-01-18 00:00 (Toshkent) o'tgan va Click yoki Uzum kaliti kiritilgan.
+  To'lov ishlamasa, hech kim to'silmaydi. Sinash uchun sanani `LIMIT_FROM` o'zgaruvchisi bilan o'zgartirish mumkin.
+- Test boshlanishi `test_starts` jadvaliga yoziladi (`/api/test-start`).
 
 Avvalgi landing sahifa va quiz MVP git tarixida saqlangan (`main` dagi `961d204` va `demo` tarmog'i).

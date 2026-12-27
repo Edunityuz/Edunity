@@ -84,6 +84,35 @@ create table if not exists edunity.visits (
   n int not null default 0,
   primary key (day, source)
 );
+create table if not exists edunity.payments (
+  id bigserial primary key,
+  user_id bigint not null references edunity.users(id) on delete cascade,
+  provider text not null,
+  amount int not null,
+  months int not null default 1,
+  status text not null default 'created',
+  provider_trans_id text,
+  provider_order_id text,
+  created_at timestamptz not null default now(),
+  paid_at timestamptz,
+  info jsonb
+);
+create index if not exists payments_user_idx on edunity.payments(user_id, created_at desc);
+create table if not exists edunity.subscriptions (
+  user_id bigint primary key references edunity.users(id) on delete cascade,
+  paid_until timestamptz not null,
+  updated_at timestamptz not null default now()
+);
+create table if not exists edunity.test_starts (
+  id bigserial primary key,
+  user_id bigint not null references edunity.users(id) on delete cascade,
+  test_id text not null,
+  started_at timestamptz not null default now()
+);
+create index if not exists test_starts_user_idx on edunity.test_starts(user_id, test_id, started_at desc);
+alter table edunity.test_starts enable row level security;
+alter table edunity.payments enable row level security;
+alter table edunity.subscriptions enable row level security;
 alter table edunity.users enable row level security;
 alter table edunity.sessions enable row level security;
 alter table edunity.results enable row level security;
@@ -92,7 +121,7 @@ alter table edunity.visits enable row level security;
 `;
 
 // Jadval tuzilishi versiyasi. SCHEMA o'zgarsa, shu raqamni oshiring: yangi versiyada buyruqlar bir marta qayta ishlaydi.
-const SCHEMA_VERSION = 'edunity-schema-2';
+const SCHEMA_VERSION = 'edunity-schema-3';
 
 // Har yangi server nusxasi avval bitta yengil o'qish bilan versiyani tekshiradi.
 // Jadvallar tayyor bo'lsa, ALTER TABLE kabi buyruqlar yuborilmaydi: ular jadvallarni qisqa vaqt qulflaydi va
