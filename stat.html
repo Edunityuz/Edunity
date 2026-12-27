@@ -56,6 +56,39 @@ tr:last-child td{border-bottom:0}
 .tag{display:inline-block;background:var(--okbg);color:var(--ok);font-weight:800;font-size:12px;border-radius:8px;padding:1px 7px;margin-left:4px}
 #ulist td{vertical-align:top}
 .more{margin-top:12px;text-align:center}
+.ubar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:10px}
+.ubar input[type=search]{flex:1 1 220px;min-height:44px;border:2px solid var(--line);border-radius:14px;padding:0 14px;font:inherit;background:var(--card)}
+.chip{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border:2px solid var(--line);border-radius:14px;font-weight:800;font-size:14px;cursor:pointer;background:var(--card)}
+.chip input{width:18px;height:18px;accent-color:var(--brand2);margin:0}
+.sbtn{border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:4px 10px;font-weight:800;font-size:13px;white-space:nowrap}
+.sbtn.on{background:var(--okbg);border-color:#bfe9d6;color:var(--ok)}
+.sbtn.old{color:var(--mute)}
+#ulist td:nth-child(2),#ulist th:nth-child(2){text-align:left}
+.ov{position:fixed;inset:0;background:rgb(29 35 64 / .45);display:flex;align-items:flex-end;justify-content:center;z-index:50;padding:0}
+.dlg{background:var(--card);width:100%;max-width:520px;max-height:92vh;overflow:auto;border-radius:24px 24px 0 0;padding:22px 20px calc(22px + env(safe-area-inset-bottom));position:relative;box-shadow:0 -8px 30px rgb(29 35 64 / .2)}
+@media (min-width:640px){.ov{align-items:center;padding:20px}.dlg{border-radius:24px}}
+.dlg h2{font-size:24px;padding-right:40px}
+.dlg .x{position:absolute;top:14px;right:14px;width:38px;height:38px;border-radius:12px;border:2px solid var(--line);background:var(--card);font-size:22px;line-height:1;font-weight:800;color:var(--mute)}
+.dlg .sub{color:var(--mute);font-size:14px;margin:2px 0 14px}
+.dlg .sub a{color:var(--brand);text-decoration:none;font-weight:700}
+.st{border-radius:14px;padding:12px 14px;font-weight:800;background:var(--panel)}
+.st small{display:block;font-weight:600;color:var(--mute);font-size:14px}
+.st.on{background:var(--okbg);color:var(--ok)}
+.lbl{display:block;font-weight:800;font-size:14px;color:var(--mute);margin:16px 0 8px}
+.days{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.days button{min-height:46px;border-radius:12px;border:2px solid var(--line);background:var(--card);font-weight:800}
+.days button[aria-pressed=true]{border-color:var(--brand2);background:#f1ebff;color:var(--brand2)}
+.full{width:100%;margin-top:12px}
+.btn.danger{color:#c2361b;border-color:#f3cfc5}
+.btn.danger.sure{background:#c2361b;color:#fff;border-color:#c2361b}
+.btn:disabled{opacity:.6;cursor:default}
+.fine{color:var(--mute);font-size:13px;margin:8px 0 0}
+.dlg h3{font-family:"Baloo 2",Nunito,sans-serif;font-size:18px;margin:20px 0 6px}
+.log{list-style:none;margin:0;padding:0;font-size:14px}
+.log li{padding:8px 0;border-bottom:1px solid var(--line)}
+.log li:last-child{border-bottom:0}
+.log small{display:block;color:var(--mute)}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:#fff;font-weight:700;padding:12px 18px;border-radius:14px;z-index:60;max-width:calc(100% - 32px);text-align:center}
 .id{font-family:ui-monospace,Menlo,monospace;font-size:22px;font-weight:800;background:var(--panel);border-radius:12px;padding:8px 14px;display:inline-block;margin-bottom:14px}
 </style>
 </head>
@@ -92,8 +125,8 @@ function tgInit() {
   try { return new URLSearchParams(location.hash.slice(1)).get('tgWebAppData') || sessionStorage.getItem('ed_tg_init') || ''; } catch { return ''; }
 }
 
-function kpi(label, value, sub) {
-  return `<div class="card kpi"><span>${label}</span><b>${num(value)}</b>${sub ? `<p>${sub}</p>` : ''}</div>`;
+function kpi(label, value, sub, id) {
+  return `<div class="card kpi"><span>${label}</span><b${id ? ` id="${id}"` : ''}>${num(value)}</b>${sub ? `<p>${sub}</p>` : ''}</div>`;
 }
 
 function view(d) {
@@ -108,15 +141,17 @@ function view(d) {
     ${kpi('Saytga kirganlar (bugun)', d.visits.today, `7 kunda ${num(d.visits.week)}, jami ${num(d.visits.total)}`)}
     ${kpi('Faol foydalanuvchilar (bugun)', d.active.today, `7 kunda ${num(d.active.week)}`)}
     ${kpi('Yechilgan testlar', testsTotal, `Bugun <em>+${num(testsToday)}</em>, 7 kunda <em>+${num(testsWeek)}</em>`)}
+    ${kpi('Faol obunachilar', d.subs, d.limitOn ? 'Bepul cheklov yoqilgan: obunasizlarga haftasiga 1 test' : 'Bepul cheklov o‘chiq: hozir hamma testlar hammaga ochiq', 'kpisubs')}
     ${kpi('Obuna navbatida', d.waitlist, 'To‘lov ochilishini kutayotganlar')}
   </div>
 
   <section class="card">
     <h2>Ro‘yxatdan o‘tganlar</h2>
-    <p class="hint">Eng yangisi birinchi. Ism va @username Telegram’dan olinadi, farzand ismi va maktabni ota-ona o‘zi yozgan bo‘lsa chiqadi.</p>
+    <p class="hint">Eng yangisi birinchi. Ism va @username Telegram’dan olinadi, farzand ismi va maktabni ota-ona o‘zi yozgan bo‘lsa chiqadi. Kartangizga pul o‘tkazgan o‘quvchiga obunani «Obuna» ustunidagi tugma orqali yoqing.</p>
+    <div class="ubar"><input type="search" id="uq" placeholder="Ism yoki @username bo‘yicha qidirish" autocomplete="off" enterkeyhint="search"><label class="chip"><input type="checkbox" id="usubs"> Faqat obunachilar</label></div>
     <div class="tbl"><table id="ulist">
-      <tr><th>Kim</th><th>Qachon</th><th>Manba</th><th>Testlar</th><th>Farzandi</th></tr>
-      <tr><td colspan="5" class="muted">Yuklanmoqda…</td></tr>
+      <tr><th>Kim</th><th>Obuna</th><th>Qachon</th><th>Manba</th><th>Testlar</th><th>Farzandi</th></tr>
+      <tr><td colspan="6" class="muted">Yuklanmoqda…</td></tr>
     </table></div>
     <div class="more" id="umore" hidden><button class="btn line" id="umorebtn">Yana ko‘rsatish</button></div>
   </section>
@@ -165,33 +200,187 @@ const when = iso => {
   return `${g('day')}-${MONTHS[Number(g('month')) - 1] || ''} ${g('hour')}:${g('minute')}`;
 };
 
+const MONTHS_FULL = ['yanvar', 'fevral', 'mart', 'aprel', 'may', 'iyun', 'iyul', 'avgust', 'sentabr', 'oktabr', 'noyabr', 'dekabr'];
+const tkParts = iso => {
+  const p = new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Tashkent', year: 'numeric', day: 'numeric', month: 'numeric', hour: '2-digit', minute: '2-digit', hour12: false }).formatToParts(new Date(iso));
+  const g = t => (p.find(x => x.type === t) || {}).value || '';
+  return { y: g('year'), m: Number(g('month')), d: g('day'), hh: g('hour'), mm: g('minute') };
+};
+const thisYear = () => tkParts(new Date().toISOString()).y;
+// "26-yan" yoki boshqa yil bo'lsa "26-yan 2028"
+const shortDate = iso => { const t = tkParts(iso); return `${t.d}-${MONTHS[t.m - 1] || ''}${t.y !== thisYear() ? ' ' + t.y : ''}`; };
+// "26-yanvar 2027, 18:40"
+const longDate = iso => { const t = tkParts(iso); return `${t.d}-${MONTHS_FULL[t.m - 1] || ''} ${t.y}, ${t.hh}:${t.mm}`; };
+const subActive = u => !!(u && u.subUntil && new Date(u.subUntil) > new Date());
+const daysLeft = iso => Math.max(0, Math.ceil((new Date(iso) - Date.now()) / 86400000));
+
+function subCell(u) {
+  if (subActive(u)) return `<button class="sbtn on" data-sub="${u.id}">✓ ${esc(shortDate(u.subUntil))} gacha</button>`;
+  if (u.subUntil) return `<button class="sbtn old" data-sub="${u.id}">Tugagan · berish</button>`;
+  return `<button class="sbtn" data-sub="${u.id}">+ Obuna</button>`;
+}
+
 function userRow(u) {
   const uname = /^[A-Za-z0-9_]{3,32}$/.test(u.username) ? `<a href="https://t.me/${esc(u.username)}" target="_blank" rel="noopener">@${esc(u.username)}</a>` : (u.username ? '@' + esc(u.username) : '');
   const tests = u.tests ? `${num(u.tests)} ta, o‘rtacha ${u.avg}%` : '<span class="muted">yechmagan</span>';
   const child = [u.child, u.school].filter(Boolean).map(esc).join(', ') || '<span class="muted">–</span>';
-  return `<tr><td class="who"><b>${esc(u.name || 'Ismsiz')}${u.waitlist ? '<span class="tag">navbatda</span>' : ''}</b>${uname}</td>
-    <td>${when(u.since)}</td><td>${u.ref ? esc(u.ref) : '<span class="muted">havolasiz</span>'}</td><td>${tests}</td><td>${child}</td></tr>`;
+  return `<tr data-uid="${u.id}"><td class="who"><b>${esc(u.name || 'Ismsiz')}${u.waitlist ? '<span class="tag">navbatda</span>' : ''}</b>${uname}</td>
+    <td>${subCell(u)}</td><td>${when(u.since)}</td><td>${u.ref ? esc(u.ref) : '<span class="muted">havolasiz</span>'}</td><td>${tests}</td><td>${child}</td></tr>`;
 }
 
-let uOffset = 0;
+const USERS = new Map();
+let uOffset = 0, uSeq = 0;
+function listQuery() {
+  const q = (document.getElementById('uq') || {}).value || '';
+  const subs = !!(document.getElementById('usubs') || {}).checked;
+  return { q: q.trim(), subs };
+}
 async function loadUsers(more) {
   const tbl = document.getElementById('ulist'), box = document.getElementById('umore'), btn = document.getElementById('umorebtn');
   if (!tbl) return;
+  const seq = ++uSeq;
+  const f = listQuery();
   btn.disabled = true;
   try {
-    const { status, data } = await call(`/api/stat?royxat=1&offset=${more ? uOffset : 0}`);
+    const qs = `royxat=1&offset=${more ? uOffset : 0}${f.q ? '&q=' + encodeURIComponent(f.q) : ''}${f.subs ? '&obuna=1' : ''}`;
+    const { status, data } = await call(`/api/stat?${qs}`);
+    if (seq !== uSeq) return; // yangiroq qidiruv boshlangan
     if (status !== 200) throw new Error('http_' + status);
     if (!more) { while (tbl.rows.length > 1) tbl.deleteRow(1); }
     else if (tbl.rows[1] && tbl.rows[1].cells.length === 1) tbl.deleteRow(1);
-    if (!data.users.length && !more) tbl.insertAdjacentHTML('beforeend', '<tr><td colspan="5" class="muted">Hali hech kim ro‘yxatdan o‘tmagan</td></tr>');
+    data.users.forEach(u => USERS.set(u.id, u));
+    if (!data.users.length && !more) {
+      const empty = f.q ? 'Bu qidiruv bo‘yicha hech kim topilmadi' : f.subs ? 'Hozircha faol obunachi yo‘q' : 'Hali hech kim ro‘yxatdan o‘tmagan';
+      tbl.tBodies[0].insertAdjacentHTML('beforeend', `<tr><td colspan="6" class="muted">${empty}</td></tr>`);
+    }
     tbl.tBodies[0].insertAdjacentHTML('beforeend', data.users.map(userRow).join(''));
     uOffset = data.offset + data.users.length;
     box.hidden = uOffset >= data.total;
     btn.textContent = `Yana ko‘rsatish (${num(data.total - uOffset)} ta qoldi)`;
   } catch {
-    if (!more) tbl.rows[1].cells[0].textContent = 'Ro‘yxatni yuklab bo‘lmadi';
-  } finally { btn.disabled = false; }
+    if (!more && seq === uSeq && tbl.rows[1]) tbl.rows[1].cells[0].textContent = 'Ro‘yxatni yuklab bo‘lmadi';
+  } finally { if (seq === uSeq) btn.disabled = false; }
 }
+
+function bindUserTools() {
+  const q = document.getElementById('uq'), subs = document.getElementById('usubs'), tbl = document.getElementById('ulist');
+  let t = 0;
+  q.addEventListener('input', () => { clearTimeout(t); t = setTimeout(() => loadUsers(false), 350); });
+  q.addEventListener('keydown', e => { if (e.key === 'Enter') { clearTimeout(t); loadUsers(false); q.blur(); } });
+  subs.addEventListener('change', () => loadUsers(false));
+  tbl.addEventListener('click', e => {
+    const b = e.target.closest('[data-sub]');
+    if (b) openSub(Number(b.dataset.sub));
+  });
+}
+
+function toast(text) {
+  document.querySelectorAll('.toast').forEach(x => x.remove());
+  const el = document.createElement('div');
+  el.className = 'toast'; el.setAttribute('role', 'status'); el.textContent = text;
+  document.body.appendChild(el);
+  setTimeout(() => el.remove(), 3200);
+}
+
+/* ---------- obuna oynasi ---------- */
+const DAY_CHOICES = [7, 30, 60, 90];
+let D = null; // { id, days, log, busy, sure }
+
+function logLine(x) {
+  const tail = x.until && x.action !== 'bekor' ? ` → ${esc(shortDate(x.until))} gacha` : '';
+  const what = x.action === 'berildi' ? `${x.days} kunlik obuna berildi`
+    : x.action === 'uzaytirildi' ? `${x.days} kunga uzaytirildi`
+    : x.action === 'bekor' ? 'Obuna bekor qilindi'
+    : x.action === 'tolov' ? 'To‘lov orqali uzaydi' : esc(x.action);
+  return `<li><b>${what}${tail}</b><small>${when(x.at)}</small></li>`;
+}
+
+function subView() {
+  const u = USERS.get(D.id);
+  if (!u) return '';
+  const on = subActive(u);
+  const uname = /^[A-Za-z0-9_]{3,32}$/.test(u.username) ? `<a href="https://t.me/${esc(u.username)}" target="_blank" rel="noopener">@${esc(u.username)}</a>` : (u.username ? '@' + esc(u.username) : 'Telegram username yo‘q');
+  const child = [u.child, u.school].filter(Boolean).map(esc).join(', ');
+  const st = on
+    ? `<div class="st on">Obuna faol<small>${esc(longDate(u.subUntil))} gacha, ${daysLeft(u.subUntil)} kun qoldi</small></div>`
+    : u.subUntil ? `<div class="st">Obuna yo‘q<small>${esc(longDate(u.subUntil))} da tugagan</small></div>`
+    : `<div class="st">Obuna yo‘q<small>Hali obuna berilmagan</small></div>`;
+  const log = D.log === null ? '<p class="fine">Yuklanmoqda…</p>'
+    : D.log.length ? `<ul class="log">${D.log.map(logLine).join('')}</ul>` : '<p class="fine">Hali hech narsa qilinmagan</p>';
+  return `<button class="x" data-close aria-label="Yopish">×</button>
+    <h2 id="dlg-t">${esc(u.name || 'Ismsiz')}</h2>
+    <div class="sub">${uname}${child ? ' · ' + child : ''}</div>
+    ${st}
+    <span class="lbl">Muddat</span>
+    <div class="days">${DAY_CHOICES.map(d => `<button data-days="${d}" aria-pressed="${d === D.days}">${d} kun</button>`).join('')}</div>
+    <button class="btn sun full" data-grant ${D.busy ? 'disabled' : ''}>${on ? `Uzaytirish: +${D.days} kun` : `Obuna berish: ${D.days} kun`}</button>
+    <p class="fine">${on ? `Faol obuna ${esc(shortDate(u.subUntil))} dan keyin yana ${D.days} kunga uzayadi.` : `Obuna hozirdan boshlab ${D.days} kun amal qiladi.`}</p>
+    ${on ? `<button class="btn line danger full${D.sure ? ' sure' : ''}" data-revoke ${D.busy ? 'disabled' : ''}>${D.sure ? 'Ha, obunani hozir to‘xtatish' : 'Obunani bekor qilish'}</button>` : ''}
+    <h3>Obuna tarixi</h3>${log}`;
+}
+
+function drawSub() {
+  const box = document.getElementById('dlg');
+  if (box && D) box.innerHTML = subView();
+}
+
+async function openSub(id) {
+  if (!USERS.has(id)) return;
+  D = { id, days: 30, log: null, busy: false, sure: false };
+  let ov = document.getElementById('ov');
+  if (!ov) {
+    ov = document.createElement('div');
+    ov.id = 'ov'; ov.className = 'ov';
+    ov.innerHTML = '<div class="dlg" id="dlg" role="dialog" aria-modal="true" aria-labelledby="dlg-t"></div>';
+    document.body.appendChild(ov);
+    ov.addEventListener('click', onDlgClick);
+  }
+  ov.hidden = false;
+  document.body.style.overflow = 'hidden';
+  drawSub();
+  const { status, data } = await call(`/api/stat?tarix=${id}`);
+  if (!D || D.id !== id) return;
+  if (status === 200) { USERS.set(id, data.user); D.log = data.log; } else D.log = [];
+  drawSub();
+}
+
+function closeSub() {
+  D = null;
+  const ov = document.getElementById('ov');
+  if (ov) ov.hidden = true;
+  document.body.style.overflow = '';
+}
+
+let sureTimer = 0;
+async function onDlgClick(e) {
+  if (e.target.id === 'ov' || e.target.closest('[data-close]')) return closeSub();
+  if (!D || D.busy) return;
+  const dd = e.target.closest('[data-days]');
+  if (dd) { D.days = Number(dd.dataset.days); D.sure = false; return drawSub(); }
+  if (e.target.closest('[data-revoke]') && !D.sure) {
+    D.sure = true; drawSub();
+    clearTimeout(sureTimer); sureTimer = setTimeout(() => { if (D && D.sure && !D.busy) { D.sure = false; drawSub(); } }, 5000);
+    return;
+  }
+  const grant = e.target.closest('[data-grant]');
+  const revoke = e.target.closest('[data-revoke]');
+  if (!grant && !revoke) return;
+  const id = D.id, was = subActive(USERS.get(id));
+  D.busy = true; drawSub();
+  const { status, data } = await call('/api/stat', grant ? { action: 'obuna', userId: id, days: D.days } : { action: 'bekor', userId: id });
+  if (!D || D.id !== id) return;
+  D.busy = false; D.sure = false;
+  if (status !== 200) { drawSub(); return toast(status === 401 ? 'Qayta kiring: sessiya tugagan' : 'Saqlab bo‘lmadi. Qayta urinib ko‘ring.'); }
+  USERS.set(id, data.user); D.log = data.log;
+  drawSub();
+  const row = document.querySelector(`#ulist tr[data-uid="${id}"]`);
+  if (row) row.outerHTML = userRow(data.user);
+  const now = subActive(data.user), k = document.getElementById('kpisubs');
+  if (k && now !== was) k.textContent = num(Number(k.textContent.replace(/\D/g, '')) + (now ? 1 : -1));
+  toast(grant ? `Obuna ${shortDate(data.user.subUntil)} gacha yoqildi` : 'Obuna to‘xtatildi');
+}
+
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && D) closeSub(); });
 
 function bindMaker() {
   const inp = document.getElementById('mkname'), out = document.getElementById('mklink'), btn = document.getElementById('mkcopy');
@@ -246,6 +435,7 @@ async function load() {
     app.innerHTML = view(data);
     bindMaker();
     document.getElementById('umorebtn').addEventListener('click', () => loadUsers(true));
+    bindUserTools();
     loadUsers(false);
     refreshBtn.hidden = false;
     upd.textContent = 'Yangilandi: ' + new Date(data.at).toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit', timeZone: 'Asia/Tashkent' }) + ' (Toshkent vaqti)';

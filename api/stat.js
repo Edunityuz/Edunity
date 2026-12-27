@@ -1,8 +1,13 @@
 // GET  /api/stat?royxat=1&offset=0 -> ro'yxatdan o'tganlar ro'yxati, eng yangisi birinchi (faqat admin)
+//      qo'shimcha: &q=ism yoki @username (qidirish), &obuna=1 (faqat obunasi faollar)
+// GET  /api/stat?tarix=ID -> bitta foydalanuvchining obuna tarixi (faqat admin)
 // GET  /api/stat      -> maxfiy statistika (faqat ADMIN_TELEGRAM_IDS dagi Telegram akkauntlar uchun)
 // POST /api/stat {r}  -> brauzerning kunlik tashrifi (r = reklama havolasi belgisi yoki bo'sh)
+// POST /api/stat {action:"obuna", userId, days}  -> qo'lda obuna berish yoki uzaytirish (faqat admin)
+// POST /api/stat {action:"bekor", userId}        -> obunani hozirdan to'xtatish (faqat admin)
 // Tashriflar faqat son sifatida saqlanadi: IP, ism yoki boshqa shaxsiy ma'lumot yozilmaydi.
 const L = require('./_lib');
+const P = require('./_pay');
 
 const TZ = 'Asia/Tashkent';
 const TESTS = { prezident: 'Prezident maktabi', xorazmiy: 'Al-Xorazmiy maktabi', ixtisos: 'Ixtisoslashgan maktab' };
@@ -18,10 +23,9 @@ async function userKey(u) {
   return r.rows[0] || null;
 }
 
-async function visit(req, res) {
+async function visit(req, res, b) {
   if (!L.sameOrigin(req)) return L.json(res, 403, { error: 'origin' });
   if (!L.dbConfigured()) return L.json(res, 200, { ok: false });
-  const b = await L.readBody(req);
   let src = L.cleanRef(b.r) || '';
   if (src) {
     // begona belgilar bilan jadvalni to'ldirib yubormaslik uchun: kuniga ko'pi bilan 200 xil manba
@@ -39,7 +43,7 @@ async function visit(req, res) {
 async function stats() {
   const today = `(now() at time zone '${TZ}')::date`;
   const d = col => `(${col} at time zone '${TZ}')::date`;
-  const [users, active, tests, wait, days, sources, visits] = await Promise.all([
+  const [users, active, tests, wait, days, sources, visits, subs] = await Promise.all([
     L.q(`select count(*)::int as total,
                 count(*) filter (where ${d('created_at')} = ${today})::int as today,
                 count(*) filter (where ${d('created_at')} > ${today} - 7)::int as week
@@ -79,7 +83,8 @@ async function stats() {
                 coalesce(sum(n), 0)::int as total,
                 coalesce(sum(n) filter (where source = ''), 0)::int as direct,
                 to_char(min(day), 'YYYY-MM-DD') as since
-           from edunity.visits`)
+           from edunity.visits`),
+    L.q(`select count(*) filter (where paid_until > now())::int as active from edunity.subscriptions`)
   ]);
   const direct = await L.q(`select count(*)::int as n from edunity.users where ref is null`);
   return {
@@ -87,6 +92,8 @@ async function stats() {
     users: users.rows[0],
     active: active.rows[0],
     waitlist: wait.rows[0].n,
+    subs: subs.rows[0].active,
+    limitOn: P.limitOn(),
     visits: visits.rows[0],
     tests: tests.rows.map(t => ({ id: t.test_id, name: TESTS[t.test_id] || t.test_id, total: t.total, today: t.today, week: t.week, people: t.people, avg: t.avg })),
     days: days.rows,
@@ -98,49 +105,102 @@ async function stats() {
 const LIST_PAGE = 50;
 const SCHOOL_NAMES = { prezident: 'Prezident', xorazmiy: 'Al-Xorazmiy', ixtisos: 'Ixtisoslashgan' };
 
-async function userList(offset) {
+const likeArg = v => '%' + v.replace(/[\\%_]/g, c => '\\' + c) + '%';
+
+async function userList(offset, query, onlySubs) {
+  const where = [], args = [];
+  const qs = String(query || '').trim().replace(/^@/, '').slice(0, 60);
+  if (qs) {
+    args.push(likeArg(qs));
+    where.push(`(u.name ilike $${args.length} or u.username ilike $${args.length} or u.child_name ilike $${args.length})`);
+  }
+  if (onlySubs) where.push(`s.paid_until > now()`);
+  const w = where.length ? 'where ' + where.join(' and ') : '';
+  const from = `from edunity.users u left join edunity.subscriptions s on s.user_id = u.id ${w}`;
   const [rows, total] = await Promise.all([
-    L.q(`select u.id, u.name, u.username, u.child_name, u.target_school, u.ref, u.created_at, u.last_login,
-                count(r.id)::int as tests, round(avg(r.percent))::int as avg, max(r.percent)::int as best,
-                max(r.created_at) as last_test,
-                exists (select 1 from edunity.subscription_requests s where s.user_id = u.id) as waitlist
-           from edunity.users u left join edunity.results r on r.user_id = u.id
-          group by u.id order by u.created_at desc, u.id desc limit $1 offset $2`, [LIST_PAGE, offset]),
-    L.q(`select count(*)::int as n from edunity.users`)
+    L.q(`select ${USER_COLS} ${from}
+          order by ${onlySubs ? 's.paid_until asc,' : ''} u.created_at desc, u.id desc
+          limit $${args.length + 1} offset $${args.length + 2}`, [...args, LIST_PAGE, offset]),
+    L.q(`select count(*)::int as n ${from}`, args)
   ]);
   return {
     total: total.rows[0].n,
     offset,
     pageSize: LIST_PAGE,
-    users: rows.rows.map(u => ({
-      name: u.name || '', username: u.username || '', child: u.child_name || '',
-      school: SCHOOL_NAMES[u.target_school] || '', ref: u.ref || '',
-      since: u.created_at, lastLogin: u.last_login, tests: u.tests, avg: u.avg, best: u.best,
-      lastTest: u.last_test, waitlist: u.waitlist
-    }))
+    users: rows.rows.map(userOut)
   };
 }
 
+const USER_COLS = `u.id, u.name, u.username, u.child_name, u.target_school, u.ref, u.created_at, u.last_login, s.paid_until,
+  (select count(*) from edunity.results r where r.user_id = u.id)::int as tests,
+  (select round(avg(r.percent))::int from edunity.results r where r.user_id = u.id) as avg,
+  exists (select 1 from edunity.subscription_requests q where q.user_id = u.id) as waitlist`;
+
+function userOut(u) {
+  return {
+    id: Number(u.id), name: u.name || '', username: u.username || '', child: u.child_name || '',
+    school: SCHOOL_NAMES[u.target_school] || '', ref: u.ref || '',
+    since: u.created_at, lastLogin: u.last_login, tests: u.tests, avg: u.avg,
+    waitlist: u.waitlist, subUntil: u.paid_until || null
+  };
+}
+
+async function oneUser(id) {
+  const r = await L.q(`select ${USER_COLS} from edunity.users u left join edunity.subscriptions s on s.user_id = u.id where u.id = $1`, [id]);
+  return r.rows[0] ? userOut(r.rows[0]) : null;
+}
+
+const userId = v => (/^\d{1,18}$/.test(String(v ?? '')) ? String(v) : null);
+
+// Kirgan odam adminmi: Telegram raqami ADMIN_TELEGRAM_IDS ro'yxatida bo'lishi kerak
+async function admin(req) {
+  const u = await L.currentUser(req);
+  if (!u) return { status: 401 };
+  const key = await userKey(u);
+  const ids = adminIds();
+  if (key && key.provider === 'telegram' && ids.includes(String(key.provider_id))) return { ok: true, tg: String(key.provider_id) };
+  // Sozlash bosqichi: ro'yxat hali bo'sh bo'lsa, kirgan odamga o'z Telegram raqamini ko'rsatamiz
+  return { status: 404, yourId: !ids.length && key && key.provider === 'telegram' ? String(key.provider_id) : null };
+}
+
+async function adminAction(req, res, b) {
+  if (!L.sameOrigin(req)) return L.json(res, 403, { error: 'origin' });
+  if (!L.dbConfigured()) return L.json(res, 404, { error: 'not_found' });
+  const a = await admin(req);
+  if (!a.ok) return L.json(res, a.status, { error: a.status === 401 ? 'login' : 'not_found' });
+  const id = userId(b.userId);
+  if (!id || !(await oneUser(id))) return L.json(res, 404, { error: 'user' });
+  if (b.action === 'obuna') await P.grant(id, b.days, a.tg);
+  else await P.revoke(id, a.tg);
+  return L.json(res, 200, { ok: true, user: await oneUser(id), log: await P.subLog(id) });
+}
+
 module.exports = L.handler(async (req, res) => {
-  if (req.method === 'POST') return visit(req, res);
+  if (req.method === 'POST') {
+    const b = await L.readBody(req);
+    if (b && (b.action === 'obuna' || b.action === 'bekor')) return adminAction(req, res, b);
+    return visit(req, res, b || {});
+  }
   if (req.method !== 'GET') return L.json(res, 405, { error: 'method' });
   res.setHeader('X-Robots-Tag', 'noindex');
   if (!L.dbConfigured()) return L.json(res, 404, { error: 'not_found' });
-  const u = await L.currentUser(req);
-  if (!u) return L.json(res, 401, { error: 'login' });
-  const key = await userKey(u);
-  const ids = adminIds();
-  const isAdmin = key && key.provider === 'telegram' && ids.includes(String(key.provider_id));
-  if (!isAdmin) {
-    // Sozlash bosqichi: ro'yxat hali bo'sh bo'lsa, kirgan odamga o'z Telegram raqamini ko'rsatamiz
+  const a = await admin(req);
+  if (!a.ok) {
+    if (a.status === 401) return L.json(res, 401, { error: 'login' });
     const body = { error: 'not_found' };
-    if (!ids.length && key && key.provider === 'telegram') body.yourId = String(key.provider_id);
+    if (a.yourId) body.yourId = a.yourId;
     return L.json(res, 404, body);
   }
   const sp = new URL(req.url, 'http://x').searchParams;
+  if (sp.has('tarix')) {
+    const id = userId(sp.get('tarix'));
+    const u = id && await oneUser(id);
+    if (!u) return L.json(res, 404, { error: 'user' });
+    return L.json(res, 200, { user: u, log: await P.subLog(id) });
+  }
   if (sp.has('royxat')) {
     const offset = Math.min(1e6, Math.max(0, Math.floor(Number(sp.get('offset')) || 0)));
-    return L.json(res, 200, await userList(offset));
+    return L.json(res, 200, await userList(offset, sp.get('q'), sp.get('obuna') === '1'));
   }
   return L.json(res, 200, await stats());
 });

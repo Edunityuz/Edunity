@@ -9,7 +9,7 @@ const SCHOOLS = ['', 'prezident', 'xorazmiy', 'ixtisos'];
 module.exports = L.handler(async (req, res) => {
   const providers = L.providers();
   if (req.method === 'GET') {
-    if (!L.dbConfigured()) return L.json(res, 200, { user: null, providers, ready: false });
+    if (!L.dbConfigured()) return L.json(res, 200, { user: null, providers, ready: false, limit: false });
     const u = await L.currentUser(req);
     let sub = false, subscription = null, access = null;
     if (u) {
@@ -17,7 +17,7 @@ module.exports = L.handler(async (req, res) => {
       subscription = await P.subscription(u.id);
       access = await P.access(u.id, subscription);
     }
-    return L.json(res, 200, { user: L.publicUser(u), waitlist: sub, providers, ready: true, pay: P.enabled(), price: P.price(), subscription, access });
+    return L.json(res, 200, { user: L.publicUser(u), waitlist: sub, providers, ready: true, pay: P.enabled(), price: P.price(), limit: P.limitOn(), subscription, access });
   }
   if (req.method !== 'POST') return L.json(res, 405, { error: 'method' });
   if (!L.sameOrigin(req)) return L.json(res, 403, { error: 'origin' });

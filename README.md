@@ -21,7 +21,11 @@ Edunity — ingliz tili test platformasi: Prezident maktabi, Al-Xorazmiy maktabi
 
 ## To'lov (Click va Uzum)
 - Kalitlar kiritilmaguncha to'lov tugmalari chiqmaydi, sayt avvalgidek ishlaydi.
-- Jadvallar: `payments` (har bir to'lov), `subscriptions` (obuna qachongacha to'langan). 1 to'lov = 1 oy.
+- Jadvallar: `payments` (har bir to'lov), `subscriptions` (obuna qachongacha), `subscription_log` (obuna tarixi). 1 to'lov = 1 oy.
+
+## Qo'lda obuna (/stat)
+- /stat sahifasidagi ro'yxatda har bir o'quvchi yonida "Obuna" tugmasi: 7/30/60/90 kunga berish, uzaytirish yoki bekor qilish.
+- Faqat `ADMIN_TELEGRAM_IDS` dagi akkauntlar qila oladi. Har bir amal kim va qachon qilgani bilan `subscription_log` ga yoziladi.
 - Vercel -> Settings -> Environment Variables:
   - Click: `CLICK_SERVICE_ID`, `CLICK_MERCHANT_ID`, `CLICK_SECRET_KEY` (ixtiyoriy: `CLICK_MERCHANT_USER_ID`).
     Click kabinetida Prepare URL va Complete URL: `https://edunity.uz/api/pay/click`.
@@ -31,11 +35,11 @@ Edunity — ingliz tili test platformasi: Prezident maktabi, Al-Xorazmiy maktabi
 - Uzum so'rov maydonlari rasmiy hujjat bilan solishtirilib, sinov muhitida tekshirilishi kerak.
 - Telegram Mini App ichida to'lov tugmalari ko'rsatilmaydi (Telegram qoidasi: raqamli xizmat uchun faqat Stars).
 
-## Bepul cheklov (17-yanvardan keyin)
+## Bepul cheklov (kalit bilan yoqiladi)
 - Obunasizlar har maktabdan haftasiga 1 ta test yechadi (hafta dushanba 00:00, Toshkent vaqti). Obunachilarda cheklov yo'q.
 - Obunasizlar "Mening natijalarim"da oxirgi 3 ta urinishni ko'radi, lug'atdagi "Qiyinroq so'zlar" obunachilarga ochiq.
-- Cheklov ikki shart bajarilganda o'zi yoqiladi: 2027-01-18 00:00 (Toshkent) o'tgan va Click yoki Uzum kaliti kiritilgan.
-  To'lov ishlamasa, hech kim to'silmaydi. Sinash uchun sanani `LIMIT_FROM` o'zgaruvchisi bilan o'zgartirish mumkin.
+- Cheklov faqat Vercel'da `FREE_LIMIT = on` qo'yilganda yoqiladi (keyin Redeploy). Kalit yo'q bo'lsa sayt to'liq bepul.
+  Kalit yoqilib, Click/Uzum hali ulanmagan bo'lsa, saytda obuna uchun @Edunity_admin ga yozish tugmasi chiqadi.
 - Test boshlanishi `test_starts` jadvaliga yoziladi (`/api/test-start`).
 
 Avvalgi landing sahifa va quiz MVP git tarixida saqlangan (`main` dagi `961d204` va `demo` tarmog'i).

@@ -62,18 +62,22 @@ async function markPaid(id, extra) {
        update edunity.subscriptions sub
           set paid_until = greatest(sub.paid_until, now()) + make_interval(months => p.months), updated_at = now()
          from p where sub.user_id = p.user_id
-        returning sub.paid_until
+        returning sub.user_id, sub.paid_until
      ),
      i as (
        insert into edunity.subscriptions (user_id, paid_until)
        select user_id, now() + make_interval(months => months) from p
         where not exists (select 1 from s)
        on conflict (user_id) do nothing
-       returning paid_until
+       returning user_id, paid_until
      )
-     select paid_until from s union all select paid_until from i`,
+     select user_id, paid_until from s union all select user_id, paid_until from i`,
     [String(id), extra && extra.transId ? String(extra.transId) : null, extra && extra.info ? JSON.stringify(extra.info) : null]);
-  return r.rows[0] ? r.rows[0].paid_until : null;
+  if (!r.rows[0]) return null;
+  // obuna tarixida ko'rinishi uchun (qo'lda berilganlar bilan bir joyda)
+  await L.q(`insert into edunity.subscription_log (user_id, action, paid_until) values ($1, 'tolov', $2)`,
+    [r.rows[0].user_id, r.rows[0].paid_until]).catch(e => console.error('[edunity pay] log', e.message));
+  return r.rows[0].paid_until;
 }
 
 async function setStatus(id, status, extra) {
@@ -169,13 +173,12 @@ function clickUrl(pay, origin) {
 }
 
 /* ---------- bepul cheklov ---------- */
-// Bepul davr tugagach (17-yanvar oxiri, Toshkent vaqti) obunasizlar har maktabdan haftasiga 1 ta test yechadi.
-// Cheklov faqat to'lov haqiqatan ishlayotganda (Click yoki Uzum kaliti kiritilgan) yoqiladi: to'lab bo'lmasa, hech kim to'silmaydi.
+// Obunasizlar har maktabdan haftasiga 1 ta test yechadi. Cheklov bitta kalit bilan yoqiladi:
+// Vercel -> Settings -> Environment Variables -> FREE_LIMIT = on. Kalit bo'lmasa (yoki boshqa qiymat) sayt to'liq bepul.
+// Obunachilarda (to'lagan yoki /stat sahifasidan qo'lda obuna berilgan) cheklov yo'q.
 // Hafta dushanba 00:00 dan (Toshkent vaqti) boshlanadi.
-const LIMIT_FROM = Date.parse(process.env.LIMIT_FROM || '2027-01-18T00:00:00+05:00');
 const FREE_PER_WEEK = 1;
-const limitOn = () => Date.now() >= LIMIT_FROM && anyMethod();
-const anyMethod = () => { const e = enabled(); return e.click || e.uzum; };
+const limitOn = () => /^(1|on|yes|true|ha)$/i.test(String(process.env.FREE_LIMIT || '').trim());
 const WEEK_START = `(date_trunc('week', now() at time zone 'Asia/Tashkent') at time zone 'Asia/Tashkent')`;
 
 // Kirgan foydalanuvchi uchun: cheklov bormi, shu hafta qaysi testdan nechta yechilgan, hafta qachon yangilanadi
@@ -208,8 +211,45 @@ async function startTest(userId, testId) {
   return { ok: false, resetAt: a.resetAt };
 }
 
+/* ---------- qo'lda obuna (admin, /stat sahifasi) ---------- */
+// Karta orqali to'lagan o'quvchiga obunani qo'lda yoqish, uzaytirish yoki bekor qilish. Har bir amal subscription_log ga yoziladi.
+const MAX_GRANT_DAYS = 400;
+
+async function grant(userId, days, adminTg) {
+  const d = Math.round(Number(days));
+  if (!Number.isFinite(d) || d < 1 || d > MAX_GRANT_DAYS) throw L.httpError(400, 'days');
+  const before = await subscription(userId);
+  const r = await L.q(
+    `insert into edunity.subscriptions (user_id, paid_until) values ($1, now() + make_interval(days => $2))
+     on conflict (user_id) do update
+       set paid_until = greatest(edunity.subscriptions.paid_until, now()) + make_interval(days => $2), updated_at = now()
+     returning paid_until`, [userId, d]);
+  const until = r.rows[0].paid_until;
+  await L.q(`insert into edunity.subscription_log (user_id, action, days, paid_until, admin_tg) values ($1, $2, $3, $4, $5)`,
+    [userId, before.active ? 'uzaytirildi' : 'berildi', d, until, adminTg || null]);
+  return until;
+}
+
+async function revoke(userId, adminTg) {
+  const r = await L.q(
+    `update edunity.subscriptions set paid_until = now(), updated_at = now()
+      where user_id = $1 and paid_until > now() returning paid_until`, [userId]);
+  if (r.rowCount) {
+    await L.q(`insert into edunity.subscription_log (user_id, action, days, paid_until, admin_tg) values ($1, 'bekor', null, $2, $3)`,
+      [userId, r.rows[0].paid_until, adminTg || null]);
+  }
+  return !!r.rowCount;
+}
+
+async function subLog(userId, limit = 20) {
+  const r = await L.q(
+    `select action, days, paid_until, created_at from edunity.subscription_log
+      where user_id = $1 order by created_at desc, id desc limit $2`, [userId, limit]);
+  return r.rows.map(x => ({ action: x.action, days: x.days, until: x.paid_until, at: x.created_at }));
+}
+
 module.exports = {
-  access, startTest, limitOn, FREE_PER_WEEK,
+  access, startTest, limitOn, FREE_PER_WEEK, grant, revoke, subLog, MAX_GRANT_DAYS,
   price, clickConf, uzumConf, enabled, createPayment, getPayment, markPaid, setStatus, subscription,
   uzumRegister, uzumSync, clickUrl
 };

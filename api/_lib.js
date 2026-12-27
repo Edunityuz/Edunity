@@ -110,6 +110,17 @@ create table if not exists edunity.test_starts (
   started_at timestamptz not null default now()
 );
 create index if not exists test_starts_user_idx on edunity.test_starts(user_id, test_id, started_at desc);
+create table if not exists edunity.subscription_log (
+  id bigserial primary key,
+  user_id bigint not null references edunity.users(id) on delete cascade,
+  action text not null,
+  days int,
+  paid_until timestamptz,
+  admin_tg text,
+  created_at timestamptz not null default now()
+);
+create index if not exists subscription_log_user_idx on edunity.subscription_log(user_id, created_at desc);
+alter table edunity.subscription_log enable row level security;
 alter table edunity.test_starts enable row level security;
 alter table edunity.payments enable row level security;
 alter table edunity.subscriptions enable row level security;
@@ -121,15 +132,18 @@ alter table edunity.visits enable row level security;
 `;
 
 // Jadval tuzilishi versiyasi. SCHEMA o'zgarsa, shu raqamni oshiring: yangi versiyada buyruqlar bir marta qayta ishlaydi.
-const SCHEMA_VERSION = 'edunity-schema-3';
+const SCHEMA_VERSION = 'edunity-schema-4';
+
+const schemaNum = v => { const m = /^edunity-schema-(\d+)$/.exec(String(v || '')); return m ? Number(m[1]) : 0; };
 
 // Har yangi server nusxasi avval bitta yengil o'qish bilan versiyani tekshiradi.
+// Bazadagi versiya shu koddagidan yangi bo'lsa ham buyruqlar yuborilmaydi: jadvallar faqat qo'shiladi, yangi versiya eskisini o'z ichiga oladi.
 // Jadvallar tayyor bo'lsa, ALTER TABLE kabi buyruqlar yuborilmaydi: ular jadvallarni qisqa vaqt qulflaydi va
 // reklama paytida ko'p nusxa bir vaqtda ochilganda boshqa so'rovlarni navbatda ushlab qolishi mumkin.
 async function ensureSchema(p) {
   const r = await p.query(
     `select obj_description(oid, 'pg_namespace') as v from pg_namespace where nspname = 'edunity'`);
-  if (r.rows[0] && r.rows[0].v === SCHEMA_VERSION) return;
+  if (r.rows[0] && schemaNum(r.rows[0].v) >= schemaNum(SCHEMA_VERSION)) return;
   await p.query(SCHEMA);
   // Belgi qo'yilmasa ham sayt ishlayveradi, faqat keyingi nusxalar buyruqlarni qayta yuboradi
   await p.query(`comment on schema edunity is '${SCHEMA_VERSION}'`).catch(e => console.error('[edunity api] schema belgisi', e.message));
