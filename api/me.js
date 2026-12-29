@@ -9,6 +9,10 @@ const SCHOOLS = ['', 'prezident', 'xorazmiy', 'ixtisos'];
 module.exports = L.handler(async (req, res) => {
   const providers = L.providers();
   if (req.method === 'GET') {
+    if (L.guestMode(req)) {
+      return L.json(res, 200, { user: null, guest: true, waitlist: false, providers: { telegram: false, google: false, telegramApp: false },
+        ready: true, pay: { click: false, uzum: false }, price: P.price(), limit: false, subscription: null, access: null });
+    }
     if (!L.dbConfigured()) return L.json(res, 200, { user: null, providers, ready: false, limit: false });
     const u = await L.currentUser(req);
     let sub = false, subscription = null, access = null;

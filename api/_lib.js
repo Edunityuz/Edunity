@@ -306,6 +306,15 @@ function publicUser(u) {
   };
 }
 
+// Vaqtinchalik "mehmon" rejimi: edunity.uz ochilmay turganda sayt *.vercel.app manzilida kirishsiz ishlaydi
+// (testlar ochiq, natijalar saqlanmaydi). edunity.uz va localhost'da hech narsa o'zgarmaydi.
+// O'chirish: Vercel -> Settings -> Environment Variables -> GUEST_MODE=off
+function guestMode(req) {
+  if (String(process.env.GUEST_MODE || '').toLowerCase() === 'off') return false;
+  const host = String(req.headers['x-forwarded-host'] || req.headers.host || '').split(',')[0].trim().toLowerCase();
+  return /^[a-z0-9-]+\.vercel\.app$/.test(host);
+}
+
 function providers() {
   return {
     telegram: !!(process.env.TELEGRAM_CLIENT_ID && process.env.TELEGRAM_CLIENT_SECRET),
@@ -329,6 +338,6 @@ function handler(fn) {
 
 module.exports = {
   q, db, httpError, sha256, randomToken, parseCookies, cookie, addCookie, siteOrigin, json, redirect,
-  readBody, sameOrigin, cleanRef, refFrom, currentUser, startSession, endSession, upsertUser, publicUser, providers, handler,
+  readBody, sameOrigin, cleanRef, refFrom, currentUser, guestMode, startSession, endSession, upsertUser, publicUser, providers, handler,
   dbConfigured: () => !!dbUrl(), _resetForTests: () => { pool = null; ready = null; }
 };

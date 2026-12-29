@@ -4337,7 +4337,7 @@ function resultView() {
 
 /* ---------- hisob: kirish, natijalar, obuna ---------- */
 // A.ready = server (/api) ishlayapti; A.loaded = /api/me javobi keldi
-const A = { loaded: false, ready: false, user: null, providers: { telegram: false, google: false }, waitlist: false, results: null, resErr: false, pay: { click: false, uzum: false }, sub: null, access: null, resTrimmed: 0, limitOn: false };
+const A = { loaded: false, ready: false, guest: false, user: null, providers: { telegram: false, google: false }, waitlist: false, results: null, resErr: false, pay: { click: false, uzum: false }, sub: null, access: null, resTrimmed: 0, limitOn: false };
 const PENDING = 'ed_pending_results';
 // Sayt @Edunity_bot ichida (Telegram Mini App) ochilganmi? Telegram foydalanuvchi ma'lumotini manzilning # qismida beradi.
 const TG = (() => {
@@ -4377,6 +4377,7 @@ const pendingGet = () => { try { const a = JSON.parse(localStorage.getItem(PENDI
 const pendingSet = a => { try { a.length ? localStorage.setItem(PENDING, JSON.stringify(a.slice(-10))) : localStorage.removeItem(PENDING); } catch {} };
 
 function accBar() {
+  if (A.guest) return '';
   if (A.user) {
     const av = A.user.photo ? `<img src="${esc(A.user.photo)}" alt="" referrerpolicy="no-referrer">` : esc(initial(A.user));
     return `<button class="btn ghost sm" data-act="results" aria-label="Mening natijalarim">📊<span class="lbl">Mening natijalarim</span></button>
@@ -4385,10 +4386,12 @@ function accBar() {
   return `<button class="btn ghost sm" data-act="login">Kirish</button><button class="btn sun sm reg" data-act="register">Ro‘yxatdan o‘tish</button>`;
 }
 function signupLine() {
+  if (A.guest) return `<p class="signup">Hozircha kirishsiz ishlaydi: testni darhol boshlashingiz mumkin. Natijalar saqlanmaydi.</p>`;
   if (A.user) return `<p class="signup">Salom, ${esc(firstName(A.user))}! Natijalaringiz saqlanib boradi. <button data-act="results">Mening natijalarim →</button></p>`;
   return `<p class="signup">Test yechish uchun Telegram orqali kiring. Bu bepul, natijalaringiz saqlanib boradi. <button data-act="register">Ro‘yxatdan o‘tish</button></p>`;
 }
 function priceSide() {
+  if (A.guest) return offerBadge();
   if (subActive()) return `<span class="done-pill">✓ Obuna faol</span>`;
   if (A.waitlist) return `<span class="done-pill">✓ Siz navbatdasiz</span>${offerBadge()}`;
   return `<button class="btn c" style="--c:#7b3ff2" data-act="sub">Obuna bo‘lish</button>${offerBadge()}`;
@@ -4481,7 +4484,8 @@ function subSheet(justJoined) {
     <div class="sumbox"><b>59 000 so‘m</b><small>oyiga</small></div>
     <ul class="ben"><li>Uchala maktab bo‘limi</li><li>Cheksiz testlar</li><li>Har bir savol tahlili</li><li>Natijalar tarixi</li></ul>`;
   let tail;
-  if (subActive()) tail = `<p class="soon free">✓ Obunangiz faol: ${esc(untilText(A.sub.until))}gacha</p>${canPay() ? payButtons(true) : ''}`;
+  if (A.guest) tail = `${isFree() ? '<p class="soon free">🎁 17-yanvargacha bepul</p>' : ''}<p class="fine">Hozircha barcha testlar ochiq va bepul.</p>`;
+  else if (subActive()) tail = `<p class="soon free">✓ Obunangiz faol: ${esc(untilText(A.sub.until))}gacha</p>${canPay() ? payButtons(true) : ''}`;
   else if (canPay()) tail = payButtons(false);
   else if (canManual()) tail = manualBlock();
   else if (A.waitlist) tail = `<p class="soon">${justJoined ? '✓ Navbatga yozildingiz!' : '✓ Siz navbatdasiz'}</p><p class="fine">To‘lov ochilganda shu yerda «To‘lash» tugmasi chiqadi. Hozircha barcha testlar ochiq.</p>`;
@@ -4508,6 +4512,7 @@ function resultRecord() {
 }
 function saveBox() {
   if (S.screen !== 'result' || !A.loaded || !A.ready) return '';
+  if (A.guest) return `<div class="save">Hozircha natijalar saqlanmaydi.</div>`;
   const st = S.save;
   if (st === 'saved') return `<div class="save ok">✓ Natija «Mening natijalarim» sahifasiga saqlandi <button class="btn line" data-act="results">Ko‘rish</button></div>`;
   if (st === 'saving') return `<div class="save">⏳ Natija saqlanmoqda…</div>`;
@@ -4519,6 +4524,7 @@ async function saveResult() {
   if (S.screen !== 'result' || S.saved) return;
   if (!S.rec) S.rec = resultRecord();
   if (!A.loaded) return; // /api/me javobidan keyin qayta chaqiriladi
+  if (A.guest) return refreshAcc();
   if (!A.user) { if (A.ready && !S.pendingStored) { pendingSet(pendingGet().concat([S.rec])); S.pendingStored = true; } return refreshAcc(); }
   S.save = 'saving'; refreshAcc();
   try {
@@ -4539,6 +4545,7 @@ async function flushPending() {
 
 /* mening natijalarim */
 async function openResults() {
+  if (A.guest) { S = { screen: 'home' }; render(); return; }
   S = { screen: 'results' }; render(); window.scrollTo(0, 0);
   if (!A.user) return;
   if (!A.results) {
@@ -4664,7 +4671,7 @@ async function loadMe() {
   if (back || paid) history.replaceState(null, '', location.pathname + location.hash);
   try {
     const d = await api('/api/me');
-    A.ready = !!d.ready; A.user = d.user || null; A.providers = d.providers || A.providers; A.waitlist = !!d.waitlist;
+    A.ready = !!d.ready; A.guest = !!d.guest; A.user = d.user || null; A.providers = d.providers || A.providers; A.waitlist = !!d.waitlist;
     A.pay = d.pay || A.pay; A.sub = d.subscription || null; A.access = d.access || null; A.limitOn = !!d.limit;
   } catch { A.ready = false; }
   A.loaded = true;
