@@ -431,9 +431,9 @@ footer p{margin:0;color:var(--mute);font-size:14px;max-width:40em}
      yakunlanganda javoblarni server tekshiradi. "count" va "minutes" ni o'zgartirsangiz, tests.json dagisini ham o'zgartiring. -->
 <script>
 const TESTS = [
-  { id: "prezident", name: "Prezident maktabi", short: "P", color: "#1d5bd8", about: "Xuddi imtihondagi tartibda: e’lonlar, ta’riflar, muloqot, grammatika, bo‘sh joy va o‘qish matnlari. 1000+ savoldan har safar 40 tasi.", count: 40, minutes: 40 },
-  { id: "xorazmiy", name: "Al-Xorazmiy maktabi", short: "X", color: "#0c8f8f", about: "Avval 8 ta savol: ta’riflar, grammatika, lug‘at va muloqot. Keyin 7 ta o‘qish savoli. 1000+ savoldan har safar 15 tasi.", count: 15, minutes: 35 },
-  { id: "ixtisos", name: "Ixtisoslashgan maktablar", short: "I", color: "#e8573b", about: "Avval 10 ta savol: ta’riflar, muloqot va grammatika. Keyin bitta o‘qish matni va unga 5 ta savol. 1000+ savoldan har safar 15 tasi.", count: 15, minutes: 35 }
+  { id: "prezident", name: "Prezident maktabi", short: "P", color: "#1d5bd8", about: "Xuddi imtihondagi tartibda: e’lonlar, ta’riflar, muloqot, grammatika, bo‘sh joy va o‘qish matnlari. 1200+ savoldan har safar 40 tasi.", count: 40, minutes: 40 },
+  { id: "xorazmiy", name: "Al-Xorazmiy maktabi", short: "X", color: "#0c8f8f", about: "Avval 8 ta savol: ta’riflar, grammatika, lug‘at va muloqot. Keyin 7 ta o‘qish savoli. 1200+ savoldan har safar 15 tasi.", count: 15, minutes: 35 },
+  { id: "ixtisos", name: "Ixtisoslashgan maktablar", short: "I", color: "#e8573b", about: "Avval 10 ta savol: ta’riflar, muloqot va grammatika. Keyin bitta o‘qish matni va unga 5 ta savol. 1200+ savoldan har safar 15 tasi.", count: 15, minutes: 35 }
 ];
 </script>
 
@@ -544,7 +544,7 @@ function faqItems() {
   const tg = `<a href="https://t.me/${ADMIN_TG}" target="_blank" rel="noopener">@${ADMIN_TG}</a>`;
   return [
     ['Edunity nima va qaysi maktablarga tayyorlaydi?',
-      '<p>Edunity 4-sinf o‘quvchilarini 5-sinfga kirish imtihonining ingliz tili qismiga tayyorlaydigan onlayn platforma. Uchta bo‘lim bor: Prezident maktabi, Al-Xorazmiy maktabi va ixtisoslashgan maktablar. Har bir bo‘limda 1000 dan ortiq savol bor.</p>'],
+      '<p>Edunity 4-sinf o‘quvchilarini 5-sinfga kirish imtihonining ingliz tili qismiga tayyorlaydigan onlayn platforma. Uchta bo‘lim bor: Prezident maktabi, Al-Xorazmiy maktabi va ixtisoslashgan maktablar. Har bir bo‘limda 1200 dan ortiq savol bor.</p>'],
     ['Test qanday o‘tadi?',
       '<p>Prezident maktabi bo‘limida har safar 40 ta savol va 40 daqiqa vaqt beriladi, savollar imtihondagidek tartibda keladi. Al-Xorazmiy va ixtisoslashgan maktablar bo‘limida 15 ta savol va 35 daqiqa.</p><p>Savollarga istalgan tartibda javob berish va orqaga qaytish mumkin. Vaqt tugasa, test o‘zi yakunlanadi. Testni xohlagancha qayta yechsa bo‘ladi.</p>'],
     ['Natijani qanday ko‘ramiz?',
