@@ -1,5 +1,7 @@
 {
   "routes": [
+    { "src": "/api/_.*", "status": 404 },
+    { "src": "/lugat-words-qiyin\\.js", "dest": "/api/me?lugat=qiyin" },
     { "src": "/", "dest": "/index.html" },
     { "src": "/lugat/?", "dest": "/lugat.html" },
     { "src": "/stat/?", "dest": "/stat.html" }

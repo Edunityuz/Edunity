@@ -1,4 +1,6 @@
 // GET  /api/me            -> kim kirgan (yoki null) va qaysi kirish usullari yoqilgan
+// GET  /api/me?lugat=qiyin -> "Qiyinroq so'zlar" (lug'at) skripti: bepul davrda yoki obunachiga to'liq,
+//                             qolganlarga faqat mavzu nomlari (so'zlarsiz). vercel.json: /lugat-words-qiyin.js shu yerga yo'naltirilgan.
 // POST /api/me {action:"logout"}                       -> chiqish
 // POST /api/me {action:"profile", childName, targetSchool} -> farzand ismi va maqsad maktab
 const L = require('./_lib');
@@ -6,9 +8,32 @@ const P = require('./_pay');
 
 const SCHOOLS = ['', 'prezident', 'xorazmiy', 'ixtisos'];
 
+function sendJs(res, code) {
+  res.statusCode = 200;
+  res.setHeader('Content-Type', 'application/javascript; charset=utf-8');
+  res.setHeader('Cache-Control', 'private, no-store');
+  res.end(code);
+}
+
+// So'zlar faqat serverda (api/_data/lugat-qiyin.json). Cheklov yoqilganda obunasizlarga so'zlarsiz mavzular beriladi.
+async function lugatQiyin(req, res) {
+  const VOCAB = require('./_data/lugat-qiyin.json');
+  let open = !P.limitOn();
+  if (!open && L.dbConfigured()) {
+    const u = await L.currentUser(req);
+    if (u) open = (await P.subscription(u.id)).active;
+  }
+  const list = open ? VOCAB : VOCAB.map(t => ({
+    id: t.id, section: t.section, level: t.level, name: t.name, icon: t.icon, color: t.color,
+    count: t.words.trim().split('\n').filter(Boolean).length, words: ''
+  }));
+  return sendJs(res, `window.VOCAB = (window.VOCAB || []).concat(${JSON.stringify(list).replace(/</g, '\\u003c')});${open ? '' : '\nwindow.VOCAB_QIYIN_LOCKED = true;'}\n`);
+}
+
 module.exports = L.handler(async (req, res) => {
   const providers = L.providers();
   if (req.method === 'GET') {
+    if (new URL(req.url, 'http://x').searchParams.get('lugat') === 'qiyin') return lugatQiyin(req, res);
     if (!L.dbConfigured()) return L.json(res, 200, { user: null, providers, ready: false, limit: false });
     const u = await L.currentUser(req);
     let sub = false, subscription = null, access = null;

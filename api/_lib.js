@@ -120,6 +120,18 @@ create table if not exists edunity.subscription_log (
   created_at timestamptz not null default now()
 );
 create index if not exists subscription_log_user_idx on edunity.subscription_log(user_id, created_at desc);
+create table if not exists edunity.test_attempts (
+  id bigserial primary key,
+  user_id bigint not null references edunity.users(id) on delete cascade,
+  test_id text not null,
+  ver text not null,
+  qs jsonb not null,
+  answer_key jsonb not null,
+  started_at timestamptz not null default now(),
+  finished_at timestamptz
+);
+create index if not exists test_attempts_user_idx on edunity.test_attempts(user_id, started_at desc);
+alter table edunity.test_attempts enable row level security;
 alter table edunity.subscription_log enable row level security;
 alter table edunity.test_starts enable row level security;
 alter table edunity.payments enable row level security;
@@ -132,7 +144,7 @@ alter table edunity.visits enable row level security;
 `;
 
 // Jadval tuzilishi versiyasi. SCHEMA o'zgarsa, shu raqamni oshiring: yangi versiyada buyruqlar bir marta qayta ishlaydi.
-const SCHEMA_VERSION = 'edunity-schema-4';
+const SCHEMA_VERSION = 'edunity-schema-5';
 
 const schemaNum = v => { const m = /^edunity-schema-(\d+)$/.exec(String(v || '')); return m ? Number(m[1]) : 0; };
 

@@ -279,7 +279,7 @@ const LEVELS = {
 const TOPICS = (window.VOCAB || []).map((t, idx) => {
   const section = t.section || 'oddiy';
   // qiyinroq bo'limda o'yin bir pog'ona qiyinroq: ko'proq variant, bo'sh joy va harf yig'ish ertaroq chiqadi
-  const topic = { id: t.id, section, level: t.level, eff: section === 'qiyin' ? Math.min(3, t.level + 1) : t.level, name: uzfix(t.name), icon: t.icon, color: t.color, nogap: !!t.nogap, idx };
+  const topic = { id: t.id, section, level: t.level, count: t.count || 0, eff: section === 'qiyin' ? Math.min(3, t.level + 1) : t.level, name: uzfix(t.name), icon: t.icon, color: t.color, nogap: !!t.nogap, idx };
   topic.words = t.words.trim().split('\n').map(l => l.split('|').map(s => s.trim())).filter(p => p.length >= 4).map(([en, uz, pic, ex]) => {
     const w = { en, uz: uzfix(uz), pic, ex, topic, hasPic: pic !== '-' };
     w.re = new RegExp('(^|[^A-Za-z-])(' + reEsc(en) + ')(?![A-Za-z])', 'i');
@@ -305,8 +305,9 @@ const save = () => { try { localStorage.setItem(KEY, JSON.stringify(P)); } catch
 const tp = id => (P.topics[id] = P.topics[id] || { stars: 0, best: 0, plays: 0, seen: false });
 const starsOf = id => (P.topics[id] && P.topics[id].stars) || 0;
 // Bepul cheklov yoqilganda (17-yanvardan keyin, to'lov ishlayotgan bo'lsa) "Qiyinroq so'zlar" faqat obunachilarga ochiq.
-// Server javob bermasa, hech narsa yopilmaydi.
-let LOCKQ = false;
+// So'zlarning o'zi ham serverdan keladi (/lugat-words-qiyin.js): obunasizga so'zlarsiz mavzular keladi va VOCAB_QIYIN_LOCKED belgisi qo'yiladi.
+const QLOCKED = !!window.VOCAB_QIYIN_LOCKED;
+let LOCKQ = QLOCKED;
 const subLocked = t => LOCKQ && t.section === 'qiyin';
 const unlocked = t => !subLocked(t) && (P.unlockAll || !t.prev || starsOf(t.id) > 0 || starsOf(t.prev.id) > 0);
 const totalStars = () => TOPICS.reduce((s, t) => s + starsOf(t.id), 0);
@@ -397,7 +398,7 @@ function mapView() {
     <div class="tiles">${ts.map((t, i) => `<button class="tile ${unlocked(t) ? '' : 'lock'} ${nextT === t ? 'next' : ''}" style="--c:${t.color};animation-delay:${i * .04}s" data-a="topic" data-id="${t.id}">
       <div class="tp"><span class="num">${t.sidx + 1}</span><span>${t.icon}</span></div>
       <h3>${esc(t.name)}</h3>
-      <div class="meta"><span>${t.words.length} so‘z</span>${starRow(starsOf(t.id))}</div>
+      <div class="meta"><span>${t.words.length || t.count} so‘z</span>${starRow(starsOf(t.id))}</div>
     </button>`).join('')}</div></section>`;
   }).join('');
   render(`<header class="vtop"><div class="wrap">
@@ -414,7 +415,7 @@ function mapView() {
     <p class="secabout"><b>${SECTIONS[sec].icon} ${SECTIONS[sec].name}:</b> ${SECTIONS[sec].about}</p>
     ${lv}
     <div class="mix"><span class="e">🎲</span><div><b>Aralash o‘yin</b><span>Shu bo‘limda ochilgan mavzulardan 10 ta tasodifiy savol. Har kuni bir marta o‘ynab, 🔥 seriyani uzmang!</span></div><button class="btn sun" data-a="mix">O‘ynash</button></div>
-    <p class="note">${list.reduce((n, t) => n + t.words.length, 0)} ta so‘z, ${list.length} ta mavzu. Natijalar shu qurilmada saqlanadi.</p>
+    <p class="note">${list.reduce((n, t) => n + (t.words.length || t.count), 0)} ta so‘z, ${list.length} ta mavzu. Natijalar shu qurilmada saqlanadi.</p>
     <button class="linkbtn" data-a="unlockall">${P.unlockAll ? 'Mavzularni ketma-ket ochiladigan qilish' : 'Ota-ona yoki o‘qituvchi uchun: barcha mavzularni ochish'}</button>
   </main>`);
 }
@@ -792,7 +793,7 @@ mapView();
 fetch('/api/me', { credentials: 'same-origin', headers: { Accept: 'application/json' } })
   .then(r => r.ok ? r.json() : null)
   .then(d => {
-    const lock = !!(d && d.access && d.access.limited && !(d.subscription && d.subscription.active));
+    const lock = QLOCKED || !!(d && d.access && d.access.limited && !(d.subscription && d.subscription.active));
     if (lock !== LOCKQ) { LOCKQ = lock; if (S && S.screen === 'map') mapView(); }
   }).catch(() => {});
 }
